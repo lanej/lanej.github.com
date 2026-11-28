@@ -13,10 +13,11 @@
 {{ if in (slice "/labs/" "/open-source/") .RelPermalink }}{{ $styles = $styles | append (resources.Get "css/projects.css") }}{{ $bundle = printf "css/%s-combined.css" .File.ContentBaseName }}{{ end }}
 {{ if or $article $gallery }}{{ $styles = $styles | append (resources.Get "css/diagrams.css") (resources.Get "css/essays.css") }}{{ $bundle = "css/essays-combined.css" }}{{ end }}
 {{ if $gallery }}{{ $styles = $styles | append (resources.Get "css/design-gallery.css") }}{{ $bundle = "css/design-gallery-combined.css" }}{{ end }}
+{{ if eq .Section "writing" }}{{ $styles = $styles | append (resources.Get "css/reading.css") }}{{ $bundle = printf "css/reading-%s" (path.Base $bundle) }}{{ end }}
 {{ $css := $styles | resources.Concat $bundle | minify | fingerprint }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<meta name="theme-color" content="#0d1513"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070c0a"><meta name="color-scheme" content="dark">
 <meta name="site-revision" content="{{ site.Params.revision }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ $favicon := resources.Get "icons/favicon-48.png" | fingerprint }}

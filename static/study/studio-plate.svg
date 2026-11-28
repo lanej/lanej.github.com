@@ -1,0 +1,121 @@
+<svg class="studio-cover-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-labelledby="studio-plate-title studio-plate-description">
+  <title id="studio-plate-title">Studio, Producer and Publisher</title>
+  <desc id="studio-plate-description">Three exploded drafting planes illustrate the coding workflow. A decision graph sits above an execution schedule and a record of review checks.</desc>
+  <defs>
+    <pattern id="studio-plate-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#b7afa2" opacity=".21"/>
+    </pattern>
+    <pattern id="studio-plate-fine-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="currentColor" stroke-width=".7" opacity=".2"/>
+    </pattern>
+    <pattern id="studio-plate-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V4" stroke="currentColor" stroke-width="1.15" opacity=".5"/>
+    </pattern>
+    <g id="studio-plate-slab">
+      <path d="M0 128V133H236V128" fill="#1d1d1d" stroke="currentColor" stroke-width="1"/>
+      <path d="M236 128H240V5L236 0Z" fill="#2c2c2a" stroke="currentColor" stroke-width="1"/>
+      <path d="M0 0H236V128H0Z" fill="inherit" stroke="currentColor" stroke-width="1.65"/>
+      <path d="M0 0H236V128H0Z" fill="url(#studio-plate-fine-grid)"/>
+      <path d="M8 7H227V120H8Z" stroke="currentColor" stroke-opacity=".38" fill="none" stroke-width=".8"/>
+      <g fill="currentColor">
+        <circle cx="4" cy="4" r=".9"/><circle cx="232" cy="4" r=".9"/>
+        <circle cx="4" cy="124" r=".9"/><circle cx="232" cy="124" r=".9"/>
+      </g>
+    </g>
+    <g id="studio-plate-checked">
+      <path d="M0 0H11V11H0Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="m2.5 5.6 2 2.2 4.1-5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+    </g>
+    <g id="studio-plate-dot" fill="currentColor">
+      <circle r="5.3"/>
+      <circle r="8" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+    </g>
+    <path id="studio-plate-corner" d="M0 10V0H10" fill="none" stroke="#b7afa2" opacity=".46" stroke-width="1"/>
+  </defs>
+  <style>
+    .studio-cover-art .studio-layer { color: #a5a29d; fill: #222221; }
+    .studio-cover-art .labels { font: 17px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: -.5px; }
+    @media (max-width: 380px) { .studio-cover-art .labels { font-size: 19px; } }
+  </style>
+  <rect width="580" height="320" fill="url(#studio-plate-grid)"/>
+  <use href="#studio-plate-corner" transform="translate(16 16)"/>
+  <use href="#studio-plate-corner" transform="translate(564 16) rotate(90)"/>
+  <use href="#studio-plate-corner" transform="translate(564 304) rotate(180)"/>
+  <use href="#studio-plate-corner" transform="translate(16 304) rotate(270)"/>
+
+  <!-- Vertical construction lines align the matching corners of the three planes. -->
+  <g stroke="#b7afa2" opacity=".43" stroke-dasharray="2.5 5" fill="none">
+    <path d="M168 22V190M428 83V251M58 81V249M318 142V310"/>
+  </g>
+
+  <!-- Publisher: review records and the evidence attached to each check. -->
+  <g class="studio-layer" transform="matrix(1.1 .26 -.86 .46 168 173)">
+    <use href="#studio-plate-slab"/>
+    <g stroke="currentColor" fill="none">
+      <path d="M16 28H219M16 52H219M16 78H219M16 104H219" opacity=".43" stroke-width=".9"/>
+      <path stroke="var(--workflow-ink, #dda783)" d="M42 36H107m9 0h32m-106 6h42m-42 20h77m-77 6h48m-48 20h54m8 0h22m-84 6h63" stroke-width="2.8" opacity=".88"/>
+      <path d="M159 36h16m5 0h22m-43 26h30m-30 26h15m5 0h18" stroke-width="2" opacity=".6"/>
+    </g>
+    <g color="var(--workflow-ink, #dda783)">
+      <use href="#studio-plate-checked" transform="translate(20 34)"/>
+      <use href="#studio-plate-checked" transform="translate(20 59)"/>
+      <use href="#studio-plate-checked" transform="translate(20 85)"/>
+    </g>
+    <g fill="currentColor"><rect x="17" y="109" width="44" height="3"/><rect x="66" y="109" width="17" height="3" opacity=".55"/></g>
+  </g>
+
+  <!-- Producer: dependency lines connect jobs with separate execution windows. -->
+  <g class="studio-layer" transform="matrix(1.1 .26 -.86 .46 168 97)">
+    <use href="#studio-plate-slab"/>
+    <g fill="none" stroke="currentColor">
+      <path d="M30 16V110m31-94v94m31-94v94m31-94v94m31-94v94m31-94v94m30-94v94" opacity=".3" stroke-dasharray="2 3"/>
+      <path d="M17 42h203M17 65h203M17 88h203M17 110h203" opacity=".36" stroke-width=".9"/>
+      <path d="M77 30v20h24m17 4v18h19m13 3v21h22" stroke-width="1.8"/>
+      <path d="m96 47 4 3-4 3m34 16 4 3-4 3m32 18 4 3-4 3" stroke-width="1.6"/>
+    </g>
+    <g color="var(--workflow-ink, #dda783)" stroke="currentColor" stroke-width="1.1">
+      <path d="M31 24h46v10H31Z" fill="currentColor"/>
+      <path d="M80 47h48v10H80Z" fill="currentColor" fill-opacity=".68"/>
+      <path d="M107 70h48v10h-48Z" fill="url(#studio-plate-hatch)"/>
+      <path d="M163 92h39v10h-39Z" fill="var(--workflow-ink, #dda783)"/>
+    </g>
+    <g fill="currentColor">
+      <rect x="17" y="27" width="6" height="3"/><rect x="17" y="49" width="6" height="3"/>
+      <rect x="17" y="72" width="6" height="3"/><rect x="17" y="94" width="6" height="3"/>
+    </g>
+  </g>
+
+  <!-- Studio: human decisions branch, then rejoin before work is approved. -->
+  <g class="studio-layer" transform="matrix(1.1 .26 -.86 .46 168 21)">
+    <use href="#studio-plate-slab"/>
+    <g fill="none" stroke="var(--workflow-ink, #dda783)" stroke-linejoin="round">
+      <path d="M29 77h28l24-43h41l22 25h24l24 29h18" stroke-width="2.9"/>
+      <path d="M56 77h26l19 21h32l16-22h19l24 12" stroke-width="2"/>
+      <path d="M82 34v27l16 15h23l12 22" stroke-width="1.35" stroke-dasharray="4 3"/>
+      <path d="M121 76h17l11-17" stroke-width="1.4"/>
+    </g>
+    <g color="var(--workflow-ink, #dda783)">
+      <use href="#studio-plate-dot" transform="translate(29 77)"/>
+      <use href="#studio-plate-dot" transform="translate(82 34)"/>
+      <use href="#studio-plate-dot" transform="translate(122 34)"/>
+      <use href="#studio-plate-dot" transform="translate(144 59)"/>
+      <use href="#studio-plate-dot" transform="translate(101 98)"/>
+      <use href="#studio-plate-dot" transform="translate(149 76)"/>
+    </g>
+    <g fill="#222221" stroke="var(--workflow-ink, #dda783)" stroke-width="2.2"><circle cx="56" cy="77" r="4"/><circle cx="121" cy="76" r="4"/><circle cx="133" cy="98" r="4"/></g>
+    <path d="m210 80 8 8-8 8-8-8Z" fill="var(--workflow-ink, #dda783)"/>
+    <path d="M17 15h21m4 0h9" stroke="var(--workflow-ink, #dda783)" opacity=".74" stroke-width="2.4"/>
+    <path d="M177 112h41" stroke="var(--workflow-ink, #dda783)" opacity=".7" stroke-dasharray="1.4 3" stroke-width="2.8"/>
+  </g>
+
+  <g fill="none" stroke="#a5a29d" stroke-width="1.1">
+    <path d="M431 81h9l11-14h11"/>
+    <path d="M431 157h11l10-11h10"/>
+    <path d="M431 233h12l9-10h10"/>
+  </g>
+  <g class="labels" fill="var(--workflow-label, #d6d3cd)">
+    <text x="468" y="72">Studio</text>
+    <text x="468" y="151">Producer</text>
+    <text x="468" y="228">Publisher</text>
+  </g>
+</svg>

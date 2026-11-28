@@ -115,7 +115,7 @@
   {
     "id": "site-introduction-text",
     "type": "min-font-size",
-    "selector": ".home-intro .intro",
+    "selector": ".cover-deck",
     "pages": [
       "home"
     ],
@@ -157,7 +157,7 @@
     "selector": ":is(.sc-figure, .studio-system)[data-essay-diagram], [data-essay-diagram] :is(.diagram-panel, .formalization-panel)",
     "property": "background-color",
     "allowed": [
-      "rgb(13, 21, 19)"
+      "rgb(7, 12, 10)"
     ],
     "pages": [
       "writing/close-the-loop",
@@ -189,7 +189,7 @@
     "selector": "[data-essay-diagram] :is(.sc-node, .sc-cycle-node, .sc-step, .carry-path, .studio-system-core), [data-essay-diagram]:not(.studio-system) .flow-node, .sc-hero-step",
     "property": "background-color",
     "allowed": [
-      "rgb(23, 35, 30)"
+      "rgb(20, 32, 28)"
     ],
     "pages": [
       "writing/close-the-loop",
@@ -221,7 +221,7 @@
     "selector": ".sc-hero-symbol .art-node",
     "property": "fill",
     "allowed": [
-      "rgb(23, 35, 30)"
+      "rgb(20, 32, 28)"
     ],
     "pages": [
       "writing/close-the-loop",
@@ -505,8 +505,14 @@
     "type": "vertical-order",
     "selector": ".sc-section-with-wide",
     "groups": [
-      { "selector": ".sc-section-text", "optional": false },
-      { "selector": ".sc-section-wide", "optional": false }
+      {
+        "selector": ".sc-section-text",
+        "optional": false
+      },
+      {
+        "selector": ".sc-section-wide",
+        "optional": false
+      }
     ],
     "tolerance": 2,
     "reason": "A wide screenshot follows its chapter prose and has the full row available.",
@@ -646,7 +652,7 @@
   {
     "id": "writing-index-shell-alignment",
     "type": "align",
-    "selector": ".nav-shell, .writing-index h1, .writing-intro, .writing-grid, .writing-item:nth-child(odd), .footer-shell",
+    "selector": ".reading-index-head, .reading-lead, .reading-month, .footer-shell",
     "pages": [
       "writing",
       "writing-enlarged"
@@ -657,127 +663,125 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: Measure and layout. The archive heading, introduction, grid, and left-column entries share the site shell left edge."
+    "reason": "STYLE.md: The archive header, lead essay, and month groups align with the site shell."
   },
   {
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
-    "id": "writing-grid-right-edge",
+    "id": "archive-right-edge",
     "type": "align",
-    "selector": ".nav-shell, .writing-grid, .writing-grid > .writing-item:nth-child(even), .footer-shell",
+    "selector": ".reading-lead, .reading-month, .footer-shell",
     "pages": [
-      "writing"
-    ],
-    "viewports": [
-      "breakpoint",
-      "laptop",
-      "desktop",
-      "4k"
+      "writing",
+      "writing-enlarged"
     ],
     "edge": "right",
     "tolerance": 2,
-    "reason": "STYLE.md: The second archive column reaches the shell right edge at wide normal-text sizes."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
-    "id": "writing-grid-first-row",
-    "type": "align",
-    "selector": ".writing-grid > .writing-item:nth-child(-n+2)",
-    "pages": [
-      "writing"
-    ],
-    "viewports": [
-      "breakpoint",
-      "laptop",
-      "desktop",
-      "4k"
-    ],
-    "edge": "top",
-    "tolerance": 2,
-    "reason": "STYLE.md: The two newest essays share the first row on wide screens."
+    "reason": "STYLE.md: The lead and month groups reach the right edge."
   },
   {
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
-    "id": "writing-grid-no-overlap",
-    "type": "no-overlap",
-    "selector": ".writing-grid > .writing-item",
+    "id": "archive-chronology-order",
+    "type": "vertical-order",
+    "selector": ".reading-index",
     "pages": [
       "writing",
       "writing-enlarged"
     ],
-    "reason": "STYLE.md: Archive entries must remain separate without overlap as descriptions and titles wrap."
-  },
-  {
+    "groups": [
+      {
+        "selector": ".reading-index-head",
+        "optional": false
+      },
+      {
+        "selector": ".reading-lead",
+        "optional": false
+      },
+      {
+        "selector": ".reading-chronology",
+        "optional": false
+      }
+    ],
+    "tolerance": 2,
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
-    "id": "writing-grid-phone-column",
-    "type": "reading-column",
-    "selector": ".writing-grid > .writing-item",
-    "container": ".writing-grid",
+    "reason": "STYLE.md: The archive introduces the lead before the monthly chronology."
+  },
+  {
+    "id": "archive-entries-no-overlap",
+    "type": "no-overlap",
+    "selector": ".reading-entry",
     "pages": [
-      "writing"
+      "writing",
+      "writing-enlarged"
+    ],
+    "severity": "error",
+    "designRules": [
+      "DR-006"
+    ],
+    "reason": "STYLE.md: Dated entries remain separate as titles and descriptions wrap."
+  },
+  {
+    "id": "archive-entry-order",
+    "type": "vertical-order",
+    "selector": ".reading-entry",
+    "pages": [
+      "writing",
+      "writing-enlarged"
+    ],
+    "groups": [
+      {
+        "selector": ".reading-entry-title",
+        "optional": false
+      },
+      {
+        "selector": "p",
+        "optional": false
+      }
+    ],
+    "tolerance": 2,
+    "severity": "error",
+    "designRules": [
+      "DR-006"
+    ],
+    "reason": "STYLE.md: The title precedes the essay summary."
+  },
+  {
+    "id": "archive-phone-month-order",
+    "type": "vertical-order",
+    "selector": ".reading-month",
+    "pages": [
+      "writing",
+      "writing-enlarged"
+    ],
+    "groups": [
+      {
+        "selector": ":scope > h2",
+        "optional": false
+      },
+      {
+        "selector": ".reading-entries",
+        "optional": false
+      }
     ],
     "viewports": [
       "small",
-      "mobile",
-      "tablet"
+      "mobile"
     ],
-    "maxWidth": 1120,
     "tolerance": 2,
-    "reason": "STYLE.md: The archive uses one full-width column at phone and tablet test widths."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
-    "id": "writing-grid-enlarged-column",
-    "type": "reading-column",
-    "selector": ".writing-grid > .writing-item",
-    "container": ".writing-grid",
-    "pages": [
-      "writing-enlarged"
-    ],
-    "maxWidth": 1120,
-    "tolerance": 2,
-    "reason": "STYLE.md: At 200% text the archive reflows to one full-width column to preserve readable lines."
+    "reason": "STYLE.md: On phones the month heading precedes its essays."
   },
   {
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
-    "id": "writing-grid-reading-order",
-    "type": "style",
-    "selector": ".writing-grid",
-    "property": "grid-auto-flow",
-    "allowed": [
-      "row"
-    ],
-    "pages": [
-      "writing",
-      "writing-enlarged"
-    ],
-    "reason": "STYLE.md: Keep newest-first DOM order flowing left to right across rows, then downward."
-  },
-  {
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
     "id": "home-destination-first-row",
     "type": "align",
-    "selector": ".home-writing, .home-labs",
+    "selector": ".cover-writing, .cover-labs",
     "pages": [
       "home"
     ],
@@ -789,32 +793,32 @@
     ],
     "edge": "top",
     "tolerance": 2,
-    "reason": "STYLE.md: Writing and Labs begin side by side below the introduction on wide screens."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
+    "reason": "STYLE.md: Writing and Labs begin side by side below the featured essay on wide screens."
+  },
+  {
     "id": "home-destination-left-edge",
     "type": "align",
-    "selector": ".nav-shell, .home-intro, .home-writing, .footer-shell",
+    "selector": ".cover-identity, .cover-story, .cover-writing, .footer-shell",
     "pages": [
       "home",
       "home-enlarged"
     ],
     "edge": "left",
     "tolerance": 2,
-    "reason": "STYLE.md: Writing leads the homepage destination grid at the shared site left edge."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
+    "reason": "STYLE.md: The identity, feature, and Writing shelf share the site shell left edge."
+  },
+  {
     "id": "home-destination-right-edge",
     "type": "align",
-    "selector": ".nav-shell, .home-labs, .footer-shell",
+    "selector": ".cover-story, .cover-labs, .footer-shell",
     "pages": [
       "home"
     ],
@@ -826,109 +830,92 @@
     ],
     "edge": "right",
     "tolerance": 2,
-    "reason": "STYLE.md: Labs occupies the right column out to the shared shell edge."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
+    "reason": "STYLE.md: The Labs shelf reaches the feature’s right edge on wide screens."
+  },
+  {
     "id": "home-destinations-no-overlap",
     "type": "no-overlap",
-    "selector": ".home-writing, .home-labs",
+    "selector": ".cover-writing, .cover-labs",
     "pages": [
       "home",
       "home-enlarged"
     ],
-    "reason": "STYLE.md: The Writing and Labs sections must not overlap as content wraps."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
+    "reason": "STYLE.md: The Writing and Labs shelves remain distinct at all text sizes."
+  },
+  {
     "id": "home-destinations-phone-order",
     "type": "vertical-order",
-    "selector": ".home-discovery",
+    "selector": ".cover-shelves",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
     "groups": [
       {
-        "selector": ".home-writing",
+        "selector": ".cover-writing",
         "optional": false
       },
       {
-        "selector": ".home-labs",
+        "selector": ".cover-labs",
         "optional": false
       }
-    ],
-    "pages": [
-      "home"
     ],
     "viewports": [
       "small",
-      "mobile",
-      "tablet"
+      "mobile"
     ],
     "tolerance": 2,
-    "reason": "STYLE.md: At phone and tablet widths, Writing stacks before Labs in DOM and visual order."
-  },
-  {
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
-    "id": "home-destinations-enlarged-order",
-    "type": "vertical-order",
-    "selector": ".home-discovery",
-    "groups": [
-      {
-        "selector": ".home-writing",
-        "optional": false
-      },
-      {
-        "selector": ".home-labs",
-        "optional": false
-      }
-    ],
-    "pages": [
-      "home-enlarged"
-    ],
-    "tolerance": 2,
-    "reason": "STYLE.md: At enlarged text sizes, Writing stacks before Labs rather than squeezing the two columns."
+    "reason": "STYLE.md: Phone layouts stack Writing before Labs."
   },
   {
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
     "id": "home-work-follows-destinations",
     "type": "vertical-order",
     "selector": "main",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
     "groups": [
       {
-        "selector": ".home-discovery",
+        "selector": ".cover-identity",
         "optional": false
       },
       {
-        "selector": ".background-section",
+        "selector": ".cover-story",
+        "optional": false
+      },
+      {
+        "selector": ".cover-shelves",
+        "optional": false
+      },
+      {
+        "selector": ".cover-background",
         "optional": false
       }
     ],
-    "pages": [
-      "home",
-      "home-enlarged"
-    ],
     "tolerance": 2,
-    "reason": "STYLE.md: Career context follows both Writing and Labs in DOM and visual order."
+    "severity": "error",
+    "designRules": [
+      "DR-006"
+    ],
+    "reason": "STYLE.md: The feature comes before the shelves and the background sections."
   },
   {
-    "id": "home-portrait-before-identity",
-    "type": "style",
-    "selector": ".home-intro",
-    "property": "grid-template-areas",
-    "allowed": [
-      "\"portrait identity\" \"portrait copy\"",
-      "\"portrait identity\" \"copy copy\""
-    ],
+    "id": "home-portrait-and-identity-no-overlap",
+    "type": "no-overlap",
+    "selector": ".cover-bio > figure, .cover-bio > div",
     "pages": [
       "home",
       "home-enlarged"
@@ -937,32 +924,12 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The portrait sits left of the identity; phone introduction copy spans both columns."
-  },
-  {
-    "id": "discovery-visual-beside-title",
-    "type": "style",
-    "selector": ".item-heading",
-    "property": "grid-template-areas",
-    "allowed": [
-      "\"visual title\""
-    ],
-    "pages": [
-      "home",
-      "home-enlarged",
-      "writing",
-      "writing-enlarged"
-    ],
-    "severity": "error",
-    "designRules": [
-      "DR-006"
-    ],
-    "reason": "STYLE.md: The icon sits beside the title, without a separate row above it."
+    "reason": "STYLE.md: The portrait sits beside the identity with space for both."
   },
   {
     "id": "discovery-visual-title-no-overlap",
     "type": "no-overlap",
-    "selector": ".item-heading > .item-visual, .item-heading > h2, .item-heading > h3",
+    "selector": ".cover-entry .item-visual, .cover-entry h3, .reading-entry-title .item-visual, .reading-entry-title h3",
     "pages": [
       "home",
       "home-enlarged",
@@ -973,90 +940,40 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The compact visual must not overlap the title."
-  },
-  {
-    "id": "discovery-description-full-width",
-    "type": "reading-column",
-    "selector": ".item-description",
-    "container": ".discovery-item",
-    "maxWidth": 1120,
-    "tolerance": 2,
-    "pages": [
-      "home",
-      "home-enlarged",
-      "writing",
-      "writing-enlarged"
-    ],
-    "severity": "error",
-    "designRules": [
-      "DR-006",
-      "DR-007"
-    ],
-    "reason": "STYLE.md: Descriptions fill their item width; the icon must not indent the paragraph."
+    "reason": "STYLE.md: The compact subject mark never overlaps its title."
   },
   {
     "id": "discovery-symbol-height",
     "type": "max-height",
     "selector": ".item-visual",
+    "pages": [
+      "home",
+      "writing"
+    ],
     "max": 32,
-    "pages": [
-      "home",
-      "home-enlarged",
-      "writing",
-      "writing-enlarged"
-    ],
-    "severity": "error",
-    "designRules": [
-      "DR-008"
-    ],
-    "reason": "STYLE.md: Subject symbols stay within 32px so they do not add an oversized row."
-  },
-  {
-    "id": "discovery-heading-before-description",
-    "type": "vertical-order",
-    "selector": ".discovery-item",
-    "groups": [
-      {
-        "selector": ".item-heading",
-        "optional": false
-      },
-      {
-        "selector": ".item-description",
-        "optional": false
-      }
-    ],
-    "tolerance": 2,
-    "pages": [
-      "home",
-      "home-enlarged",
-      "writing",
-      "writing-enlarged"
-    ],
     "severity": "error",
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The title and symbol stay together above the full-width description."
+    "reason": "STYLE.md: At default text size, subject icons are at most 32px tall."
   },
   {
-    "id": "home-destination-titles-visible",
+    "id": "home-feature-visible",
     "type": "visible-count",
-    "selector": ".home-discovery .item-heading",
-    "min": 5,
+    "selector": ".cover-main-title, .cover-subtitle, .read-essay",
     "pages": [
       "home"
     ],
+    "min": 3,
     "viewports": [
       "desktop",
       "4k"
     ],
     "severity": "error",
     "designRules": [
-      "DR-006",
-      "DR-007"
+      "DR-006"
     ],
-    "reason": "STYLE.md: At desktop and 4K normal text sizes, all three essay titles and both Labs titles are visible together in the first viewport."
+    "reason": "STYLE.md: The feature title and reading action are visible together on desktop."
   },
   {
     "id": "essay-reading-measure-print-enlarged",

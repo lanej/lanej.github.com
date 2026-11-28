@@ -1,4 +1,5 @@
 """Validate generated HTML, feed, links and image bytes; write deployment manifest."""
+from datetime import date
 import hashlib
 import json
 import os
@@ -72,10 +73,11 @@ def main(root):
 
         relative = '/' + str(path.relative_to(root)).replace('index.html', '').replace('\\', '/')
         if relative in ('/', '/writing/'):
-            assert not doc.select('time'), f'{path}: visible publication dates are not allowed'
+            for stamp in doc.select('time'):
+                assert date.fromisoformat(stamp['datetime']), f'{path}: invalid publication date'
         if is_article:
             assert not doc.select('time'), f'{path}: article header exposes publication dates'
-            assert doc.select('article', **{'class':'sc-article'}), f'{path}: essay bypasses shared format'
+            assert any('sc-article' in a.get('class', '').split() for a in doc.select('article')), f'{path}: essay bypasses shared format'
             assert len(doc.select('div', **{'class':'sc-section-no'})) == len(doc.select('h2')), f'{path}: a chapter lost its number'
             assert len(doc.select('div', **{'class':'footnotes'})) <= 1, f'{path}: duplicated footnote collection'
             if doc.select('div', **{'class':'article-meta'}):
@@ -127,6 +129,12 @@ def main(root):
     feed=ET.parse(root/'index.xml').getroot()
     items=feed.findall('channel/item')
     assert len(items)==len(listed_articles), 'RSS must include only listed writing'
+    if listed_articles:
+        archive = documents[root / 'writing/index.html']
+        article_links = {urlparse(item.findtext('link')).path for item in items}
+        indexed = [link.get('href') for link in archive.select('a') if link.get('href') in article_links]
+        assert indexed == [urlparse(item.findtext('link')).path for item in items], 'Archive must list every public essay once, newest first'
+        assert len(archive.select('time')) == len(indexed), 'Missing archive publication date'
     for item in items:
         assert item.findtext('title') and item.findtext('pubDate')
         link=item.findtext('link')

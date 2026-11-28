@@ -43,6 +43,10 @@ class SelectionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(affected_routes([path], routes), ['/design-system/'])
 
+    def test_editorial_assets_select_their_own_consumers(self):
+        self.assertEqual(affected_routes(['static/study/studio-plate.svg'], self.routes), ['/'])
+        self.assertEqual(affected_routes(['assets/css/reading.css'], self.routes), ['/writing/', '/writing/example/'])
+
     def test_labs_content_updates_home_teasers(self):
         self.assertEqual(affected_routes(['content/labs.md'], self.routes), ['/', '/labs/'])
         self.assertEqual(affected_routes(['content/labs/_index.md'], self.routes), ['/', '/labs/'])

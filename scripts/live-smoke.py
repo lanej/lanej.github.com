@@ -64,7 +64,7 @@ def main():
     writing = get(f'{base}/writing/').decode()
     article = get(f'{base}/writing/close-the-loop/').decode()
 
-    assert not re.search(r'<time\b', writing, re.I), 'Writing index exposes publication dates'
+    assert re.search(r'<time\b[^>]*datetime=', writing, re.I), 'Writing index is missing publication dates'
     assert not re.search(r'<time\b', article, re.I), 'Article header exposes publication dates'
     assert re.search(r'\d+ min read', home), 'Homepage reading time missing'
     assert re.search(r'\d+ min read', article), 'Article reading time missing'
