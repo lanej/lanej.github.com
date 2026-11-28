@@ -24,9 +24,9 @@
   (dict "roleName" "Skill" "label" "Use checklist" "detail" "Follow a reusable procedure" "role" "skill")
 }}
 {{ $steps := slice
-  (dict "showRoleMarker" true "label" "Question" "detail" "Will the report change a decision?" "note" "Name the uncertainty before building." "role" "caution")
-  (dict "showRoleMarker" true "label" "Test" "detail" "Deliver one report on time." "note" "Observe what the reader does with it.")
-  (dict "showRoleMarker" true "label" "Evidence" "detail" "The reader changed the plan." "note" "Record the outcome and its limits." "role" "evidence")
+  (dict "label" "Question" "detail" "Will the report change a decision?" "note" "Name the uncertainty before building." "role" "caution")
+  (dict "label" "Test" "detail" "Deliver one report on time." "note" "Observe what the reader does with it.")
+  (dict "label" "Evidence" "detail" "The reader changed the plan." "note" "Record the outcome and its limits." "role" "evidence")
 }}
 <article class="shell design-gallery">
   <header class="gallery-header">
@@ -63,7 +63,7 @@
               {{ range .nodes }}
                 <li class="gallery-node-sample">
                   <span class="gallery-node-role">{{ .roleName }}</span>
-                  {{ partial "diagrams/atoms/node.html" (merge . (dict "showRoleMarker" true)) }}
+                  {{ partial "diagrams/atoms/node.html" . }}
                 </li>
               {{ end }}
             </ul>

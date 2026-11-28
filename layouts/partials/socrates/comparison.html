@@ -1,15 +1,15 @@
 {{- $shared := dict "label" "Build the biometric approval gate" -}}
 {{- $initial := slice
   $shared
-  (dict "label" "Describe agent self-approval as removed" "role" "mismatch" "showRoleMarker" true)
+  (dict "label" "Describe agent self-approval as removed" "role" "mismatch")
   (dict "label" "Ship")
 -}}
 {{- $reviewed := slice
   $shared
   (dict "label" "Define which workflow the gate controls")
   (dict "label" "Require human approval within that workflow")
-  (dict "label" "Test denial, timeout, and automated confirmation" "role" "evidence" "showRoleMarker" true)
-  (dict "label" "Accept the gate with its limits documented" "role" "decision" "showRoleMarker" true)
+  (dict "label" "Test denial, timeout, and automated confirmation" "role" "evidence")
+  (dict "label" "Accept the gate with its limits documented" "role" "decision")
 -}}
 {{- $paths := slice
   (dict "id" "without" "title" "Initial proposal" "steps" $initial)

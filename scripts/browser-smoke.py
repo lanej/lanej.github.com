@@ -164,6 +164,12 @@ def main():
                     page.locator('.sc-hero').screenshot(path=str(out / f'{label}-intro-{width}.png'))
 
                     for index, panel in enumerate(page.locator('[data-essay-diagram]').all()):
+                        cues = panel.locator('.flow-node').evaluate_all('''cards => cards.map(card =>
+                            card.querySelector('.flow-node-role-marker,.decision-stage-icon,.sc-layer-number')?.classList[0]
+                        )''')
+                        assert not cues or (None not in cues and len(set(cues)) == 1), (
+                            'All cards in a diagram need the same kind of visual cue'
+                        )
                         panel.screenshot(path=str(out / f'{label}-{width}-diagram-{index + 1}.png'))
                     if page.locator('.footnotes').count():
                         page.locator('.footnotes').screenshot(path=str(out / f'{label}-citations-{width}.png'))

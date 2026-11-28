@@ -265,17 +265,6 @@
   background:var(--accent-muted);
   margin-top:24px;
 }
-.studio-system-companion strong {
-  display:block;
-  color:var(--text);
-  margin:3px 0;
-  font:600 1.06rem/1.35 var(--sans);
-}
-.studio-system-companion p {
-  color:var(--muted);
-  font:.84rem/1.55 var(--sans);
-  margin:0;
-}
 .studio-system-handoff {
   grid-column:1;
   display:flex;
@@ -325,8 +314,7 @@
   .studio-system-core {grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px}
   .studio-system-companion {margin:12px 0 0 20px;grid-template-columns:10px minmax(0,1fr)}
   .studio-system-companion-line {margin-top:20px}
-  .studio-system-companion p {font-size:.81rem}
-  .studio-system-handoff {padding:12px 0 12px 20px}
+    .studio-system-handoff {padding:12px 0 12px 20px}
 }
 @media print {
   .sc-section-visuals .studio-system {background:white;border-color:#888}
@@ -552,12 +540,6 @@
   .socrates-restyled .sc-record-card > .flow-node{
     justify-content:flex-start;align-items:flex-start;padding:14px;text-align:left;
   }
-  .socrates-restyled .sc-record-card > .flow-node-with-detail:not(.flow-node-with-role-marker) > strong{
-    font-size:1.0625rem;line-height:1.26;font-weight:650;
-  }
-  .socrates-restyled .sc-record-card > .flow-node-with-detail:not(.flow-node-with-role-marker) > span{
-    font-size:.875rem;line-height:1.45;
-  }
 }
 
 .restyled-feedback,
@@ -615,10 +597,6 @@
   padding:10px 12px;
 }
 
-.restyled-feedback .feedback-stages .flow-node:not(.flow-node-with-role-marker) {
-  font-size:1rem;
-  font-weight:650;
-}
 
 .restyled-feedback .feedback-stages .flow-arrow {
   position:absolute;
@@ -762,14 +740,6 @@
   [data-essay-diagram="decision-responsibility"] .decision-stages > li + li::before {
     top:10px;
   }
-  [data-essay-diagram="decision-carry-forward"] .carry-path {
-    border-color:var(--diagram-role-ink);
-  }
-  [data-essay-diagram="decision-carry-forward"] .carry-path .sc-node-label {
-    color:var(--diagram-role-ink);
-    font-size:1.0625rem;
-    line-height:1.26;
-  }
   [data-essay-diagram="decision-carry-forward"] .carry-direction {
     color:var(--sc-muted);
   }
@@ -855,4 +825,19 @@
 @media print {
   .diagram-restyled .ownership-roles .flow-node-with-detail > span,
   .studio-system.diagram-restyled .studio-system-core .flow-node-with-detail > span {color:#333}
+}
+
+.carry-path .flow-node{border:0;padding:0;min-height:0}
+.studio-system-companion-card{
+  padding:12px;border:1px solid var(--diagram-outline);border-radius:6px;
+}
+@media screen{
+  .studio-system-companion-card{background:var(--diagram-node-fill)}
+  .studio-system.diagram-restyled .studio-system-companion-card .flow-node{
+    display:flex;align-items:flex-start;margin-top:5px;
+  }
+}
+@media print{
+  .carry-path .flow-node-with-detail > span,
+  .studio-system-companion-card .flow-node-with-detail > span{color:#333}
 }

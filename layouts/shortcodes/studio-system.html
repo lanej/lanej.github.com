@@ -15,15 +15,14 @@
           <span class="studio-system-number">{{ printf "%02d" (add $index 1) }}</span>
           <div>
             <span class="studio-system-kicker">{{ $stage.stage }}</span>
-            {{ partial "diagrams/atoms/node.html" (merge $stage (dict "showRoleMarker" true)) }}
+            {{ partial "diagrams/atoms/node.html" $stage }}
           </div>
         </div>
         <div class="studio-system-companion">
           <span class="studio-system-companion-line" aria-hidden="true"></span>
-          <div>
+          <div class="studio-system-companion-card">
             <span class="studio-system-kicker">{{ $stage.connection }}</span>
-            <strong class="flow-node">{{ $stage.companion }}</strong>
-            <p>{{ $stage.companionDetail }}</p>
+            {{ partial "diagrams/atoms/node.html" (dict "label" $stage.companion "detail" $stage.companionDetail) }}
           </div>
         </div>
         {{ with $stage.handoff }}
