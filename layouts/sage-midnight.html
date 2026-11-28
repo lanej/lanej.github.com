@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $siteCSS := (resources.Get "css/site.css").Content }}
+<article class="page shell color-theme">
+  <header class="page-header color-theme-header">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+
+  {{ range .Params.palette }}
+    <section class="color-theme-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+      <h2 id="{{ .id }}-title">{{ .title }}</h2>
+      <p>{{ .description }}</p>
+      <ul class="color-theme-colors color-theme-{{ .id }}" role="list">
+        {{ range .colors }}
+          {{ $declaration := findRESubmatch (printf "%s\\s*:\\s*(#[0-9a-fA-F]{6})\\b" .token) $siteCSS 1 }}
+          {{ if not $declaration }}
+            {{ errorf "Sage Midnight token %q needs a six-digit hex color in site.css" .token }}
+          {{ else }}
+            {{ $hex := index $declaration 0 1 }}
+            <li class="color-theme-color">
+              <span class="color-theme-swatch" style="{{ printf "--swatch:%s" $hex | safeCSS }}" aria-hidden="true"></span>
+              <div class="color-theme-color-copy">
+                <div class="color-theme-color-name"><strong>{{ .name }}</strong> <code>{{ upper $hex }}</code></div>
+                <p>{{ .use }}</p>
+              </div>
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+
+  <section class="color-theme-section prose" aria-label="Using the theme">
+    {{ .Content }}
+  </section>
+</article>
+{{ end }}
