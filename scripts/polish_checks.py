@@ -12,21 +12,10 @@ def verify_polish(page, width, route, out, engine, label):
     if width in (320, 390, 1440):
         page.locator('.site-header').screenshot(path=str(out/f'{engine}-{width}-{label}-header.png'))
 
-    if route == '/' and 700 < width <= 1000:
-        portrait = page.locator('.hero-portrait').bounding_box()
-        copy = page.locator('.hero-copy').bounding_box()
-        assert 159 <= portrait['width'] <= 161, 'Tablet portrait dominates the introduction'
-        assert copy['width'] > portrait['width'], 'Tablet copy is narrower than the portrait'
-        if page.locator('.home-writing').count():
-            heading = page.locator('.home-writing .section-heading').bounding_box()
-            essays = page.locator('.essay-list').bounding_box()
-            assert essays['y'] >= heading['y'] + heading['height'], 'Tablet essays need a single column'
-        result['tablet_portrait_width'] = portrait['width']
-
     if route == '/':
-        background = page.locator('.background-section')
-        assert 'UPS' in background.inner_text(), 'Operational background is missing'
-        assert background.locator('a[href="/record/#early-career"]').count() == 1
+        assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
+        if width in (390, 1440) and page.locator('.cover-story').count():
+            page.locator('.cover-story').screenshot(path=str(out/f'{engine}-{width}-editorial-cover.png'))
 
     if route == '/record/':
         links = page.locator('.work-index a')

@@ -45,8 +45,8 @@ def main():
         if any(route.startswith('/writing/') and route != '/writing/' for route, _ in routes):
             archive = browser.new_page()
             archive.goto(urljoin(args.url, '/writing/'), wait_until='networkidle')
-            essay_icons = dict(archive.locator('.writing-item').evaluate_all(
-                '(items) => items.map(item => [item.querySelector("h2 a").getAttribute("href"), item.querySelector(".item-visual svg").outerHTML])'
+            essay_icons = dict(archive.locator('.reading-lead, .reading-entry').evaluate_all(
+                '(items) => items.map(item => [item.querySelector("h2 a, h3 a").getAttribute("href"), item.querySelector(".item-visual svg").outerHTML])'
             ))
             archive.close()
         for width, height in VIEWPORTS:
@@ -105,26 +105,35 @@ def main():
                 )
                 assert all(height >= 44 for height in nav_heights), f'{route}: small navigation target'
 
-                if route in ('/', '/writing/'):
-                    for item in page.locator('.writing-item, .lab-item').all():
-                        assert item.locator('.item-visual svg, .item-visual img').count() == 1, 'Discovery item visual missing'
-                    for img in page.locator('.item-visual img').all():
-                        img.scroll_into_view_if_needed()
-                        img.evaluate('(img) => img.decode()')
-                        assert img.evaluate('(img) => img.naturalWidth > 0'), 'Discovery illustration failed to decode'
-
                 if route == '/':
-                    assert not page.locator('.home-writing time').count(), 'Homepage exposes publication dates'
-                    assert page.locator('.home-writing .writing-item').count() >= 1, 'Homepage writing missing'
-                    assert page.locator('.home-discovery > section').evaluate_all('(items) => items.map(el => el.id)') == ['writing', 'labs'], 'Homepage destination order changed'
-                    labs = page.locator('.home-labs .lab-item')
-                    assert labs.count() >= 1, 'Homepage labs missing'
-                    for lab in labs.all():
-                        assert lab.locator('.lab-meta').inner_text().startswith('Interactive'), 'Lab status missing'
-                        assert lab.locator('h3 a').get_attribute('href').startswith('/labs/#'), 'Lab link must open its explanatory section'
-                    assert page.locator('.home-labs a[href="/labs/"]').count() == 1, 'All labs link missing'
+                    assert page.locator('.cover-shelves > section').evaluate_all(
+                        '(items) => items.map(el => el.id)'
+                    ) == ['writing', 'labs'], 'Writing must lead Labs'
+                    assert page.locator('.cover-entry').count() >= 1, 'Homepage writing missing'
+                    assert page.locator('.cover-labs .lab-label').inner_text().startswith('Interactive')
+                    assert page.locator('.cover-labs h3 a').get_attribute('href').startswith('/labs/#')
+                    assert page.locator('.cover-labs a[href="/labs/"]').count() == 1
+                    feature = page.locator('.cover-story')
+                    if feature.count():
+                        workflow = feature.get_by_role('radio', name='Workflow')
+                        terminal = feature.get_by_role('radio', name='Terminal')
+                        assert workflow.is_checked() and feature.locator('.studio-cover-art').is_visible()
+                        workflow.focus()
+                        page.keyboard.press('ArrowRight')
+                        assert terminal.is_checked() and feature.locator('.plate-terminal img').is_visible()
+                        feature.locator('.plate-terminal img').evaluate('(img) => img.decode()')
+                        page.keyboard.press('ArrowLeft')
+                        assert workflow.is_checked() and not feature.locator('.plate-terminal').is_visible()
+                    for item in page.locator('.cover-entry').all():
+                        assert item.locator('.item-visual svg').count() == 1
+                        assert item.locator('time').is_visible()
                 elif route == '/writing/':
-                    assert not page.locator('.writing-item time').count(), 'Writing index exposes publication dates'
+                    entries = page.locator('.reading-lead, .reading-entry')
+                    assert entries.count() >= 1, 'Writing archive is empty'
+                    for entry in entries.all():
+                        assert entry.locator('.item-visual svg').count() == 1
+                        assert entry.locator('time').is_visible()
+                        assert 'min read' in entry.locator('.reading-meta').inner_text()
                 elif route.startswith('/writing/'):
                     assert not page.locator('.article-header time, .sc-meta time').count(), f'{route}: article exposes publication dates'
                     meta_text = ' '.join(page.locator('.article-meta, .sc-meta').all_text_contents())

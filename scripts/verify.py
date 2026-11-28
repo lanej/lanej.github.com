@@ -19,7 +19,7 @@ PHONE_VIEWPORTS = [(320, 480), (375, 600), (390, 664), (430, 740)]
 def verify_identity_labels(page):
     """Name once in the homepage introduction; use an accessible portrait elsewhere."""
     labels = page.locator(
-        '.site-header, .hero h1, .page-header .eyebrow, '
+        '.site-header, .cover-bio h1, .page-header .eyebrow, '
         '.article-meta > *, .site-footer'
     ).all_text_contents()
     count = sum(len(re.findall(r'\bJosh\s+Lane\b', label, re.IGNORECASE)) for label in labels)
@@ -30,63 +30,50 @@ def verify_identity_labels(page):
 
 def verify_home_opening(page, width, height):
     """Show the complete identity, then writing, before employer background."""
-    opening = page.evaluate('''() => {
-        const rect = selector => {
-            const el = document.querySelector(selector);
-            if (!el) return null;
-            const r = el.getBoundingClientRect();
-            return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};
-        };
-        return {
-            nameCount: ((document.querySelector('.site-header').innerText + '\\n' +
-                document.querySelector('.hero').innerText).match(/Josh Lane/g) || []).length,
-            identity: rect('.hero-identity'), portrait: rect('.hero-portrait'),
-            intro: rect('.hero .intro'), link: rect('.site-header nav a[href="/writing/"]'),
-            writing: rect('.home-writing'), writingHeading: rect('#writing-title'),
-            firstEssay: rect('.home-writing .writing-item h3 a'),
-            background: rect('.background-section'),
-            firstSection: document.querySelector('.hero').nextElementSibling?.id,
-            firstDestination: document.querySelector('.home-discovery')?.firstElementChild?.id
-        };
-    }''')
-    assert opening['nameCount'] == 1, 'Homepage repeats the name in its opening'
-    assert page.locator('.site-header .wordmark').count() == 0, 'Duplicate homepage wordmark'
-    assert not page.locator('.work-section').count(), 'Career cards must not displace writing on the homepage'
-    assert 'EasyPost' not in page.locator('.hero').inner_text(), 'Homepage introduction is employer-led'
+    def bounds(selector):
+        el = page.locator(selector)
+        return el.bounding_box() if el.count() else None
+
+    opening = {
+        'portrait': bounds('.cover-bio figure'), 'identity': bounds('.cover-bio h1'),
+        'intro': bounds('.cover-deck'), 'link': bounds('.site-header nav a[href="/writing/"]'),
+        'writing': bounds('.cover-writing'), 'featured': bounds('.cover-story'),
+        'background': bounds('.cover-background')
+    }
+    assert page.locator('.cover-identity h1').inner_text() == 'Josh Lane'
+    assert page.locator('.cover-identity + #discover').count() == 1
     assert 'CTO at EasyPost' not in page.title(), 'Homepage search title is employer-led'
-    for company in ('EasyPost', 'Fastly', 'Engine Yard'):
-        assert company in page.locator('.background-section').inner_text(), f'Missing career context: {company}'
-    if opening['writing']:
-        assert opening['firstSection'] == 'discover' and opening['firstDestination'] == 'writing', 'Writing must lead discovery immediately after the introduction'
-        assert opening['writing']['bottom'] <= opening['background']['top'] + 1, 'Career history precedes writing'
-        assert page.locator('.site-header nav a').first.get_attribute('href') == '/writing/', 'Primary link must lead to essays'
-        items = page.locator('.home-writing .writing-item')
-        assert 1 <= items.count() <= 3, 'Expected latest published essays, not placeholders'
-        assert not items.locator('time').count(), 'Homepage writing cards should not expose publication dates'
-        for item in items.all():
-            assert item.locator('h3 a').get_attribute('href').startswith('/writing/')
-            assert item.locator('p:not(.essay-meta)').inner_text().strip(), 'Missing essay description'
-            assert re.search(r'\d+ min read', item.locator('.essay-meta').inner_text()), 'Missing reading time'
-        assert page.locator('.writing-links a[href="/writing/"]').count() == 1
-        assert page.locator('.writing-links a[href="/index.xml"]').count() == 1
+    career = page.locator('#background-title').locator('..').inner_text()
+    for company in ('EasyPost', 'Fastly', 'Engine Yard', 'UPS'):
+        assert company in career, f'Missing career context: {company}'
+
+    portrait, identity = opening['portrait'], opening['identity']
+    assert 44 <= portrait['width'] <= 88, 'Portrait should stay compact'
+    assert 0 <= portrait['y'] and portrait['y'] + portrait['height'] <= height
+    assert 0 <= portrait['x'] and portrait['x'] + portrait['width'] <= identity['x']
     if width <= 700:
-        portrait = opening['portrait']
-        identity = opening['identity']
-        assert 80 <= portrait['width'] <= 120, 'Mobile portrait is not compact'
-        assert portrait['top'] >= 0 and portrait['bottom'] <= height, 'Portrait cut off in first viewport'
-        assert portrait['left'] >= 0 and portrait['right'] <= width, 'Portrait horizontally clipped'
-        assert portrait['left'] >= identity['right'] + 8, 'Portrait should sit beside the identity'
-        assert abs((portrait['top'] + portrait['bottom']) / 2 -
-                   (identity['top'] + identity['bottom']) / 2) <= 2, 'Identity and portrait are misaligned'
-        assert opening['intro']['top'] >= max(portrait['bottom'], identity['bottom']) + 12, 'Intro crowds identity'
-        assert opening['link']['bottom'] <= height - 16, 'Primary link below first viewport'
-    else:
-        assert opening['portrait']['width'] <= 161, 'Desktop portrait overwhelms the essays'
+        intro = opening['intro']
+        assert intro['y'] >= portrait['y'] + portrait['height'], 'Phone introduction crowds the identity'
+        if opening['link']:
+            assert opening['link']['y'] + opening['link']['height'] <= height - 16
     if opening['writing']:
-        assert opening['writing']['top'] <= 400, 'Introduction delays the essays'
-        assert opening['writingHeading']['bottom'] <= height - 8, 'Writing heading is below first viewport'
-        if height >= 600:
-            assert opening['firstEssay']['bottom'] <= height - 16, 'First essay title is below first viewport'
+        assert page.locator('.site-header nav a').first.get_attribute('href') == '/writing/'
+        assert page.locator('.cover-writing a[href="/writing/"]').count() == 1
+        assert page.locator('.cover-writing a[href="/index.xml"]').count() == 1
+        assert opening['writing']['y'] + opening['writing']['height'] <= opening['background']['y'] + 1
+        entries = page.locator('.cover-entry')
+        assert entries.count() <= 3
+        assert entries.count() or opening['featured'], 'Missing published writing'
+        for item in entries.all():
+            assert item.locator('h3 a').get_attribute('href').startswith('/writing/')
+            assert item.locator('.entry-description').inner_text().strip()
+            assert item.locator('time').is_visible()
+            assert re.search(r'\d+ min read', item.locator('.entry-meta').inner_text())
+        first = page.locator('.cover-story h2, .cover-entry h3').first.bounding_box()
+        assert first['y'] < height, 'First essay title should be visible in the opening viewport'
+    if opening['featured']:
+        assert page.locator('#discover > :first-child').get_attribute('id') == 'studio-cover'
+        assert opening['featured']['y'] + opening['featured']['height'] <= opening['writing']['y'] + 1
     return opening
 
 
@@ -175,8 +162,8 @@ def main():
                     assert page.locator('meta[name="site-revision"]').get_attribute('content')==manifest['revision'], f'{route}: wrong revision'
                     metrics=page.evaluate('''()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
                     nav:[...document.querySelectorAll('.site-header nav a')].map(a=>({text:a.textContent,height:a.getBoundingClientRect().height})),
-                    images:[...document.images].map(i=>{const frame=i.closest('.hero-portrait,.header-portrait');return {src:i.currentSrc,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,portrait:!!frame,radius:frame?getComputedStyle(frame).borderRadius:null}}),
-                    writingTop:document.querySelector('.home-writing')?.getBoundingClientRect().top})''')
+                    images:[...document.images].map(i=>{const frame=i.closest('.cover-bio figure,.header-portrait');return {src:i.currentSrc,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,portrait:!!frame,radius:frame?getComputedStyle(frame).borderRadius:null}}),
+                    writingTop:document.querySelector('.cover-writing')?.getBoundingClientRect().top})''')
                     metrics['identity_label_count']=verify_identity_labels(page)
                     assert metrics['scrollWidth']<=width, f'{engine} {width} {route}: horizontal overflow'
                     assert all(a['height']>=44 for a in metrics['nav']), 'Small navigation tap targets'
@@ -196,10 +183,10 @@ def main():
                     if has_writing:
                         assert page.locator('.site-header nav a').first.get_attribute('href')=='/writing/', 'Writing must be first in navigation'
                     if route=='/writing/':
-                        assert not page.locator('.writing-item time').count(), 'Writing index should not expose publication dates'
+                        assert page.locator('.reading-lead time').is_visible(), 'Latest essay is missing its date'
                     elif route.startswith('/writing/'):
                         assert not page.locator('.article-meta time').count(), 'Article header should not expose publication dates'
-                        assert re.search(r'\d+ min read', page.locator('.article-meta').inner_text()), 'Missing article reading time'
+                        assert re.search(r'\d+ min read', page.locator('.sc-meta').inner_text()), 'Missing article reading time'
                     metrics['diagrams']=verify_diagrams(page,width,out,engine,label)
                     if route=='/writing/close-the-loop/':
                         assert len(metrics['diagrams'])==2, 'Close the Loop must contain both approved diagrams'

@@ -1,9 +1,59 @@
 {{ define "main" }}
-<section class="page shell"><div class="writing-index">
-<header class="page-header"><h1>{{ .Title }}</h1><a class="feed-link" href="{{ "index.xml" | relURL }}">Subscribe via RSS</a></header>
-{{ with .Content }}<div class="prose writing-intro">{{ . }}</div>{{ end }}
-<div class="writing-grid">
-{{ range (partial "listed-pages.html" .RegularPages).ByDate.Reverse }}<article class="writing-item discovery-item"><div class="item-heading">{{ partial "writing-item-visual.html" . }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></div><p class="item-description item-copy">{{ .Description | default (.Summary | plainify) }}</p>{{ if .Draft }}<p>Draft</p>{{ end }}</article>{{ end }}
-</div>
-</div></section>
+{{ $pages := (partial "listed-pages.html" .RegularPages).ByDate.Reverse }}
+<section class="shell reading-index" aria-labelledby="writing-title">
+  <header class="reading-index-head">
+    <div>
+      <h1 id="writing-title">{{ .Title }}</h1>
+      <div class="reading-index-utilities">
+        <span>{{ len $pages }} {{ cond (eq (len $pages) 1) "essay" "essays" }}</span>
+        <a href="{{ "index.xml" | relURL }}">Subscribe via RSS</a>
+      </div>
+    </div>
+    {{ with .Content }}<div class="reading-index-intro">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ range first 1 $pages }}
+  {{ $lead := . }}
+  {{ $chapters := slice }}
+  {{ range .Fragments.Headings }}
+    {{ range where .Headings "Level" 2 }}{{ $chapters = $chapters | append . }}{{ end }}
+  {{ end }}
+  <article class="reading-lead" aria-labelledby="lead-title">
+    <div class="reading-lead-copy">
+      <div class="reading-meta">{{ if not $chapters }}{{ partial "writing-item-visual.html" . }}{{ end }}<span class="reading-lead-label">Latest essay</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time><span>{{ .ReadingTime }} min read</span></div>
+      <h2 id="lead-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Description | default (.Summary | plainify) }}</p>
+      {{ if .Draft }}<p class="draft-notice">Draft</p>{{ end }}
+    </div>
+    {{ with first 3 $chapters }}
+    <aside class="reading-lead-chapters" aria-label="Chapters in {{ $lead.Title }}">
+      <div class="reading-chapters-title">{{ partial "writing-item-visual.html" $lead }}<h3>Inside the essay</h3></div>
+      <ol>{{ range . }}
+        <li><a href="{{ printf "%s#%s" $lead.RelPermalink .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
+      {{ end }}</ol>
+    </aside>
+    {{ end }}
+  </article>
+
+  <div class="reading-chronology">
+    {{ range ($pages.GroupByDate "January 2006") }}
+      {{ $entries := where .Pages "RelPermalink" "ne" $lead.RelPermalink }}
+      {{ with $entries }}
+      <section class="reading-month" aria-labelledby="archive-{{ (index . 0).Date.Format "2006-01" }}">
+        <h2 id="archive-{{ (index . 0).Date.Format "2006-01" }}">{{ (index . 0).Date.Format "January 2006" }}</h2>
+        <div class="reading-entries">
+          {{ range . }}
+          <article class="reading-entry">
+            <div class="reading-entry-title">{{ partial "writing-item-visual.html" . }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div>
+            <p>{{ .Description | default (.Summary | plainify) }}</p>
+            <div class="reading-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time><span>{{ .ReadingTime }} min read</span>{{ if .Draft }}<span>Draft</span>{{ end }}</div>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
 {{ end }}

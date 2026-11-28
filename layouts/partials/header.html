@@ -1,6 +1,8 @@
 <header class="site-header{{ if .IsHome }} home-header{{ end }}"><div class="shell nav-shell">
+{{ if .IsHome }}<a class="site-signature" href="{{ site.Home.RelPermalink }}" aria-label="lanej.io home">lanej<span>.io</span></a>{{ end }}
 <nav aria-label="Primary navigation">
 {{ $page := . }}
+{{ $writing := partial "listed-pages.html" (where site.RegularPages "Section" "writing") }}
 {{ $links := slice
   (dict "label" "Writing" "path" "/writing/" "icon" "writing")
   (dict "label" "Labs" "path" "/labs/" "icon" "labs")
@@ -8,8 +10,8 @@
   (dict "label" "Work" "path" "/record/" "icon" "work")
   (dict "label" "About" "path" "/about/" "icon" "about") }}
 {{ range $links }}
-{{ if or (ne .icon "writing") (where site.RegularPages "Section" "writing") }}
-<a href="{{ .path | relURL }}" aria-label="{{ .label }}" title="{{ .label }}"{{ if or (eq $page.RelPermalink .path) (and (eq .icon "writing") (eq $page.Section "writing")) }} aria-current="page"{{ end }}>{{ partial "nav-icon.html" .icon }}<span class="nav-label">{{ .label }}</span></a>
+{{ if or (ne .icon "writing") $writing }}
+<a href="{{ .path | relURL }}" aria-label="{{ .label }}" title="{{ .label }}"{{ if or (eq $page.RelPermalink .path) (and (eq .icon "writing") (eq $page.Section "writing")) }} aria-current="page"{{ end }}>{{ partial "nav-icon.html" .icon }}<span class="nav-label">{{ .label }}</span>{{ if eq .icon "source" }}<span class="short-label" aria-hidden="true">Source</span>{{ end }}</a>
 {{ end }}
 {{ end }}
 </nav>

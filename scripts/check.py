@@ -1,4 +1,5 @@
 """Validate generated HTML, feed, links and image bytes; write deployment manifest."""
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
@@ -70,12 +71,9 @@ def main(root):
         for forbidden in ('New writing will appear here', 'Evidence over chronology', 'new-about-josh2.jpg', 'headshot-v4'):
             assert forbidden not in text, f'{path}: leftover placeholder or image'
 
-        relative = '/' + str(path.relative_to(root)).replace('index.html', '').replace('\\', '/')
-        if relative in ('/', '/writing/'):
-            assert not doc.select('time'), f'{path}: visible publication dates are not allowed'
         if is_article:
             assert not doc.select('time'), f'{path}: article header exposes publication dates'
-            assert doc.select('article', **{'class':'sc-article'}), f'{path}: essay bypasses shared format'
+            assert any('sc-article' in a.get('class', '').split() for a in doc.select('article')), f'{path}: essay bypasses shared format'
             assert len(doc.select('div', **{'class':'sc-section-no'})) == len(doc.select('h2')), f'{path}: a chapter lost its number'
             assert len(doc.select('div', **{'class':'footnotes'})) <= 1, f'{path}: duplicated footnote collection'
             if doc.select('div', **{'class':'article-meta'}):
@@ -127,6 +125,14 @@ def main(root):
     feed=ET.parse(root/'index.xml').getroot()
     items=feed.findall('channel/item')
     assert len(items)==len(listed_articles), 'RSS must include only listed writing'
+    if listed_articles:
+        archive = documents[root / 'writing/index.html']
+        article_links = {urlparse(item.findtext('link')).path for item in items}
+        indexed = [link.get('href') for link in archive.select('a') if link.get('href') in article_links]
+        assert indexed == [urlparse(item.findtext('link')).path for item in items], 'Archive must list every public essay once, newest first'
+        archive_dates = [stamp.get('datetime') for stamp in archive.select('time')]
+        feed_dates = [parsedate_to_datetime(item.findtext('pubDate')).date().isoformat() for item in items]
+        assert archive_dates == feed_dates, 'Archive publication dates should match the feed'
     for item in items:
         assert item.findtext('title') and item.findtext('pubDate')
         link=item.findtext('link')

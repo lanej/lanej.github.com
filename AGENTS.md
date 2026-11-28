@@ -29,10 +29,11 @@ match the build. Never call a change verified solely because a deploy job passed
 
 Writing is the primary destination. Put it first in navigation and directly after
 the compact homepage introduction, with titles, descriptions, dates, reading times,
-and archive/feed links. Career history supports the essays; keep employer context
-below them. Do not turn the introduction, site title, or description into a company
-biography. EasyPost is the current role, not the whole identity. Preserve accurate
-Fastly and Engine Yard context without inventing responsibilities or outcomes.
+and archive/feed links. Keep the current role and location beside the portrait,
+and career history below Writing and Labs. Do not turn the introduction, site
+title, or description into a company biography. EasyPost is the current role,
+not the whole identity. Preserve accurate Fastly and Engine Yard context without
+inventing responsibilities or outcomes.
 
 The career narrative runs from frontline operations through quality/software
 engineering and infrastructure to technology leadership. UPS was package handling

@@ -21,8 +21,9 @@ Shared site tokens live in `assets/css/site.css`. Accent colors come from Sage M
 
 ```css
 :root {
-  --bg: #0d1513;
-  --surface-raised: #17231e;
+  --bg: #070c0a;
+  --surface: #0d1513;
+  --surface-raised: #14201c;
   --text: #eef1ee;
   --muted: #afbbb4;
   --accent: #acc8b7;
@@ -88,20 +89,18 @@ The same subject symbol from the homepage/archive sits beside each essay title
 per-article copies of the SVG. Keep its decorative semantics and the title's
 accessible name. Printed essays omit this decorative symbol.
 
-The homepage keeps the compact introduction above a two-column destination grid:
-Writing on the left and Labs on the right. Each column needs at least 24rem, with a
-48px gutter; narrow screens and enlarged text stack Writing before Labs. Keep the
-latest three essays, reading times, archive and RSS links. Labs uses concise previews
-of the existing experiments with explicit prototype/demonstration status and links
-to their explanatory sections. Career context follows both destinations.
+The homepage opens with a compact introduction and one featured essay on a
+charcoal panel against the near-black page. Its title, description, date,
+reading time and link sit beside the cover illustration on wide screens and above
+it on phones. Below the feature, place recent writing to the left of Labs.
+Keep that reading order when the columns stack. Link to the writing archive,
+RSS and the experiments from their respective sections. Open source and Work follow.
 
-The Writing archive uses the full site shell, with its heading and introduction
-aligned to the navigation and footer left edge. The introduction keeps the 680px
-copy cap. Essays form two equal columns with a 48px gutter when each can be at
-least 24rem wide; otherwise they form one full-width column. The shell cap prevents
-a third column. Preserve newest-first DOM order, flowing left to right across each
-row. At 200% root text, the archive returns to one column. Keep titles and descriptions
-together and let rows grow with their content. Do not center the archive as an essay.
+The Writing archive leads with the latest essay and links to its opening
+chapters when available. Group the remaining essays by publication month in
+reverse chronological order. On wide screens, the month sits beside its entries,
+with the date and reading time beside each title and description. On phones,
+stack the month above its entries and their metadata below the description.
 
 Whitespace should separate ideas before borders or containers do. Prefer vertical rhythm to card proliferation.
 
@@ -109,7 +108,7 @@ Whitespace should separate ideas before borders or containers do. Prefer vertica
 
 Every essay uses `layouts/writing/single.html`, `layouts/partials/essay-content.html`, and `assets/css/essays.css`. No article-specific layout or stylesheet.
 
-- Writing link and calculated reading time appear above the title. Dates stay in metadata and RSS only.
+- The Writing link and calculated reading time appear above the title. The Contents disclosure links to the essay's headings. Show publication dates on the homepage and in the archive.
 - The title and description span the full essay width above the opening columns. The accent callout and opening prose sit beside the relevant visual beneath them. The first introductory blockquote becomes the opening callout without duplicating it; RSS keeps the authored order. Use `essay_visual` for a shared vector diagram or `essay_image` for an existing illustration. Large illustrations fade into the background; opening visuals stack below prose on phones. Print omits opening art.
 - Every Markdown H2 starts a chapter with a generated two-digit number, short accent rule, common heading size, and thin divider. H3 is an unnumbered subsection.
 - Chapters share the responsive columns described above. Headings precede prose; diagrams and tables follow it in DOM order and appear beside it on wide screens. Heading and spacing treatments stay shared.
@@ -204,6 +203,11 @@ All diagrams should:
 - avoid decorative complexity that does not encode information.
 
 Use the Midnight canvas for shared live diagram panels and the raised surface for nodes in HTML and SVG. Use sage for ordinary flow, blue for verification and evidence, amber for constraints and unverified output, copper for items that need attention, and rose for a broken guarantee. Pair each color with visible text or a distinct shape or line pattern that communicates the same meaning in grayscale and print. Illustrations, screenshots, brand marks, and data visualizations retain their own colors.
+
+The Studio cover depicts three jobs in a single copper ink on charcoal planes.
+Studio has a branching graph, Producer has schedule bars and Publisher has
+checkmarks with heavier strokes than their boxes. Use the same neutral label and
+edge colors on all three planes. The graph, bars and checks identify the jobs.
 
 Prefer CSS/HTML diagrams when they need to reflow with content. Prefer static images only when the visual cannot reasonably be represented responsively in the site system.
 
@@ -326,9 +330,11 @@ from the stylesheet being checked.
 
 | Standard | Viewrule rule |
 | --- | --- |
-| Homepage Writing and Labs share a row and shell edges on wide screens; stack in that order on phones and enlarged text, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-destinations-enlarged-order`, `home-work-follows-destinations` |
-| Writing archive heading, introduction, and left-column entries share the shell left edge within 2px | `writing-index-shell-alignment` (`align`) |
-| Two archive columns on wide screens, one at narrow widths or enlarged text; entries remain separate and read across rows | `writing-grid-right-edge`, `writing-grid-first-row`, `writing-grid-no-overlap`, `writing-grid-phone-column`, `writing-grid-enlarged-column`, `writing-grid-reading-order` |
+| The portrait fits beside the identity, and the feature title and reading link are in the first desktop viewport | `home-portrait-and-identity-no-overlap`, `home-feature-visible` |
+| Writing and Labs align below the feature on wide screens and stack in that order on phones, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-work-follows-destinations` |
+| Archive heading, lead essay and month groups align to the site shell | `writing-index-shell-alignment`, `archive-right-edge` |
+| The lead precedes the monthly archive, each title precedes its summary and month headings sit above entries on phones | `archive-chronology-order`, `archive-entries-no-overlap`, `archive-entry-order`, `archive-phone-month-order` |
+| Subject symbols fit beside their titles and stay within 32px at default text size | `discovery-visual-title-no-overlap`, `discovery-symbol-height` |
 | Fill the centered 640px column when stacked; align all wide-screen prose columns | `essay-reading-measure`, `essay-reading-measure-print-enlarged`, `essay-wide-prose-left`, `essay-wide-prose-right`, `essay-wide-support-right`, `essay-wide-columns`, `essay-prose-local-measure` |
 | Heading before prose; supporting visuals alongside on wide screens and after prose when stacked | `essay-chapter-order`, `essay-support-order-narrow`, `essay-support-order-print-enlarged`, `essay-support-columns-no-overlap` |
 | Every authored chapter and visual container remains visible | `essay-chapters-visible`, `essay-visuals-visible` (`vertical-order`) |
@@ -419,14 +425,9 @@ Readers should recognize the site before they recognize the template.
 
 ## Discovery item visuals
 
-Home Writing and Labs items and the Writing archive use a 32px subject symbol
-beside the title with a 10px gap. Descriptions use the full item width below that
-heading; the icon must not reserve a column beside the paragraph. Keep homepage
-titles at 1.6rem (1.5rem on phones), preserving the body text scale. Reading time
-and experiment status follow the description inline, separated by a muted dot.
-Use 18px vertical item padding (16px on phones) and 8px before archive links.
-At the configured desktop and 4K normal-text sizes, keep all three essay titles
-and both Labs titles visible in the first viewport; enlarged text reflows freely.
+Pair each recent essay title with its subject symbol and description. Keep dates
+and reading times together in smaller, muted type. The Labs preview uses the
+experiment's own image and identifies it as a prototype.
 
 Use shared, label-free symbols with consistent line weight and the site accent.
 At this small size, judgment and inquiry symbols identify the Damocles and Socrates
@@ -435,6 +436,6 @@ represent the route experiment and layout demonstration, not invented project lo
 Adjacent titles supply accessible context; symbols are decorative. New essays
 fall back to a document symbol.
 
-The homepage portrait sits to the left of the name and role. On desktop it spans
-the identity and introduction rows; on phones the introduction spans the full
-width below portrait and name. Keep the portrait first in the source order.
+The homepage portrait sits to the left of the name and role. The introduction
+sits alongside them on desktop and below them on phones. Keep the portrait
+first in the source order.
