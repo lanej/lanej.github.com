@@ -330,9 +330,11 @@ from the stylesheet being checked.
 
 | Standard | Viewrule rule |
 | --- | --- |
-| Homepage Writing and Labs share a row and shell edges on wide screens; stack in that order on phones and enlarged text, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-destinations-enlarged-order`, `home-work-follows-destinations` |
-| Writing archive heading, introduction, and left-column entries share the shell left edge within 2px | `writing-index-shell-alignment` (`align`) |
-| Two archive columns on wide screens, one at narrow widths or enlarged text; entries remain separate and read across rows | `writing-grid-right-edge`, `writing-grid-first-row`, `writing-grid-no-overlap`, `writing-grid-phone-column`, `writing-grid-enlarged-column`, `writing-grid-reading-order` |
+| The portrait fits beside the identity, and the feature title and reading link are in the first desktop viewport | `home-portrait-and-identity-no-overlap`, `home-feature-visible` |
+| Writing and Labs align below the feature on wide screens and stack in that order on phones, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-work-follows-destinations` |
+| Archive heading, lead essay and month groups align to the site shell | `writing-index-shell-alignment`, `archive-right-edge` |
+| The lead precedes the monthly archive, each title precedes its summary and month headings sit above entries on phones | `archive-chronology-order`, `archive-entries-no-overlap`, `archive-entry-order`, `archive-phone-month-order` |
+| Subject symbols fit beside their titles and stay within 32px at default text size | `discovery-visual-title-no-overlap`, `discovery-symbol-height` |
 | Fill the centered 640px column when stacked; align all wide-screen prose columns | `essay-reading-measure`, `essay-reading-measure-print-enlarged`, `essay-wide-prose-left`, `essay-wide-prose-right`, `essay-wide-support-right`, `essay-wide-columns`, `essay-prose-local-measure` |
 | Heading before prose; supporting visuals alongside on wide screens and after prose when stacked | `essay-chapter-order`, `essay-support-order-narrow`, `essay-support-order-print-enlarged`, `essay-support-columns-no-overlap` |
 | Every authored chapter and visual container remains visible | `essay-chapters-visible`, `essay-visuals-visible` (`vertical-order`) |

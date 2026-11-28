@@ -43,7 +43,7 @@ img,picture{display:block;max-width:100%}img{height:auto}figure{margin:0}::selec
 @media (max-width: 44em) {
   .site-header.home-header .nav-shell { grid-template-columns: 1fr; }
   .site-signature { display: none; }
-  .site-header .nav-shell { min-height: 54px; padding-block: 4px; gap: 4px; }
+  .site-header .nav-shell { min-height: 54px; padding-block: 4px; gap: 8px; }
   .site-header nav { justify-content: space-between; gap: 0; }
   .site-header nav a { min-width: 44px; font-size: .88rem; }
   .site-header nav .nav-icon { display: none; }

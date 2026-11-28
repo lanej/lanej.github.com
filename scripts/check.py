@@ -1,5 +1,5 @@
 """Validate generated HTML, feed, links and image bytes; write deployment manifest."""
-from datetime import date
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
@@ -71,10 +71,6 @@ def main(root):
         for forbidden in ('New writing will appear here', 'Evidence over chronology', 'new-about-josh2.jpg', 'headshot-v4'):
             assert forbidden not in text, f'{path}: leftover placeholder or image'
 
-        relative = '/' + str(path.relative_to(root)).replace('index.html', '').replace('\\', '/')
-        if relative in ('/', '/writing/'):
-            for stamp in doc.select('time'):
-                assert date.fromisoformat(stamp['datetime']), f'{path}: invalid publication date'
         if is_article:
             assert not doc.select('time'), f'{path}: article header exposes publication dates'
             assert any('sc-article' in a.get('class', '').split() for a in doc.select('article')), f'{path}: essay bypasses shared format'
@@ -134,7 +130,9 @@ def main(root):
         article_links = {urlparse(item.findtext('link')).path for item in items}
         indexed = [link.get('href') for link in archive.select('a') if link.get('href') in article_links]
         assert indexed == [urlparse(item.findtext('link')).path for item in items], 'Archive must list every public essay once, newest first'
-        assert len(archive.select('time')) == len(indexed), 'Missing archive publication date'
+        archive_dates = [stamp.get('datetime') for stamp in archive.select('time')]
+        feed_dates = [parsedate_to_datetime(item.findtext('pubDate')).date().isoformat() for item in items]
+        assert archive_dates == feed_dates, 'Archive publication dates should match the feed'
     for item in items:
         assert item.findtext('title') and item.findtext('pubDate')
         link=item.findtext('link')

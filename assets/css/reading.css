@@ -245,7 +245,7 @@
 @media (max-width: 44rem) {
   .reading-index-head, .reading-lead, .reading-month { grid-template-columns: minmax(0, 1fr); }
   .reading-index-head { gap: .8rem; margin-bottom: 2.15rem; }
-  .reading-index-head h1 { font-size: clamp(3.5rem, 11vw, 5rem); }
+  .reading-index-head h1 { font-size: min(clamp(3.5rem, 11vw, 5rem), 29vw); }
   .reading-lead { gap: 1.35rem; padding: 1.25rem; }
   .reading-lead h2 { margin-block: .9rem .8rem; }
   .reading-lead-chapters { padding-inline-start: 0; padding-top: 1rem; border-inline: none; border-top: 1px solid var(--line); }
