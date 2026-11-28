@@ -79,9 +79,12 @@ def main():
                     assert nodes.evaluate_all("(items) => items.every(el => getComputedStyle(el).flexDirection === 'column')"), 'Gallery node labels and details must stack'
                     markers = nodes.locator('.flow-node-role-marker')
                     assert len(set(markers.all_inner_texts())) == role_labels.count(), 'Gallery roles need distinct marks'
-                    assert nodes.evaluate_all("""items => items.slice(1).every(node =>
-                        getComputedStyle(node.querySelector('strong')).color === getComputedStyle(node).borderTopColor
-                    )"""), 'Highlighted gallery node titles must use the role outline color'
+                    assert nodes.evaluate_all("""items => items.slice(1)
+                        .filter(node => !node.matches('.flow-node-accent, .diagram-decision'))
+                        .every(node =>
+                            getComputedStyle(node.querySelector('strong')).color === getComputedStyle(node).borderTopColor
+                        )
+                    """), 'Other highlighted gallery node titles must use the role outline color'
                     for size in ('wide', 'phone'):
                         sequence = page.locator(f'[data-essay-diagram="sequence-{size}"]')
                         markers = sequence.locator('.flow-node-role-marker')

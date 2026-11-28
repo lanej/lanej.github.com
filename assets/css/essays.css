@@ -492,7 +492,7 @@
     border-color:var(--diagram-role-ink,var(--diagram-outline));
   }
   .sc-layers-figure .sc-layer-label{
-    color:var(--diagram-role-ink,var(--diagram-text));
+    color:var(--diagram-role-label,var(--diagram-role-ink,var(--diagram-text)));
   }
   .sc-layers-figure .sc-layer-number{
     background:var(--diagram-role-ink,var(--diagram-flow));
@@ -728,7 +728,7 @@
     stroke:currentColor;
   }
   [data-essay-diagram="decision-responsibility"] .decision-stages .sc-node-label {
-    color:var(--diagram-role-ink,var(--diagram-text));
+    color:var(--diagram-role-label,var(--diagram-role-ink,var(--diagram-text)));
     font-size:1rem;
     line-height:1.25;
   }
@@ -802,14 +802,14 @@
     border-color:var(--diagram-role-ink,var(--diagram-outline));border-radius:6px;
   }
   .studio-system.diagram-restyled .studio-system-number {
-    color:var(--diagram-role-ink,var(--diagram-flow));
+    color:var(--diagram-role-label,var(--diagram-role-ink,var(--diagram-text)));
   }
   .studio-system.diagram-restyled .studio-system-core .flow-node {
     display:flex;align-items:flex-start;justify-content:flex-start;margin-top:5px;
     border-color:var(--diagram-role-ink,var(--diagram-outline));
   }
   .studio-system.diagram-restyled .studio-system-core .flow-node > strong {
-    display:flex;margin:0;color:var(--diagram-role-ink,var(--diagram-text));
+    display:flex;margin:0;color:var(--diagram-role-label,var(--diagram-role-ink,var(--diagram-text)));
     font:650 1.0625rem/1.26 var(--sans);letter-spacing:normal;
   }
   .studio-system.diagram-restyled .studio-system-core .flow-node-with-detail > span {

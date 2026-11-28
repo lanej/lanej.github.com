@@ -26,6 +26,7 @@
   .diagram-input{--diagram-role-ink:var(--diagram-input-ink)}
   .diagram-delivery{--diagram-role-ink:var(--diagram-delivery-ink)}
   .diagram-decision{--diagram-role-ink:var(--diagram-decision-ink)}
+  :is(.diagram-decision,.flow-node-accent){--diagram-role-label:var(--diagram-text)}
   .diagram-repeat{--diagram-role-ink:var(--diagram-repeat-ink)}
   .diagram-skill{--diagram-role-ink:var(--diagram-skill-ink)}
 }
@@ -60,7 +61,7 @@
   }
   .flow-node-with-role-marker.flow-node-accent{--diagram-role-ink:var(--diagram-flow)}
   .flow-node-with-role-marker>strong{
-    display:flex;align-items:center;gap:7px;color:var(--diagram-role-ink,var(--diagram-text))
+    display:flex;align-items:center;gap:7px;color:var(--diagram-role-label,var(--diagram-role-ink,var(--diagram-text)))
   }
   :is(.flow-node-role-marker,.decision-stage-icon){
     background:var(--diagram-symbol-fill);color:var(--diagram-text);border-radius:4px
