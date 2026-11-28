@@ -1,7 +1,7 @@
-{{- $intent := dict "label" "Intent" "role" "input" "showRoleMarker" true -}}
+{{- $intent := dict "label" "Intent" "role" "input" -}}
 {{- $ai := dict "label" "AI" -}}
-{{- $open := slice $intent $ai (dict "label" "Output" "role" "caution" "showRoleMarker" true) -}}
-{{- $closed := slice $intent $ai (dict "label" "Action" "role" "accent" "showRoleMarker" true) (dict "label" "Environment") -}}
+{{- $open := slice $intent $ai (dict "label" "Output" "role" "caution") -}}
+{{- $closed := slice $intent $ai (dict "label" "Action" "role" "accent") (dict "label" "Environment") -}}
 {{- $paths := slice
   (dict "id" "open" "title" "Open loop" "description" "Plausible, but unverified." "stages" $open)
   (dict "id" "closed" "title" "Closed loop" "description" "Action informed by evidence." "stages" $closed "closed" true)

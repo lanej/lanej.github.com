@@ -9,7 +9,7 @@
     <p class="diagram-description diagram-figure-subtitle">The problem can cross functions. Accountability must follow the complete path.</p>
     <div class="ownership-roles">
       {{ range $roles }}
-        {{ partial "diagrams/atoms/node.html" (merge . (dict "showRoleMarker" true)) }}
+        {{ partial "diagrams/atoms/node.html" . }}
       {{ end }}
     </div>
   </div>
