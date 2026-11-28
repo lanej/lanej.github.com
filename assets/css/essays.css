@@ -725,9 +725,7 @@
     height:1.625rem;
     margin:0;
     padding:3px;
-    border-radius:4px;
-    background:var(--diagram-role-ink,var(--diagram-outline));
-    stroke:var(--diagram-canvas);
+    stroke:currentColor;
   }
   [data-essay-diagram="decision-responsibility"] .decision-stages .sc-node-label {
     color:var(--diagram-role-ink,var(--diagram-text));

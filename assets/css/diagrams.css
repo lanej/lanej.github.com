@@ -5,6 +5,7 @@
   --diagram-text:var(--text);
   --diagram-muted-text:var(--muted);
   --diagram-divider:var(--line);
+  --diagram-symbol-fill:color-mix(in srgb,var(--diagram-text) 10%,transparent);
   --diagram-outline:var(--accent-muted);
   --diagram-flow:var(--accent);
   --diagram-evidence-ink:var(--blue);
@@ -61,9 +62,11 @@
   .flow-node-with-role-marker>strong{
     display:flex;align-items:center;gap:7px;color:var(--diagram-role-ink,var(--diagram-text))
   }
+  :is(.flow-node-role-marker,.decision-stage-icon){
+    background:var(--diagram-symbol-fill);color:var(--diagram-text);border-radius:4px
+  }
   .flow-node-role-marker{
-    display:grid;place-items:center;flex:none;width:1.375rem;height:1.375rem;border-radius:4px;
-    background:var(--diagram-role-ink,var(--diagram-outline));color:var(--diagram-canvas);
+    display:grid;place-items:center;flex:none;width:1.375rem;height:1.375rem;
     font:650 .9rem/1 var(--font-sans)
   }
 }
