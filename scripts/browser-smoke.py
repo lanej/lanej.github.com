@@ -9,7 +9,7 @@ from header_checks import verify_header
 
 
 ROUTES = (
-    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/design-system/', 'design-system'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
+    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/design-system/', 'design-system'), ('/sage-midnight/', 'sage-midnight'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
 ) + tuple(
     (f'/writing/{path.parent.name}/', path.parent.name)
     for path in sorted(Path('public/writing').glob('*/index.html'))

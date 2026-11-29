@@ -17,7 +17,7 @@ When a new page needs a new treatment, extend the system deliberately. Do not cr
 
 ## Canonical tokens
 
-Shared site tokens live in `assets/css/site.css`. Accent colors come from Sage Midnight.
+[Sage Midnight](/sage-midnight/) is the site’s color theme for long-form reading and meaningful accents. Shared site tokens live in `assets/css/site.css`.
 
 ```css
 :root {

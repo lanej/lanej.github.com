@@ -30,9 +30,8 @@
 }}
 <article class="shell design-gallery">
   <header class="gallery-header">
-    <p class="gallery-theme">Sage Midnight</p>
     <h1>{{ .Title }}</h1>
-    <p>{{ .Description }}</p>
+    <p>{{ .Description }} The components use the <a href="/sage-midnight/">Sage Midnight color theme</a>.</p>
     <nav class="gallery-index" aria-label="On this page">
       <a href="#tokens">Tokens</a>
       <a href="#atoms">Atoms</a>
@@ -41,7 +40,7 @@
   </header>
 
   <section class="gallery-section" id="tokens" aria-labelledby="tokens-title">
-    <header><h2 id="tokens-title">Semantic tokens</h2><p>Each token has a job. Keep that meaning when the palette changes.</p></header>
+    <header><h2 id="tokens-title">Diagram tokens</h2><p>These tokens give the theme colors specific jobs in a diagram.</p></header>
     <ul class="gallery-token-list">
       {{ range $palette }}
         <li>

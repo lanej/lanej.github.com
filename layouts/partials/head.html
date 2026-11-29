@@ -14,6 +14,7 @@
 {{ if or $article $gallery }}{{ $styles = $styles | append (resources.Get "css/diagrams.css") (resources.Get "css/essays.css") }}{{ $bundle = "css/essays-combined.css" }}{{ end }}
 {{ if $gallery }}{{ $styles = $styles | append (resources.Get "css/design-gallery.css") }}{{ $bundle = "css/design-gallery-combined.css" }}{{ end }}
 {{ if eq .Section "writing" }}{{ $styles = $styles | append (resources.Get "css/reading.css") }}{{ $bundle = printf "css/reading-%s" (path.Base $bundle) }}{{ end }}
+{{ if eq .Layout "sage-midnight" }}{{ $styles = $styles | append (resources.Get "css/sage-midnight.css") }}{{ $bundle = "css/sage-midnight-combined.css" }}{{ end }}
 {{ $css := $styles | resources.Concat $bundle | minify | fingerprint }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
