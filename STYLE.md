@@ -17,7 +17,7 @@ When a new page needs a new treatment, extend the system deliberately. Do not cr
 
 ## Canonical tokens
 
-[Sage Midnight](/sage-midnight/) is the site’s color theme for long-form reading and meaningful accents. Shared site tokens live in `assets/css/site.css`.
+[Sage Midnight](/sage-midnight/) is a dark color profile for prose, code, and terminal interfaces. The website maps it to reading and interaction roles in `assets/css/site.css`.
 
 ```css
 :root {
@@ -219,7 +219,7 @@ Give the reader one clear place to look for the diagram's main point. Use the se
 
 ### Shared diagram components
 
-The [diagram gallery](/design-system/) renders the production partials in a dedicated page. Use it to compare tokens, node roles, and the same sequence at different container widths.
+Review the diagram partials in the essays where they appear. Compare node roles and sequence layouts at phone and desktop widths.
 
 The palette in `assets/css/site.css` supplies color values. The semantic tokens in `assets/css/diagrams.css` give those values jobs such as canvas, node fill, ordinary flow, evidence, caution, attention, and mismatch. Diagram styles consume those roles. Viewrule checks the rendered result for the current palette.
 

@@ -118,6 +118,8 @@ def main():
     live=urlparse(args.url).hostname=='lanej.io'
     report={'url':args.url,'revision':manifest['revision'],'live_custom_domain':live,'checks':[]}
     routes=[('/','home'),('/about/','about'),('/record/','work'),('/404.html','404')]
+    if '/sage-midnight/index.html' in manifest['files']:
+        routes.append(('/sage-midnight/', 'sage-midnight'))
     if '/writing/index.html' in manifest['files']:
         routes.append(('/writing/','writing'))
         articles=sorted(p for p in manifest['files'] if p.startswith('/writing/') and p.endswith('/index.html') and p!='/writing/index.html')

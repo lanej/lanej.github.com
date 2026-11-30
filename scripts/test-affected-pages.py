@@ -34,14 +34,14 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(affected_routes(['layouts/writing/list.html'], self.routes), ['/writing/'])
         self.assertEqual(affected_routes(['layouts/labs.html'], self.routes), ['/labs/'])
 
-    def test_design_gallery_renders_shared_diagram_changes(self):
-        routes = self.routes | {'/design-system/'}
+    def test_shared_diagrams_and_sage_midnight_select_their_own_pages(self):
+        routes = self.routes | {'/sage-midnight/'}
         for path in ('assets/css/diagrams.css', 'assets/css/essays.css', 'layouts/partials/diagrams/atoms/node.html'):
             with self.subTest(path=path):
-                self.assertEqual(affected_routes([path], routes), ['/design-system/', '/writing/example/'])
-        for path in ('layouts/design-system.html', 'assets/css/design-gallery.css'):
+                self.assertEqual(affected_routes([path], routes), ['/writing/example/'])
+        for path in ('layouts/sage-midnight.html', 'static/design-system/index.html'):
             with self.subTest(path=path):
-                self.assertEqual(affected_routes([path], routes), ['/design-system/'])
+                self.assertEqual(affected_routes([path], routes), ['/sage-midnight/'])
 
     def test_editorial_assets_select_their_own_consumers(self):
         self.assertEqual(affected_routes(['static/study/studio-plate.svg'], self.routes), ['/'])
@@ -237,7 +237,8 @@ class RepositoryTests(unittest.TestCase):
         self.write('public/404.html', '<main><h1>Missing page</h1></main>')
         self.write('public/previews/easy-ui/pr-29/storybook/index.html', '<div>Storybook</div>')
         self.write('public/build.json', json.dumps({'revision':'test', 'files':{
-            '/index.html':'home-digest', '/404.html':'404-digest'}}))
+            '/index.html':'home-digest', '/404.html':'404-digest', '/old/index.html':'alias-digest'},
+            'aliases': {'/old/': '/'}}))
         with patch.object(wrapper, 'ROOT', self.root):
             config = wrapper.prepare()
         self.assertEqual([page['name'] for page in config['pages']], ['home','home-enlarged','404'])
