@@ -93,11 +93,12 @@ def changed_preview_routes(root, base, available):
 
 def available_routes(public):
     # App previews are added after Hugo's validated manifest and have their own CI.
-    files = json.loads((public / 'build.json').read_text())['files']
+    manifest = json.loads((public / 'build.json').read_text())
+    files = manifest['files']
     routes = {name.removesuffix('index.html') for name in files if name.endswith('/index.html')}
     if '/404.html' in files:
         routes.add('/404.html')
-    return routes
+    return routes.difference(manifest.get('aliases', {}))
 
 
 def replace_section(body, section):

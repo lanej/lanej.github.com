@@ -2,8 +2,19 @@
 {{ $siteCSS := (resources.Get "css/site.css").Content }}
 <article class="page shell color-theme">
   <header class="page-header color-theme-header">
-    <h1>{{ .Title }}</h1>
-    <p>{{ .Description }}</p>
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </div>
+    {{ with .Params.example }}
+      <figure class="color-theme-example">
+        <blockquote>
+          <strong>{{ .label }}</strong>
+          <p>{{ .action }}</p>
+        </blockquote>
+        <figcaption>From <a href="{{ .url }}">{{ .source }}</a></figcaption>
+      </figure>
+    {{ end }}
   </header>
 
   {{ range .Params.palette }}
@@ -30,7 +41,7 @@
     </section>
   {{ end }}
 
-  <section class="color-theme-section prose" aria-label="Using the theme">
+  <section class="color-theme-section prose" aria-label="Applications">
     {{ .Content }}
   </section>
 </article>

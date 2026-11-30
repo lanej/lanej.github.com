@@ -147,11 +147,12 @@ assert 'https://raw.githubusercontent.com/owner/site/images-commit/preview.png' 
         self.assertEqual(previews.PageAssets('<img srcset="/small.png 1x, /large.png 2x">').paths,
                          {'/small.png', '/large.png'})
 
-    def test_preview_inventory_excludes_embedded_storybooks(self):
+    def test_preview_inventory_excludes_embedded_storybooks_and_redirects(self):
         with tempfile.TemporaryDirectory() as temporary:
             public = Path(temporary)
             (public / 'build.json').write_text(json.dumps({'files': {
-                '/index.html': 'home', '/about/index.html': 'about', '/404.html': 'missing'}}))
+                '/index.html': 'home', '/about/index.html': 'about', '/404.html': 'missing',
+                '/old/index.html': 'redirect'}, 'aliases': {'/old/': '/about/'}}))
             storybook = public / 'previews/easy-ui/pr-1/storybook'
             storybook.mkdir(parents=True)
             (storybook / 'index.html').write_text('App preview')

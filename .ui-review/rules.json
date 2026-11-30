@@ -1,48 +1,5 @@
 [
   {
-    "id": "design-gallery-context",
-    "type": "context",
-    "selector": ".design-gallery",
-    "required": [
-      "#tokens h2",
-      "#atoms h2",
-      "#patterns h2",
-      "#patterns figcaption"
-    ],
-    "pages": [
-      "design-system"
-    ],
-    "severity": "error",
-    "reason": "The diagram gallery gives its tokens, atoms, and patterns visible headings and explains the composition example."
-  },
-  {
-    "id": "design-gallery-node-role-labels",
-    "type": "context",
-    "selector": ".gallery-node-list .gallery-node-sample",
-    "required": [
-      ".gallery-node-role",
-      ".flow-node-role-marker"
-    ],
-    "pages": [
-      "design-system"
-    ],
-    "severity": "error",
-    "reason": "Each node sample has a role label and a visible marker so readers can distinguish examples without relying on color."
-  },
-  {
-    "id": "design-gallery-sequence-role-markers",
-    "type": "context",
-    "selector": ".gallery-sequence-phone .formalization-steps > li",
-    "required": [
-      ".flow-node-role-marker"
-    ],
-    "pages": [
-      "design-system"
-    ],
-    "severity": "error",
-    "reason": "The reference sequence shows the same role symbols used in the essay figures."
-  },
-  {
     "id": "socrates-handoff-context",
     "type": "context",
     "selector": "#workflow-figure",
@@ -282,13 +239,12 @@
   {
     "id": "midnight-diagram-sage-label",
     "type": "style",
-    "selector": ":is([data-essay-diagram], #atoms, #patterns) :is(.flow-node-accent, .diagram-decision) > :is(strong, .sc-layer-label, .studio-system-number)",
+    "selector": "[data-essay-diagram] :is(.flow-node-accent, .diagram-decision) > :is(strong, .sc-layer-label, .studio-system-number)",
     "property": "color",
     "allowed": [
       "rgb(238, 241, 238)"
     ],
     "pages": [
-      "design-system",
       "writing/close-the-loop",
       "writing/close-the-loop-enlarged",
       "writing/code-review",

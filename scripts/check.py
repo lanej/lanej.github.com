@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from PIL import Image
 
 class Document(HTMLParser):
@@ -34,11 +34,26 @@ def main(root):
         assert all(icon.convert('RGB').getpixel(point) == (13, 21, 19)
                    for point in ((0, 0), (179, 0), (0, 179), (179, 179))), 'Touch icon must have dark-green corners'
     revision = os.getenv('HUGO_PARAMS_REVISION', 'local')
+    aliases = {'/design-system/': '/sage-midnight/'}
+    for route in aliases:
+        assert (root / route.strip('/') / 'index.html').is_file(), f'Missing redirect for {route}'
     documents = {}
     for path in root.rglob('*.html'):
         text = path.read_text()
         doc = Document(text)
         documents[path] = doc
+        route = '/' + path.relative_to(root).as_posix().removesuffix('index.html')
+        if route in aliases:
+            source_url = 'https://lanej.io' + route
+            target = 'https://lanej.io' + aliases[route]
+            refresh = doc.select('meta', **{'http-equiv': 'refresh'})
+            assert len(refresh) == 1, f'{route}: expected a single redirect'
+            delay, separator, url = refresh[0]['content'].partition(';')
+            assert delay.strip() == '0' and separator and url.strip().lower().startswith('url='), f'{route}: expected immediate redirect'
+            assert urljoin(source_url, url.strip()[4:]) == target, f'{route}: wrong redirect target'
+            assert [link.get('href') for link in doc.select('link', rel='canonical')] == [target], f'{route}: wrong canonical'
+            assert any(urljoin(source_url, a.get('href', '')) == target for a in doc.select('a')), f'{route}: missing fallback link'
+            continue
         touch_links = doc.select('link', rel='apple-touch-icon')
         assert len(touch_links) == 1 and touch_links[0].get('sizes') == '180x180', f'{path}: missing 180px touch icon'
         touch_url = urlparse(touch_links[0].get('href', ''))
@@ -100,7 +115,9 @@ def main(root):
                     continue
                 # Project mounts have independent builds and verification. Wirelit
                 # is assembled after this Hugo check by build-wirelit.sh.
-                if url in ('https://lanej.io/delivery-time-estimate-viz/', 'https://lanej.io/wirelit/', 'https://lanej.io/zellij-client.nvim/'):
+                if url in ('https://lanej.io/delivery-time-estimate-viz/', 'https://lanej.io/wirelit/',
+                           'https://lanej.io/zellij-client.nvim/', 'https://lanej.io/dotfiles/design-system/sage/',
+                           'https://lanej.io/charmed/foundations.html'):
                     continue
                 target=root/unquote(parts.path.lstrip('/')) if parts.path.startswith('/') else path.parent/unquote(parts.path)
                 if not parts.path: target=path
@@ -144,7 +161,7 @@ def main(root):
         assert len(Document(body).select('a', **{'class':'footnote-ref'})) == len(documents[article].select('a', **{'class':'footnote-ref'})), 'RSS lost a footnote reference'
     # The public inventory must not become a directory of unlisted URLs or assets.
     hashes={'/'+str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name not in {'build.json','CNAME','.nojekyll'} and not is_unlisted(p)}
-    (root/'build.json').write_text(json.dumps({'revision':revision,'files':hashes},sort_keys=True))
+    (root/'build.json').write_text(json.dumps({'revision':revision,'files':hashes,'aliases':aliases},sort_keys=True))
     print(f'Passed: {len(documents)} pages, {len(articles)} articles, valid RSS and {len(hashes)} hashed files.')
 
 if __name__=='__main__':

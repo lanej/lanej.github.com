@@ -44,6 +44,8 @@ def prepare():
         path = public / name.lstrip('/')
         relative = path.parent.relative_to(public).as_posix()
         route = '/' if relative == '.' else '/' + relative + '/'
+        if route in manifest.get('aliases', {}):
+            continue
         document = PageInfo()
         document.feed(path.read_text())
         essay = document.article
