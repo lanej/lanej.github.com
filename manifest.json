@@ -1,0 +1,34 @@
+{
+  "head_sha": "a231d8b5efee2cfaa99cdb940f6d5461660ee593",
+  "build_sha": "0633d85d2f631c40a7b72ba8e18b7a22adcfc9a8",
+  "pages": [
+    {
+      "route": "/labs/",
+      "images": {
+        "mobile": {
+          "viewport": "labs-mobile.png",
+          "full": "labs-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "labs-desktop.png",
+          "full": "labs-desktop-full.png"
+        }
+      },
+      "title": "Labs"
+    },
+    {
+      "route": "/sage-midnight/",
+      "images": {
+        "mobile": {
+          "viewport": "sage-midnight-mobile.png",
+          "full": "sage-midnight-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "sage-midnight-desktop.png",
+          "full": "sage-midnight-desktop-full.png"
+        }
+      },
+      "title": "Sage Midnight"
+    }
+  ]
+}
