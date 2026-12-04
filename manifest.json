@@ -1,0 +1,48 @@
+{
+  "head_sha": "071b3ff4ec8eabc5903783bfe9ca8ce47d5e09b0",
+  "build_sha": "8301445f0d59c0ce750d0ca8153864b737c5e130",
+  "pages": [
+    {
+      "route": "/",
+      "images": {
+        "mobile": {
+          "viewport": "home-mobile.png",
+          "full": "home-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "home-desktop.png",
+          "full": "home-desktop-full.png"
+        }
+      },
+      "title": "Josh Lane"
+    },
+    {
+      "route": "/writing/",
+      "images": {
+        "mobile": {
+          "viewport": "writing-mobile.png",
+          "full": "writing-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "writing-desktop.png",
+          "full": "writing-desktop-full.png"
+        }
+      },
+      "title": "Writing"
+    },
+    {
+      "route": "/writing/studio/",
+      "images": {
+        "mobile": {
+          "viewport": "writing-studio-mobile.png",
+          "full": "writing-studio-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "writing-studio-desktop.png",
+          "full": "writing-studio-desktop-full.png"
+        }
+      },
+      "title": "Studio: A Workshop for Coding Agents"
+    }
+  ]
+}
