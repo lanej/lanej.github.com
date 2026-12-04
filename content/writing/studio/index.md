@@ -42,7 +42,7 @@ The approved plan becomes tasks. Producer selects eligible work and starts a wor
 
 The worker can produce an implementation and passing tests. That is useful evidence, not the whole answer. Review still has to ask whether the implementation matches the decision, whether the tests exercise the failure, and whether the code is understandable. If the plan calls for a PR, Publisher sends the change to GitHub and brings subsequent feedback back to the owning work. The conversation survives the handoff.
 
-## Publisher: review has a return address
+## Publisher: review has a return address {data-studio-role="Publisher"}
 
 Publishing a PR is the start of another feedback cycle. The dashboard puts deliveries needing intervention ahead of routine progress. Selecting one reveals the next safe action, the available check and review evidence, and whether a merge has actually been confirmed.
 

@@ -135,13 +135,18 @@ def main():
                     assert page.locator('.sc-hero-copy > .sc-accent').count() == 1, f'{route}: missing opening callout'
                     if label == 'studio' and width in (390, 1440):
                         marks = page.locator('.studio-system-core .studio-role-mark')
-                        assert marks.count() == 2
+                        assert marks.count() == 3
+                        stamp = 'image[href$="/logos/projects/publisher.svg"]'
+                        assert page.locator('#publisher-review-has-a-return-address').locator(stamp).count() == 1
+                        assert page.locator('.sc-hero-studio > svg').locator(stamp).count() == 1
+                        assert page.locator('.sc-hero-step').locator(stamp).count() == 1
+                        assert page.locator('.studio-system-core.diagram-delivery').locator(stamp).count() == 1
                         for mark in marks.all():
                             assert mark.evaluate('''svg => {
                                 const icon = svg.getBoundingClientRect()
                                 const title = svg.closest('strong').getBoundingClientRect()
                                 return icon.width >= 16 && icon.width <= 24 && icon.top >= title.top - 1 && icon.bottom <= title.bottom + 1
-                            }'''), 'Studio and Producer marks must fit inside their stage titles'
+                            }'''), 'Role marks must fit inside their stage titles'
                         if page.locator('.sc-hero-mobile-diagram').is_visible():
                             for mark in page.locator('.sc-hero-step .studio-role-mark').all():
                                 assert 16 <= mark.bounding_box()['width'] <= 24, 'The mobile hero must keep marks inline with stage labels'

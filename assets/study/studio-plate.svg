@@ -118,6 +118,7 @@
     <text x="490" y="72">Studio</text>
     <svg x="464" y="133" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true">{{ os.ReadFile "static/logos/projects/producer.svg" | safeHTML }}</svg>
     <text x="490" y="151">Producer</text>
-    <text x="468" y="228">Publisher</text>
+    <image x="464" y="210" width="22" height="22" href="{{ printf "data:image/svg+xml;base64,%s" (os.ReadFile "static/logos/projects/publisher.svg" | base64Encode) | safeURL }}"/>
+    <text x="490" y="228">Publisher</text>
   </g>
 </svg>
