@@ -50,7 +50,8 @@ class SelectionTests(unittest.TestCase):
     def test_studio_mark_selects_its_header_and_discovery_entries(self):
         routes = self.routes | {'/writing/studio/'}
         self.assertEqual(affected_routes(['static/logos/projects/studio.svg'], routes), ['/', '/writing/', '/writing/studio/'])
-        for source in ['static/logos/projects/producer.svg', 'layouts/partials/diagrams/atoms/studio-role-mark.html']:
+        for source in ['static/logos/projects/producer.svg', 'static/logos/projects/publisher.svg',
+                       'layouts/partials/diagrams/atoms/studio-role-mark.html']:
             self.assertEqual(affected_routes([source], routes), ['/', '/writing/studio/'])
 
     def test_labs_content_updates_home_teasers(self):

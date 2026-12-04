@@ -1,7 +1,7 @@
 {{ $stages := slice
   (dict "label" "Studio" "mark" "Studio" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
   (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Accepted change")
-  (dict "label" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "companionDetail" "Code review and publication state")
+  (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "companionDetail" "Code review and publication state")
 }}
 <figure class="essay-diagram studio-system diagram-restyled" data-essay-diagram="studio-system" aria-labelledby="studio-system-title" aria-describedby="studio-system-caption">
   <div class="studio-system-intro">

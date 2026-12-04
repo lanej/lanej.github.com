@@ -33,6 +33,8 @@ Midnight blue (`#95B5D3`), with two off-white stripes (`#EEF1EE`) on the raised
 arm. The homepage workflow and Studio essay use the same asset. Its SVG includes
 the upstream font and icon notices.
 
+Publisher’s [hand stamp](https://github.com/lanej/octo-manager/blob/b3ffa98c0cec9474ec8b0311642323345f674696/docs/brand/publisher-mark.svg) uses the original `nf-md-stamper` outline from Hack Nerd Font Mono v3.4.0. Its body is Sage Midnight rose (`#D89DAE`), with an off-white impression (`#EEF1EE`). The homepage workflow and Studio essay use the same asset. The bundled SVG includes the upstream font and icon notices.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were
