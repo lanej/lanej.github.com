@@ -138,6 +138,21 @@ def capture(args):
                 response = page.goto('http://127.0.0.1:8765' + route, wait_until='networkidle')
                 assert response and response.ok, route
                 page.evaluate('document.fonts.ready')
+                # Review captures include offscreen, lazy-loaded terminal images.
+                # Eager-load only the opted-in images in this preview browser.
+                page.locator('img[data-preview-decode]').evaluate_all(
+                    """async (images) => {
+                        for (const image of images) image.loading = 'eager';
+                        await Promise.all(images.map(async (image) => {
+                            try {
+                                await image.decode();
+                            } catch (error) {
+                                throw new Error(
+                                    'Could not decode preview image ' + (image.currentSrc || image.src) + ': ' + error
+                                );
+                            }
+                        }));
+                    }""")
                 if route in ('/record/', '/open-source/'):
                     page.locator('.work-logo img').evaluate_all(
                         '(images) => Promise.all(images.map(image => image.decode()))')
