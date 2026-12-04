@@ -50,7 +50,7 @@ Publishing a PR is the start of another feedback cycle. The dashboard puts deliv
 
 The activity view exposes a different distinction: *requesting* an operation is not the same as knowing its result. When GitHub's answer is uncertain, Publisher retains the saved request and its evidence. The next action is to reconcile that operation, not blindly run it again.
 
-{{< ui-capture id="publisher-activity" file="publisher-activity.png" mobile="publisher-activity-mobile.webp" number="04 / Publisher" title="An inspectable activity trail" alt="Publisher’s Activity view shows the saved merge request, the time of the last evidence, and the shortcut for reconciling GitHub’s uncertain response." caption="A durable operation record and its evidence survive the agent session. Publisher is still labeled Octo Manager in the captured UI pending the rename." >}}
+{{< ui-capture id="publisher-activity" file="publisher-activity.png" mobile="publisher-activity-mobile.webp" number="04 / Publisher" title="An inspectable activity trail" alt="Publisher’s Activity view shows the saved merge request, the time of the last evidence, and the shortcut for reconciling GitHub’s uncertain response." caption="Publisher retains the requested merge and the latest evidence from GitHub. Reconcile checks the saved operation before another attempt." >}}
 
 ## Neovim stays where editing happens
 
@@ -80,6 +80,6 @@ An independent readability pass is a direction I'm developing, not a claim that 
 | **[Copydesk](https://github.com/lanej/editor-interop)** | Neovim editing and feedback for host-owned documents |
 | **[Publisher](https://github.com/lanej/octo-manager)** | GitHub PR publication, checks, reviews, and delivery |
 
-Producer is a responsibility inside Studio, not a separate released project. The other three names are decisions in progress: [Stagehand](https://github.com/lanej/worktree-manager/issues/7), [Copydesk](https://github.com/lanej/editor-interop/issues/4), and [Publisher](https://github.com/lanej/octo-manager/issues/62) still have repositories or commands under their former names. The diagram shows the intended division of labor; individual integrations are at different stages of completion.
+Producer is a responsibility inside Studio, not a separate released project. The dashboard is called [Publisher](https://github.com/lanej/octo-manager/issues/62). Its repository and command are still named `octo-manager`. The [Stagehand](https://github.com/lanej/worktree-manager/issues/7) and [Copydesk](https://github.com/lanej/editor-interop/issues/4) names are still under discussion. The diagram shows the intended division of labor; individual integrations are at different stages of completion.
 
 The aim is not to remove the person from the process. It's to make substantial agent work easier to start, inspect, interrupt, revise, and finish without losing who decided what or why.

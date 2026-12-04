@@ -1,2 +1,6 @@
 {{- if and (eq .Page.Section "writing") (eq .Level 2) -}}{{ "<!--essay-chapter-->" | safeHTML }}{{- end -}}
-<h{{ .Level }} id="{{ .Anchor | safeURL }}">{{ with index .Attributes "data-studio-role" }}{{ partial "diagrams/atoms/studio-role-mark.html" . }}&nbsp;{{ end }}{{ .Text | safeHTML }}</h{{ .Level }}>
+<h{{ .Level }} id="{{ .Anchor | safeURL }}">
+{{- with index .Attributes "data-studio-role" -}}
+  <span style="display:inline-block;vertical-align:-.05em">{{ partial "diagrams/atoms/studio-role-mark.html" . }}</span>&nbsp;
+{{- end -}}
+{{ .Text | safeHTML }}</h{{ .Level }}>
