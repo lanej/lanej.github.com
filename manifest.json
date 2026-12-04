@@ -1,0 +1,20 @@
+{
+  "head_sha": "52cc5b63bc1d1d30c94f60024bf5aedf2ec8a8f5",
+  "build_sha": "d6b1d13b83fe73e3b43e6384ec834c2af076a46a",
+  "pages": [
+    {
+      "route": "/writing/studio/",
+      "images": {
+        "mobile": {
+          "viewport": "writing-studio-mobile.png",
+          "full": "writing-studio-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "writing-studio-desktop.png",
+          "full": "writing-studio-desktop-full.png"
+        }
+      },
+      "title": "Studio: A Workshop for Coding Agents"
+    }
+  ]
+}
