@@ -47,6 +47,10 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(affected_routes(['static/study/studio-plate.svg'], self.routes), ['/'])
         self.assertEqual(affected_routes(['assets/css/reading.css'], self.routes), ['/writing/', '/writing/example/'])
 
+    def test_studio_mark_selects_its_header_and_discovery_entries(self):
+        routes = self.routes | {'/writing/studio/'}
+        self.assertEqual(affected_routes(['static/logos/projects/studio.svg'], routes), ['/', '/writing/', '/writing/studio/'])
+
     def test_labs_content_updates_home_teasers(self):
         self.assertEqual(affected_routes(['content/labs.md'], self.routes), ['/', '/labs/'])
         self.assertEqual(affected_routes(['content/labs/_index.md'], self.routes), ['/', '/labs/'])
