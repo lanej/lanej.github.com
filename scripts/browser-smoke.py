@@ -134,6 +134,17 @@ def main():
                     assert page.locator('.sc-hero-art').count() == 1, f'{route}: missing opening visual'
                     assert page.locator('.sc-hero-copy > .sc-accent').count() == 1, f'{route}: missing opening callout'
                     if label == 'studio' and width in (390, 1440):
+                        marks = page.locator('.studio-system-core .studio-role-mark')
+                        assert marks.count() == 2
+                        for mark in marks.all():
+                            assert mark.evaluate('''svg => {
+                                const icon = svg.getBoundingClientRect()
+                                const title = svg.closest('strong').getBoundingClientRect()
+                                return icon.width >= 16 && icon.width <= 24 && icon.top >= title.top - 1 && icon.bottom <= title.bottom + 1
+                            }'''), 'Studio and Producer marks must fit inside their stage titles'
+                        if page.locator('.sc-hero-mobile-diagram').is_visible():
+                            for mark in page.locator('.sc-hero-step .studio-role-mark').all():
+                                assert 16 <= mark.bounding_box()['width'] <= 24, 'The mobile hero must keep marks inline with stage labels'
                         images = page.locator('.sc-ui-capture img')
                         assert images.count() == 5, 'Studio needs all five interface captures'
                         for image in images.all():

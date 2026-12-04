@@ -31,7 +31,7 @@ class PageAssets(HTMLParser):
         if tag in ('img', 'script', 'source', 'video', 'audio'):
             urls.extend(attrs.get(name, '') for name in ('src', 'poster'))
             urls.extend(item.strip().split()[0] for item in attrs.get('srcset', '').split(',') if item.strip())
-        if tag == 'link' and attrs.get('rel') in ('stylesheet', 'icon', 'apple-touch-icon'):
+        if tag == 'image' or (tag == 'link' and attrs.get('rel') in ('stylesheet', 'icon', 'apple-touch-icon')):
             urls.append(attrs.get('href', ''))
         for url in urls:
             parsed = urlsplit(url)

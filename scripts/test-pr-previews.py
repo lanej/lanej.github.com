@@ -131,6 +131,17 @@ assert 'https://raw.githubusercontent.com/owner/site/images-commit/preview.png' 
             self.assertEqual(previews.rendered_changes(['/', '/about/', '/new/'], current, baseline),
                              ['/about/', '/new/'])
 
+    def test_inline_svg_image_change_selects_only_its_consuming_page(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            current, baseline = (Path(temporary) / name for name in ('current', 'baseline'))
+            for root, mark in ((current, 'new'), (baseline, 'old')):
+                (root / 'writing/studio').mkdir(parents=True)
+                (root / 'logos').mkdir()
+                (root / 'index.html').write_text('Home')
+                (root / 'writing/studio/index.html').write_text('<svg><image href="../../logos/producer.svg"/></svg>')
+                (root / 'logos/producer.svg').write_text(mark)
+            self.assertEqual(previews.rendered_changes(['/', '/writing/studio/'], current, baseline), ['/writing/studio/'])
+
     def test_unchanged_asset_url_with_changed_image_is_a_page_change(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
