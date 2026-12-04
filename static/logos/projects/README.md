@@ -20,6 +20,13 @@ background or tint the marks to match the site.
 `lanej/wirelit/examples/site/src/assets/wirelit.svg` at commit
 `26723a19fadd88b5d4fc5b384921e3fdf1be17ca`, bundled unchanged.
 
+`studio.svg` is Studio's approved Cut aperture mark, shared with
+[`lanej/studio/docs/brand/studio-mark.svg`](https://github.com/lanej/studio/blob/628fa807fe821bc6a011d20b5d16cb13a438ba86/docs/brand/studio-mark.svg).
+Its six solid Sage blades surround a transparent hexagonal opening. The SVG is
+bundled unchanged; preserve its color, proportions, and transparent cuts.
+The shared subject-icon partial uses it in Studio's essay header and discovery
+entries, with decorative semantics supplied by the surrounding title component.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were
