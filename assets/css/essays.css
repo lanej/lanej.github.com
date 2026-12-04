@@ -100,7 +100,7 @@
 .sc-hero-art{width:100%;max-width:480px;justify-self:center}
 .sc-hero-art img{opacity:.9;mask-image:radial-gradient(ellipse at 52% 43%,#000 38%,transparent 73%)}
 .sc-hero-art .sc-caption{text-align:center}
-.sc-hero-symbol svg{width:100%;height:auto;color:var(--accent);overflow:visible}
+.sc-hero-symbol>svg{width:100%;height:auto;color:var(--accent);overflow:visible}
 .sc-hero-symbol .art-line{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.65}
 .sc-hero-symbol .art-node{fill:var(--diagram-node-fill);stroke:currentColor;stroke-width:1.5}
 .sc-hero-symbol .art-label{fill:var(--text);font:500 16px var(--sans);text-anchor:middle}
@@ -133,6 +133,7 @@
 .sc-section-visuals{align-self:start}
 .sc-hero-art{align-self:start}
 .sc-hero-mobile-diagram{display:none}
+.sc-hero-step .studio-role-mark{display:inline-block;vertical-align:-.25em;margin-inline-end:.4em}
 .sc-hero-symbol{container:hero-symbol / inline-size}
 @media screen{
 @container hero-symbol (max-width:24rem){

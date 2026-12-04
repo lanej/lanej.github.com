@@ -1,4 +1,4 @@
-{{ $captions := dict "feedback" "Close the loop against reality." "harmony" "The parts must preserve the same promise." "ownership" "Own the problem. Test the outcome." "dose" "Enough intervention to learn what matters." "memory" "Learning becomes part of the system." "studio" "Decisions and delivery are linked by a return path." }}
+{{ $captions := dict "feedback" "Close the loop against reality." "harmony" "The parts must preserve the same promise." "ownership" "Own the problem. Test the outcome." "dose" "Enough intervention to learn what matters." "memory" "Learning becomes part of the system." "studio" "Studio approves the work, Producer runs and verifies it, and Publisher returns review feedback to Studio." }}
 {{ if not (isset $captions .) }}{{ errorf "Unknown essay visual: %s" . }}{{ end }}
 {{ $steps := dict "feedback" (slice "Intent" "Action" "Reality" "Feedback") "harmony" (slice "Requirements" "Constraints" "Verification") "ownership" (slice "Problem" "Owner + authority" "Outcome") "dose" (slice "Uncertainty" "One complete path" "Evidence") "memory" (slice "Experience" "Encoded learning" "Behavior") "studio" (slice "Studio" "Producer" "Publisher") }}
 {{ $stepTones := dict "Constraints" "diagram-caution" "Verification" "diagram-evidence" "Feedback" "diagram-evidence" "Uncertainty" "diagram-caution" "Evidence" "diagram-evidence" }}
@@ -41,12 +41,14 @@
 <rect class="art-node" x="110" y="295" width="200" height="60" rx="8"/><text class="art-label" x="210" y="331">Behavior</text>
 {{ else if eq . "studio" }}
 <circle class="art-line art-soft" cx="210" cy="200" r="170"/>
-<path class="art-line" d="M210 122v33m-7-8 7 8 7-8M210 232v33m-7-8 7 8 7-8"/>
+<path class="art-line" d="M210 122v42m-7-8 7 8 7-8M210 232v42m-7-8 7 8 7-8"/>
 <path class="art-line diagram-evidence" d="M309 311h42q12 0 12-12V93q0-12-12-12h-42m10-8-10 8 10 8"/>
 <rect class="art-node" x="110" y="54" width="200" height="68" rx="8"/>
-<text class="art-label" x="210" y="94">Studio</text>
+<image href="{{ "logos/projects/studio.svg" | relURL }}" x="172" y="76" width="24" height="24"/>
+<text class="art-label" x="222" y="94">Studio</text>
 <rect class="art-node" x="110" y="164" width="200" height="68" rx="8"/>
-<text class="art-label" x="210" y="204">Producer</text>
+<image href="{{ "logos/projects/producer.svg" | relURL }}" x="162" y="186" width="24" height="24"/>
+<text class="art-label" x="222" y="204">Producer</text>
 <rect class="art-node" x="110" y="274" width="200" height="68" rx="8"/>
 <text class="art-label" x="210" y="314">Publisher</text>
 {{ end }}
@@ -54,7 +56,7 @@
 {{/* Reflow labeled diagrams on phones instead of scaling their SVG text down. */}}
 <div class="sc-hero-mobile-diagram{{ if eq . "harmony" }} sc-hero-promise{{ else if ne . "dose" }} sc-hero-cycle{{ end }}" aria-hidden="true">
 {{ if eq . "harmony" }}<div class="sc-hero-promise-label">Promise</div>{{ end }}
-<div class="sc-hero-steps">{{ range index $steps . }}<span class="sc-hero-step{{ with index $stepTones . }} {{ . }}{{ end }}">{{ . }}</span>{{ end }}</div>
+<div class="sc-hero-steps">{{ range index $steps . }}<span class="sc-hero-step{{ with index $stepTones . }} {{ . }}{{ end }}">{{ if eq $ "studio" }}{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ end }}{{ . }}</span>{{ end }}</div>
 </div>
 <figcaption class="sc-caption">{{ index $captions . }}</figcaption>
 </figure>

@@ -5,6 +5,6 @@
 {{- end -}}
 {{- $markers := dict "neutral" "•" "accent" "→" "evidence" "≡" "caution" "?" "attention" "↑" "mismatch" "×" "input" "⇥" "delivery" "↗" "decision" "◇" "repeat" "↻" "skill" "⚙︎" -}}
 <span class="flow-node flow-node-with-role-marker{{ with .detail }} flow-node-with-detail{{ end }}{{ with index $classes $role }} {{ . }}{{ end }}">
-  <strong><span class="flow-node-role-marker" aria-hidden="true">{{ index $markers $role }}</span>{{ .label }}</strong>
+  <strong><span class="flow-node-role-marker" aria-hidden="true">{{ with .mark }}{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ else }}{{ index $markers $role }}{{ end }}</span>{{ .label }}</strong>
   {{- with .detail }}<span>{{ . }}</span>{{ end -}}
 </span>

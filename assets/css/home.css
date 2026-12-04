@@ -28,13 +28,13 @@
 .read-essay:hover { background: var(--text); color: var(--text-inverse); }
 .cover-meta,.entry-meta { font: 400 .77rem/1.55 var(--font-mono); color: var(--muted); }
 .cover-meta span,.entry-meta span { margin-inline: 2px; }
-.cover-plate { --workflow-ink: var(--copper); --workflow-label: #d6d3cd; border: 0; min-width: 0; padding: 0; margin: 0; position: relative; display: flex; flex-direction: column; justify-content: center; }
+.cover-plate { --workflow-label: #d6d3cd; border: 0; min-width: 0; padding: 0; margin: 0; position: relative; display: flex; flex-direction: column; justify-content: center; }
 .plate-tabs { position: absolute; top: 12px; right: 19px; display: flex; align-items: center; gap: 14px; z-index: 1; }
 .plate-tabs label { color: var(--muted); display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 400 .78rem var(--font-mono); }
 #workflow-view:checked ~ .plate-tabs label[for="workflow-view"], #terminal-view:checked ~ .plate-tabs label[for="terminal-view"] { color: var(--text); text-decoration: underline; text-underline-offset: .42em; text-decoration-color: var(--accent); }
 #workflow-view:focus-visible ~ .plate-tabs label[for="workflow-view"], #terminal-view:focus-visible ~ .plate-tabs label[for="terminal-view"] { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .plate-stage { padding: 35px 12px 6px; }
-.plate-drawing > svg { display: block; width: 100%; height: auto; }
+.plate-drawing > img { display: block; width: 100%; height: auto; }
 .plate-terminal { display: none; padding: 8px 12px; }
 .plate-terminal picture { display: block; aspect-ratio: 580/320; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
 .plate-terminal img { width: 100%; height: 100%; object-fit: contain; }
@@ -105,8 +105,9 @@
 @media (max-width: 44em) {
   .plate-diagram { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; }
   .plate-drawing { overflow: hidden; }
-  .plate-drawing > svg { width: 145%; max-width: none; margin-left: -8%; }
+  .plate-drawing > img { width: 145%; max-width: none; margin-left: -8%; }
   .plate-legend { min-width: min(6rem,32vw); color: var(--workflow-label); display: grid; grid-template-rows: repeat(3,1fr); align-items: center; padding: 4% 0 7%; font: .83rem/1.2 var(--font-mono); }
+  .plate-legend > span { display: flex; align-items: center; gap: .35em; }
   .plate-terminal picture { aspect-ratio: auto; max-width: 24rem; margin-inline: auto; }
   .plate-terminal img { width: 100%; height: auto; aspect-ratio: 666 / 1080; }
 }

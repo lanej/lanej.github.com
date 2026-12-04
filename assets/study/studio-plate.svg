@@ -114,8 +114,10 @@
     <path d="M431 233h12l9-10h10"/>
   </g>
   <g class="labels" fill="var(--workflow-label, #d6d3cd)">
-    <text x="468" y="72">Studio</text>
-    <text x="468" y="151">Producer</text>
+    <svg x="464" y="54" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true">{{ os.ReadFile "static/logos/projects/studio.svg" | safeHTML }}</svg>
+    <text x="490" y="72">Studio</text>
+    <svg x="464" y="133" width="22" height="22" viewBox="0 0 256 256" aria-hidden="true">{{ os.ReadFile "static/logos/projects/producer.svg" | safeHTML }}</svg>
+    <text x="490" y="151">Producer</text>
     <text x="468" y="228">Publisher</text>
   </g>
 </svg>

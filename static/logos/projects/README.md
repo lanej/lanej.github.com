@@ -26,6 +26,13 @@ Preserve the six blade colors, their order, and the transparent cuts when using 
 The shared subject-icon partial uses it in Studio's essay header and discovery
 entries, with decorative semantics supplied by the surrounding title component.
 
+Producer’s open clapperboard is bundled from
+[`lanej/studio/docs/brand/producer-mark.svg`](https://github.com/lanej/studio/blob/92e69411fd62ad8c5ed9e15892f2e1f1cdbaccfc/docs/brand/producer-mark.svg). It uses the original
+`nf-md-movie_open` outline from Hack Nerd Font Mono v3.4.0. The slate is Sage
+Midnight blue (`#95B5D3`), with two off-white stripes (`#EEF1EE`) on the raised
+arm. The homepage workflow and Studio essay use the same asset. Its SVG includes
+the upstream font and icon notices.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were

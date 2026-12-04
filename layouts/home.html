@@ -31,8 +31,9 @@
         <div class="plate-tabs"><label for="workflow-view">Workflow</label><label for="terminal-view">Terminal</label></div>
         <div class="plate-stage">
           <div class="plate-diagram">
-            <div class="plate-drawing">{{ os.ReadFile "static/study/studio-plate.svg" | safeHTML }}</div>
-            <div class="plate-legend" aria-hidden="true"><span>Studio</span><span>Producer</span><span>Publisher</span></div>
+            {{ $plate := resources.Get "study/studio-plate.svg" | resources.ExecuteAsTemplate "study/studio-plate.svg" . }}
+            <div class="plate-drawing"><img class="studio-cover-art" src="{{ $plate.RelPermalink }}" width="580" height="320" alt="Studio’s decision graph above Producer’s execution schedule and Publisher’s review checks."></div>
+            <div class="plate-legend" aria-hidden="true">{{ range slice "Studio" "Producer" "Publisher" }}<span>{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ . }}</span>{{ end }}</div>
           </div>
           <div class="plate-terminal">
             <a href="{{ .RelPermalink }}studio-specification.png" aria-label="Open the full Studio specification screenshot"><picture>
