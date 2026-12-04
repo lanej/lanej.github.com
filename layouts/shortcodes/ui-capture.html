@@ -23,7 +23,7 @@
       {{- with $mobile }}
       <source media="screen and (max-width: 48rem)" srcset="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}">
       {{- end }}
-      <img src="{{ $asset.RelPermalink }}" alt="{{ $alt }}" width="{{ $asset.Width }}" height="{{ $asset.Height }}" loading="lazy" decoding="async">
+      <img src="{{ $asset.RelPermalink }}" alt="{{ $alt }}" width="{{ $asset.Width }}" height="{{ $asset.Height }}" loading="lazy" decoding="async" data-preview-decode>
     </picture>
   </a>
   <figcaption id="capture-{{ $id }}-caption">
