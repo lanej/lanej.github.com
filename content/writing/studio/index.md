@@ -80,6 +80,6 @@ An independent readability pass is a direction I'm developing, not a claim that 
 | **[Copydesk](https://github.com/lanej/copydesk)** | Neovim editing and feedback for host-owned documents |
 | **[Publisher](https://github.com/lanej/octo-manager)** | GitHub PR publication, checks, reviews, and delivery |
 
-Producer is a responsibility inside Studio, not a separate released project. The dashboard is called [Publisher](https://github.com/lanej/octo-manager/issues/62). Its repository and command are still named `octo-manager`. The [Stagehand](https://github.com/lanej/worktree-manager/issues/7) name is still under discussion. The diagram shows the intended division of labor; individual integrations are at different stages of completion.
+Producer is a responsibility inside Studio, not a separate released project. The dashboard is called [Publisher](https://github.com/lanej/octo-manager/issues/62). Its repository and command are still named `octo-manager`. Stagehand ships from [`worktree-manager`](https://github.com/lanej/worktree-manager) under the `worktree` command. The diagram shows the intended division of labor; individual integrations are at different stages of completion.
 
 The aim is not to remove the person from the process. It's to make substantial agent work easier to start, inspect, interrupt, revise, and finish without losing who decided what or why.

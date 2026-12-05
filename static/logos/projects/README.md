@@ -37,6 +37,8 @@ Publisher’s [hand stamp](https://github.com/lanej/octo-manager/blob/b3ffa98c0c
 
 Copydesk’s [pen nib](https://github.com/lanej/copydesk/blob/dcfdc1d271acee819dfd9623f2355a67ccd72a51/docs/brand/copydesk-mark.svg) uses the Font Awesome Free `nf-fa-pen_nib` glyph (`U+EE75`) from Hack Nerd Font Mono v3.4.0. The copper nib, black collar, and inset sage-gray edge identify Copydesk in the Studio essay’s editor chapter and working loop. The SVG includes the source, adaptation, and license notices.
 
+Stagehand’s [hand truck](stagehand.svg) uses the `nf-md-dolly` outline (`U+F0E9E`) from Hack Nerd Font Mono v3.4.0. Its lichen frame and wheel carry two periwinkle crates. The working loop uses this mark beside Stagehand’s workspace connection to Producer. The SVG includes upstream font and icon notices.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were

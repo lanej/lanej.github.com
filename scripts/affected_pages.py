@@ -169,6 +169,7 @@ def affected_routes(paths, available, *, root=None, base=None, page_names=None):
         'layouts/shortcodes/studio-system.html': {'/writing/studio/'},
         'static/logos/projects/producer.svg': {'/', '/writing/studio/'},
         'static/logos/projects/copydesk.svg': {'/writing/studio/'},
+        'static/logos/projects/stagehand.svg': {'/writing/studio/'},
         'static/logos/projects/publisher.svg': {'/', '/writing/studio/'},
         'layouts/partials/diagrams/atoms/studio-role-mark.html': {'/', '/writing/studio/'},
         'static/logos/projects/studio.svg': {'/', '/writing/', '/writing/studio/'},
