@@ -1,7 +1,7 @@
 {{ $stages := slice
   (dict "label" "Studio" "mark" "Studio" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
   (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Accepted change")
-  (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "companionDetail" "Code review and publication state")
+  (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "external" true "companionDetail" "Code review and publication state")
 }}
 <figure class="essay-diagram studio-system diagram-restyled" data-essay-diagram="studio-system" aria-labelledby="studio-system-title" aria-describedby="studio-system-caption">
   <div class="studio-system-intro">
@@ -18,7 +18,7 @@
             {{ partial "diagrams/atoms/node.html" $stage }}
           </div>
         </div>
-        <div class="studio-system-companion">
+        <div class="studio-system-companion{{ if $stage.external }} studio-system-external{{ end }}">
           <span class="studio-system-companion-line" aria-hidden="true"></span>
           <div class="studio-system-companion-card">
             <span class="studio-system-kicker">{{ $stage.connection }}</span>
@@ -31,9 +31,8 @@
       </li>
     {{ end }}
   </ol>
-  <div class="studio-system-return diagram-evidence">
-    <span class="studio-system-return-arrow" aria-hidden="true">↶</span>
-    <p><strong>Back to Studio</strong><span>Review feedback and results return to the owning conversation.</span></p>
-  </div>
-  <figcaption id="studio-system-caption"><span>Figure 1.</span> Connections support a shared workflow without giving every tool the same authority.</figcaption>
+  <figcaption id="studio-system-caption">
+    <span>Figure 1.</span> Copydesk and Stagehand support the workflow; GitHub is the external record.
+    <span class="studio-system-loop-caption">The return arrow carries review feedback and results from Publisher back to the owning Studio conversation.</span>
+  </figcaption>
 </figure>
