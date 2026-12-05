@@ -141,7 +141,14 @@ def main():
                         assert page.locator('.sc-hero-studio > svg').locator(stamp).count() == 1
                         assert page.locator('.sc-hero-step').locator(stamp).count() == 1
                         assert page.locator('.studio-system-core.diagram-delivery').locator(stamp).count() == 1
-                        for mark in marks.all():
+                        nib = 'image[href$="/logos/projects/copydesk.svg"]'
+                        editor_chapter = page.locator('#neovim-stays-where-editing-happens')
+                        assert editor_chapter.inner_text().strip() == 'Copydesk keeps editing in Neovim'
+                        assert editor_chapter.locator(nib).is_visible()
+                        companion = page.locator('.studio-system-companion-card strong').filter(has_text='Copydesk')
+                        assert companion.locator(nib).is_visible()
+                        assert page.locator('.studio-system-core').locator(nib).count() == 0
+                        for mark in marks.all() + companion.locator('.studio-role-mark').all():
                             assert mark.evaluate('''svg => {
                                 const icon = svg.getBoundingClientRect()
                                 const title = svg.closest('strong').getBoundingClientRect()

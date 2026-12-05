@@ -1,5 +1,5 @@
 {{ $stages := slice
-  (dict "label" "Studio" "mark" "Studio" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
+  (dict "label" "Studio" "mark" "Studio" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "companionMark" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
   (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Accepted change")
   (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "external" true "companionDetail" "Code review and publication state")
 }}
@@ -22,7 +22,7 @@
           <span class="studio-system-companion-line" aria-hidden="true"></span>
           <div class="studio-system-companion-card">
             <span class="studio-system-kicker">{{ $stage.connection }}</span>
-            {{ partial "diagrams/atoms/node.html" (dict "label" $stage.companion "detail" $stage.companionDetail) }}
+            {{ partial "diagrams/atoms/node.html" (dict "label" $stage.companion "mark" $stage.companionMark "detail" $stage.companionDetail) }}
           </div>
         </div>
         {{ with $stage.handoff }}
