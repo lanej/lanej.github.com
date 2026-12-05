@@ -20,7 +20,7 @@
 .cover h2 a, .cover h3 a { color: inherit; text-decoration: none; }
 .cover h2 a:hover, .cover h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; }
 .cover-main-title,.cover-subtitle { display: block; }
-.cover-main-title { font-size: clamp(4.5rem,8.5vw,7.6rem); font-weight: 650; letter-spacing: -.087em; line-height: .95; margin-left: -.045em; }
+.cover-main-title { font-size: clamp(4.5rem,8.5vw,7.6rem); font-weight: 650; letter-spacing: normal; line-height: .95; margin-left: -.045em; }
 .cover-subtitle { font-size: clamp(1.35rem,2.4vw,2rem); font-weight: 470; line-height: 1.2; letter-spacing: -.038em; margin-top: 10px; }
 .cover-summary { max-width: 37ch; margin: 18px 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.57; }
 .cover-action { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 26px; }
