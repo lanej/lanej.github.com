@@ -133,9 +133,27 @@ def main():
                         assert icon.evaluate('(svg) => svg.outerHTML') == essay_icons[route], f'{route}: essay icon differs from archive'
                     assert page.locator('.sc-hero-art').count() == 1, f'{route}: missing opening visual'
                     assert page.locator('.sc-hero-copy > .sc-accent').count() == 1, f'{route}: missing opening callout'
+                    if label == 'studio':
+                        loop = page.locator('[data-essay-diagram="studio-system"]')
+                        assert loop.locator('#studio-system-title image[href$="/logos/projects/studio.svg"]').is_visible()
+                        for selector, expected in (
+                            ('.studio-system-core strong', [('Indie', 'indie'), ('Producer', 'producer'), ('Publisher', 'publisher')]),
+                            ('.studio-system-companion-card strong', [('Copydesk', 'copydesk'), ('Stagehand', 'stagehand'), ('GitHub', 'github')]),
+                        ):
+                            titles = loop.locator(selector)
+                            assert [name.strip() for name in titles.all_text_contents()] == [name for name, _ in expected]
+                            for title, (_, asset) in zip(titles.all(), expected, strict=True):
+                                marker = title.locator('.flow-node-role-marker')
+                                assert marker.count() == 1 and not marker.text_content().strip(), f'{asset}: generic fallback marker'
+                                image = marker.locator(f'image[href$="/logos/projects/{asset}.svg"]')
+                                assert image.is_visible(), f'{asset}: missing brand mark'
+                                image.evaluate('''element => {
+                                    const asset = new Image()
+                                    asset.src = element.getAttribute('href')
+                                    return asset.decode()
+                                }''')
+                        assert 'owning Indie conversation' in loop.locator('figcaption').inner_text()
                     if label == 'studio' and width in (390, 1440):
-                        marks = page.locator('.studio-system-core .studio-role-mark')
-                        assert marks.count() == 3
                         stamp = 'image[href$="/logos/projects/publisher.svg"]'
                         assert page.locator('#publisher-review-has-a-return-address').locator(stamp).count() == 1
                         assert page.locator('.sc-hero-studio > svg').locator(stamp).count() == 1

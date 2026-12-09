@@ -1,11 +1,11 @@
 {{ $stages := slice
-  (dict "label" "Studio" "mark" "Studio" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "companionMark" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
+  (dict "label" "Indie" "mark" "Indie" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "companionMark" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
   (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "companionMark" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Accepted change")
-  (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "connection" "External record" "external" true "companionDetail" "Code review and publication state")
+  (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "companionMark" "GitHub" "connection" "External record" "external" true "companionDetail" "Code review and publication state")
 }}
 <figure class="essay-diagram studio-system diagram-restyled" data-essay-diagram="studio-system" aria-labelledby="studio-system-title" aria-describedby="studio-system-caption">
   <div class="studio-system-intro">
-    <h3 class="diagram-label diagram-figure-title" id="studio-system-title">The working loop</h3>
+    <h3 class="diagram-label diagram-figure-title" id="studio-system-title">{{ partial "diagrams/atoms/studio-role-mark.html" "Studio" }}The working loop</h3>
     <p class="diagram-description diagram-figure-subtitle">Three accountable stages. Two supporting tools. One return path.</p>
   </div>
   <ol class="studio-system-stages" role="list">
@@ -33,6 +33,6 @@
   </ol>
   <figcaption id="studio-system-caption">
     <span>Figure 1.</span> Copydesk and Stagehand support the workflow; GitHub is the external record.
-    <span class="studio-system-loop-caption">The return arrow carries review feedback and results from Publisher back to the owning Studio conversation.</span>
+    <span class="studio-system-loop-caption">The return arrow carries review feedback and results from Publisher back to the owning Indie conversation.</span>
   </figcaption>
 </figure>

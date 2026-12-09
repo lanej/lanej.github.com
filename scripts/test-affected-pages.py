@@ -51,6 +51,7 @@ class SelectionTests(unittest.TestCase):
         routes = self.routes | {'/writing/studio/'}
         self.assertEqual(affected_routes(['static/logos/projects/studio.svg'], routes), ['/', '/writing/', '/writing/studio/'])
         for source in ['static/logos/projects/copydesk.svg', 'static/logos/projects/stagehand.svg',
+                       'static/logos/projects/indie.svg', 'static/logos/projects/github.svg',
                        'layouts/shortcodes/studio-system.html']:
             self.assertEqual(affected_routes([source], routes), ['/writing/studio/'])
         for source in ['static/logos/projects/producer.svg', 'static/logos/projects/publisher.svg',

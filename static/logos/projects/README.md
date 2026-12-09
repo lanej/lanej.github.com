@@ -39,6 +39,10 @@ Copydesk’s [pen nib](https://github.com/lanej/copydesk/blob/dcfdc1d271acee819d
 
 Stagehand’s [hand truck](stagehand.svg) uses the `nf-md-dolly` outline (`U+F0E9E`) from Hack Nerd Font Mono v3.4.0. Its lichen frame and wheel carry two periwinkle crates. The working loop uses this mark beside Stagehand’s workspace connection to Producer. The SVG includes upstream font and icon notices.
 
+Indie's [four-pointed star](https://github.com/lanej/studio/blob/3ba9b9d8e46f5cf71cece9b9ac7aa16a09873912/indie/docs/brand/indie-mark.svg) (✦, U+2726) is bundled unchanged. It marks the lead conversation in the working loop; the full-spectrum aperture identifies the Studio collection.
+
+The [GitHub mark](https://github.com/primer/octicons/blob/3f36397ea8dc694ec2e5f10440a8a1baa19acaa7/icons/mark-github-16.svg) is the Primer Octicon in white for the dark diagram surface. It identifies the external GitHub integration, not a Studio component. Its SVG includes the upstream MIT notice.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were
