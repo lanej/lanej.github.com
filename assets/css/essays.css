@@ -197,7 +197,9 @@
   text-transform:uppercase;
   letter-spacing:.12em;
   margin:0 0 5px;
+  display:flex;align-items:center;gap:7px;
 }
+.studio-system .diagram-label .studio-role-mark {flex:none}
 .studio-system .diagram-description {
   color:var(--muted);
   font:.92rem/1.5 var(--sans);

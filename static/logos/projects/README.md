@@ -35,6 +35,14 @@ the upstream font and icon notices.
 
 Publisher’s [hand stamp](https://github.com/lanej/octo-manager/blob/b3ffa98c0cec9474ec8b0311642323345f674696/docs/brand/publisher-mark.svg) uses the original `nf-md-stamper` outline from Hack Nerd Font Mono v3.4.0. Its body is Sage Midnight rose (`#D89DAE`), with an off-white impression (`#EEF1EE`). The homepage workflow and Studio essay use the same asset. The bundled SVG includes the upstream font and icon notices.
 
+Copydesk’s [pen nib](https://github.com/lanej/copydesk/blob/dcfdc1d271acee819dfd9623f2355a67ccd72a51/docs/brand/copydesk-mark.svg) uses the Font Awesome Free `nf-fa-pen_nib` glyph (`U+EE75`) from Hack Nerd Font Mono v3.4.0. The copper nib, black collar, and inset sage-gray edge identify Copydesk in the Studio essay’s editor chapter and working loop. The SVG includes the source, adaptation, and license notices.
+
+Stagehand’s [hand truck](stagehand.svg) uses the `nf-md-dolly` outline (`U+F0E9E`) from Hack Nerd Font Mono v3.4.0. Its lichen frame and wheel carry two periwinkle crates. The working loop uses this mark beside Stagehand’s workspace connection to Producer. The SVG includes upstream font and icon notices.
+
+Indie's [four-pointed star](https://github.com/lanej/studio/blob/3ba9b9d8e46f5cf71cece9b9ac7aa16a09873912/indie/docs/brand/indie-mark.svg) (✦, U+2726) is bundled unchanged. It marks the lead conversation in the working loop; the full-spectrum aperture identifies the Studio collection.
+
+The [GitHub mark](https://github.com/primer/octicons/blob/3f36397ea8dc694ec2e5f10440a8a1baa19acaa7/icons/mark-github-16.svg) is the Primer Octicon in white for the dark diagram surface. It identifies the external GitHub integration, not a Studio component. Its SVG includes the upstream MIT notice.
+
 ## Contribution avatars
 
 GitHub repository-owner avatars requested at 96px. The original five were
