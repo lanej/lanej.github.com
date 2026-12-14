@@ -52,7 +52,8 @@ The image bytes are bundled unchanged and displayed with the same circular frame
 and contain sizing as the company marks. These are the avatars shown for each
 repository's owner on GitHub; personal account avatars are not project trademarks.
 GitHub returned a 420 × 420 PNG for focus.nvim and an 80 × 80 JPEG for
-umya-spreadsheet; the other files are 96 × 96 PNGs.
+umya-spreadsheet. The December 14, 2026 additions include two JPEGs and one
+47 × 47 PNG; the other files are 96 × 96 PNGs.
 
 | Project | Repository owner | Avatar source |
 | --- | --- | --- |
@@ -66,6 +67,14 @@ umya-spreadsheet; the other files are 96 × 96 PNGs.
 | [jnv](https://github.com/ynqa/jnv) | ynqa (personal account) | [jnv-github.png](https://avatars.githubusercontent.com/u/6745370?v=4&s=96) |
 | [Sinatra](https://github.com/sinatra/sinatra) | sinatra (organization) | [sinatra-github.png](https://avatars.githubusercontent.com/u/8312?v=4&s=96) |
 | [fog-aws](https://github.com/fog/fog-aws) | fog (organization) | [fog-aws-github.png](https://avatars.githubusercontent.com/u/991149?v=4&s=96) |
+| [Lumis](https://github.com/leandrocp/lumis) | leandrocp | [lumis-github.jpg](https://avatars.githubusercontent.com/u/36407?v=4&s=96) |
+| [kagi](https://github.com/bcspragu/kagi) | bcspragu | [kagi-github.jpg](https://avatars.githubusercontent.com/u/2402010?v=4&s=96) |
+| [EasyPost Ruby](https://github.com/EasyPost/easypost-ruby) | EasyPost | [easypost-github.png](https://avatars.githubusercontent.com/u/2636464?v=4&s=96) |
+| [Fastly Terraform provider, fastly_nsq, fastly-rails](https://github.com/fastly/terraform-provider-fastly) | fastly | [fastly-github.png](https://avatars.githubusercontent.com/u/777070?v=4&s=96) |
+| [RubyGems](https://github.com/ruby/rubygems) | ruby | [rubygems-github.png](https://avatars.githubusercontent.com/u/210414?v=4&s=96) |
+| [Helm Classic](https://github.com/helm/helm-classic) | helm | [helm-classic-github.png](https://avatars.githubusercontent.com/u/15859888?v=4&s=96) |
+| [Deis](https://github.com/deis/deis) | deis | [deis-github.png](https://avatars.githubusercontent.com/u/6117407?v=4&s=96) |
+| [ActiveModelSerializers](https://github.com/rails-api/active_model_serializers) | rails-api | [active-model-serializers-github.png](https://avatars.githubusercontent.com/u/2820360?v=4&s=96) |
 
 Sources were resolved from each repository's `owner.avatar_url` in the GitHub API.
 Keep the original colors and proportions. Asset attribution does not imply
