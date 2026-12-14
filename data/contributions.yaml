@@ -74,6 +74,15 @@
   summary: Changed the Kagi command-line client's output to plain Markdown so search results can be piped into terminal renderers like Glow.
   url: https://github.com/bcspragu/kagi/pull/2
   label: Markdown search output
+- project: EasyPost Toggles
+  logo: /logos/projects/easypost-github.png
+  date: '2024-04-13'
+  summary: Made Ruby feature-flag checks accept partial subject data so new targeting fields could be added without breaking existing callers. Also removed the order dependency between subjects and entities.
+  url: https://github.com/EasyPost/toggles/pull/18
+  label: Partial subject support
+  related:
+    - url: https://github.com/EasyPost/toggles/pull/17
+      label: Order-independent targeting
 - project: EasyPost Ruby
   logo: /logos/projects/easypost-github.png
   date: '2022-03-04'
