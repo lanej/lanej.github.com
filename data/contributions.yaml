@@ -1,4 +1,10 @@
 # Selected upstream contributions; dates record when changes landed, not ongoing maintenance.
+- project: Lumis
+  logo: /logos/projects/lumis-github.jpg
+  date: '2026-12-13'
+  summary: Added syntax highlighting for rendered Unix manual pages. Headings, options, and references get distinct styles, with GNU- and BSD-style regression tests that check the original text is preserved.
+  url: https://github.com/leandrocp/lumis/pull/2199
+  label: Rendered manual-page highlighting
 - project: Paseo
   logo: /logos/projects/paseo-github.png
   date: '2026-10-22'
@@ -62,6 +68,82 @@
   summary: Added configuration-file support for custom keybindings and styles, using the XDG configuration-directory conventions.
   url: https://github.com/ynqa/jnv/pull/70
   label: Configuration-file support
+- project: kagi
+  logo: /logos/projects/kagi-github.jpg
+  date: '2024-12-30'
+  summary: Changed the Kagi command-line client's output to plain Markdown so search results can be piped into terminal renderers like Glow.
+  url: https://github.com/bcspragu/kagi/pull/2
+  label: Markdown search output
+- project: EasyPost Toggles
+  logo: /logos/projects/easypost-github.png
+  date: '2024-04-13'
+  summary: Made Ruby feature-flag checks accept partial subject data so new targeting fields could be added without breaking existing callers. Also removed the order dependency between subjects and entities.
+  url: https://github.com/EasyPost/toggles/pull/18
+  label: Partial subject support
+  related:
+    - url: https://github.com/EasyPost/toggles/pull/17
+      label: Order-independent targeting
+- project: EasyPost Ruby
+  logo: /logos/projects/easypost-github.png
+  date: '2022-03-04'
+  summary: Made resources enumerable across API pages so Ruby callers can use lazy iteration and stop without loading the entire collection.
+  url: https://github.com/EasyPost/easypost-ruby/pull/143
+  label: Resource enumeration across pages
+- project: Fastly Terraform provider
+  logo: /logos/projects/fastly-github.png
+  date: '2018-08-21'
+  summary: Made resource deletion succeed when Fastly reports the resource is already gone, allowing Terraform to finish the cleanup.
+  url: https://github.com/fastly/terraform-provider-fastly/pull/89
+  label: Idempotent resource deletion
+- project: fastly_nsq
+  logo: /logos/projects/fastly-github.png
+  date: '2018-05-30'
+  period: January–May 2018
+  summary: Moved NSQ consumers onto a shared worker pool with configurable concurrency, and added lifecycle callbacks for instrumentation.
+  url: https://github.com/fastly/fastly_nsq/pull/65
+  label: Shared consumer worker pool
+  related:
+    - url: https://github.com/fastly/fastly_nsq/pull/77
+      label: Lifecycle instrumentation hooks
+- project: fastly-rails
+  logo: /logos/projects/fastly-github.png
+  date: '2017-02-03'
+  summary: Added support for serving cached responses while they revalidate or when the origin returns an error.
+  url: https://github.com/fastly/fastly-rails/pull/73
+  label: Stale response controls
+- project: RubyGems
+  logo: /logos/projects/rubygems-github.png
+  date: '2016-02-10'
+  summary: Scoped sign-in credentials to the correct gem host and made gem publishing honor a package's allowed push host when no host is explicitly configured.
+  url: https://github.com/ruby/rubygems/pull/1485
+  label: Host-specific sign-in credentials
+  related:
+    - url: https://github.com/ruby/rubygems/pull/1486
+      label: Default to the allowed push host
+- project: Helm Classic
+  logo: /logos/projects/helm-classic-github.png
+  date: '2015-12-21'
+  summary: Added linting for charts supplied by path and separated warnings from errors in lint output.
+  url: https://github.com/helm/helm-classic/pull/355
+  label: Chart linting by path
+  related:
+    - url: https://github.com/helm/helm-classic/pull/362
+      label: Separate warnings and errors
+- project: Deis
+  logo: /logos/projects/deis-github.png
+  date: '2015-09-14'
+  summary: Made the builder check out Git submodules in custom buildpacks so their dependencies are present at build time.
+  url: https://github.com/deis/deis/pull/4445
+  label: Custom buildpack submodules
+- project: ActiveModelSerializers
+  logo: /logos/projects/active-model-serializers-github.png
+  date: '2015-08-12'
+  summary: Made it possible for serializers to expose a different ID or type from the underlying model.
+  url: https://github.com/rails-api/active_model_serializers/pull/1034
+  label: Custom serialized IDs
+  related:
+    - url: https://github.com/rails-api/active_model_serializers/pull/1037
+      label: Custom serialized types
 - project: Sinatra
   logo: /logos/projects/sinatra-github.png
   date: '2011-09-22'
