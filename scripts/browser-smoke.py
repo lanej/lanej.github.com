@@ -17,6 +17,25 @@ ROUTES = (
 VIEWPORTS = ((320, 480), (390, 664), (768, 900), (961, 900), (1100, 900), (1440, 900))
 
 
+def verify_sage_palette(page):
+    families = json.loads(Path('data/sage.json').read_text())['families']
+    swatches = [color for family in families for color in family['swatches']]
+    headings = page.locator('.color-theme-section h2 a')
+    assert [title.strip() for title in headings.all_text_contents()] == [family['name'] for family in families]
+    links = page.locator('.color-theme-color')
+    assert links.count() == len(swatches) == 32
+    actual = links.evaluate_all("""links => links.map(link => [
+        link.querySelector('strong').textContent,
+        link.querySelector('code').textContent,
+        new URL(link.href).searchParams.get('q'),
+        getComputedStyle(link.querySelector('.color-theme-swatch')).backgroundColor
+    ])""")
+    for color, row in zip(swatches, actual):
+        value = color['hex']
+        rgb = tuple(bytes.fromhex(value[1:]))
+        assert row == [color['name'], value, value, f'rgb{rgb}'], row
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8765/')
@@ -105,6 +124,7 @@ def main():
                         assert item.locator('time').is_visible()
                 elif route == '/sage-midnight/':
                     assert page.locator('h1').inner_text() == 'Sage Midnight'
+                    verify_sage_palette(page)
                     assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://lanej.io/sage-midnight/'
                 elif route == '/writing/':
                     entries = page.locator('.reading-lead, .reading-entry')

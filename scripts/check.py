@@ -115,6 +115,8 @@ def main(root):
                     continue
                 # Project mounts have independent builds and verification. Wirelit
                 # is assembled after this Hugo check by build-wirelit.sh.
+                if parts.netloc == 'lanej.io' and parts.path == '/dotfiles/design-system/tokens/':
+                    continue
                 if url in ('https://lanej.io/delivery-time-estimate-viz/', 'https://lanej.io/wirelit/',
                            'https://lanej.io/zellij-client.nvim/', 'https://lanej.io/dotfiles/design-system/sage/',
                            'https://lanej.io/charmed/foundations.html'):

@@ -4,6 +4,10 @@ Start with [AGENTS.md](../AGENTS.md) for editing constraints and
 [STYLE.md](../STYLE.md) for the visual contract. Edit source, never generated
 `public/`. Keep one publishing path.
 
+## Sage Midnight
+
+The palette page and shared CSS use the same pinned color export as Charmed. To update them, change `REVISION` in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit both `data/sage.json` and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift. Use `--dotfiles /path/to/dotfiles` for a local checkout containing the pinned commit. Hugo reads only the checked-in files.
+
 ## Build and verify
 
 The commands below use the Linux x86-64 Hugo installer. On other platforms,

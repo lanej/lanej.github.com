@@ -1,30 +1,25 @@
 ---
 title: Sage Midnight
 layout: sage-midnight
-description: A high-contrast dark color profile for prose, code, and terminal interfaces. Deep green and off-white keep long passages readable. Pale sage picks out links and navigation.
+description: A dark palette for reading, writing code, and working in a terminal. Its 32 colors take their names from the Northern California coast.
 example:
   label: Merge outcome unknown
   action: Reconcile the saved merge operation in Activity.
   source: Publisher’s Attention view
   url: /writing/studio/#publisher-review-has-a-return-address
-palette:
-  - id: foundation
-    title: The everyday palette
-    description: Off-white on midnight has a contrast ratio of 16.3 to 1. Keeping that pair for most text leaves room for a few accents to stand out.
-    colors:
-      - {name: Midnight, token: "--surface", use: Terminal canvas and web panels}
-      - {name: Off-white, token: "--text", use: Reading text and strong labels}
-      - {name: Sage, token: "--accent", use: Links and navigation}
-  - id: accents
-    title: When to add color
-    description: Amber, copper, and rose carry warnings, attention, and errors. Blue has a narrower role in evidence and syntax. Color just the word, marker, or outline that needs emphasis.
-    colors:
-      - {name: Amber, token: "--amber", use: A warning or an unresolved question}
-      - {name: Copper, token: "--copper", use: Something needs attention}
-      - {name: Rose, token: "--rose", use: An error or a conflict}
-      - {name: Lavender, token: "--focus-ring", use: The keyboard focus outline}
-      - {name: Blue, token: "--blue", use: Evidence in an essay or a keyword in code}
+families:
+  redwood-shade: Midnight is the terminal background. Pine raises a panel above it, and Spruce marks a selection.
+  bay-fog: Mist is ordinary terminal text. Snow gives strong labels and the prose on this site a little more contrast.
+  understory: Sage picks out links and keywords. Lichen marks strings, and Fern signals success.
+  pacific-dusk: Local calls use Cyan. Imported calls use Deep Cyan, with Slate for the module name.
+  campfire: Amber signals a warning, Copper calls for attention, and Rose marks an error. Blush highlights a search match.
 ---
+## How the shades work
+
+Four of the 28 base colors have a darker companion. In `order.total = 42`, Teal marks the member `total` and Deep Teal marks the number `42`. Deep Cyan marks imported calls, Deep Blue marks constants, and Deep Periwinkle separates enum variants from their types.
+
+The generator starts with each base color in OKLCH. It lowers lightness by 0.0589, adds 0.0463 to chroma, and rotates hue by 5°. If needed, it raises lightness in steps of 0.0005 until the shade fits sRGB and reaches at least 4.5∶1 contrast on Midnight, Pine, and Spruce.
+
 ## Where to use it
 
 The [dotfiles preset](https://lanej.io/dotfiles/design-system/sage/) applies Sage Midnight to Neovim, tmux, and Zellij. It also installs native themes for Codex CLI and Claude Code. Codex uses the profile for code and diffs. Claude Code carries it into prompts, status indicators, and transcripts.
