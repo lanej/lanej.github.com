@@ -19,9 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'lanej/lanej.github.com'
 DOMAIN = 'https://lanej.io'
 START, END = '<!-- site-preview:start -->', '<!-- site-preview:end -->'
-FAST_PATHS = {'AGENTS.md', 'docs/development.md', '.github/workflows/pages.yml',
-              '.github/workflows/site-preview-refresh.yml',
-              'scripts/site-pr-previews.py', 'scripts/test-site-pr-previews.py'}
 
 
 def read(url, data=None, method=None):
@@ -62,36 +59,50 @@ def open_prs():
         page += 1
 
 
+def bundle_artifact(artifacts):
+    """Select the newest producer attempt, or one unambiguous legacy bundle."""
+    attempts = {}
+    legacy = []
+    for artifact in artifacts:
+        if artifact['expired']:
+            continue
+        match = re.fullmatch(r'site-bundle-([1-9][0-9]*)', artifact['name'])
+        if match:
+            attempts.setdefault(int(match[1]), []).append(artifact['id'])
+        elif artifact['name'] == 'site-bundle':
+            legacy.append(artifact['id'])
+    ids = attempts[max(attempts)] if attempts else legacy
+    return ids[0] if len(ids) == 1 else None
+
+
 def production_artifact():
-    runs = api('actions/workflows/pages.yml/runs?branch=master&status=success&per_page=20')
-    for run in runs['workflow_runs']:
-        artifacts = api(f'actions/runs/{run["id"]}/artifacts')['artifacts']
-        for artifact in artifacts:
-            if artifact['name'] == 'site-bundle' and not artifact['expired']:
-                return artifact['id']
+    # A previously successful run may have been superseded by a failed retry.
+    # Never restore some older deployment just because it is still retained.
+    try:
+        revision = json.loads(read(DOMAIN + '/build.json'))['revision']
+        if not re.fullmatch('[0-9a-f]{40}', revision):
+            return None
+        runs = api('actions/workflows/pages.yml/runs?branch=master&status=success'
+                   f'&head_sha={revision}&per_page=20')
+        for run in runs['workflow_runs']:
+            if run['head_sha'] != revision or run['event'] == 'pull_request':
+                continue
+            artifacts = api(f'actions/runs/{run["id"]}/artifacts')['artifacts']
+            artifact = bundle_artifact(artifacts)
+            if artifact is not None:
+                return artifact
+    except (OSError, ValueError, KeyError, TypeError):
+        # If no verified current bundle is discoverable, fall back to a full build.
+        return None
     return None
-
-
-def fast_refresh(event, changed):
-    if event.get('inputs', {}).get('preview_refresh') in (True, 'true'):
-        return True
-    return bool(changed) and all(path in FAST_PATHS for path in changed)
 
 
 def mode():
     event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
-    changed = []
-    if os.getenv('GITHUB_EVENT_NAME') == 'pull_request':
-        pr = event['pull_request']
-        if not pr['head']['repo'] or pr['head']['repo']['full_name'] != REPOSITORY:
-            print('preview_refresh=false\nproduction_artifact=')
-            return
-        changed = subprocess.check_output(['git','diff','--name-only',pr['base']['sha'],
-                                          pr['head']['sha']],text=True).splitlines()
-    elif os.getenv('GITHUB_EVENT_NAME') == 'push' and event.get('before') != '0' * 40:
-        changed = subprocess.check_output(['git', 'diff', '--name-only', event['before'],
-                                          os.environ['GITHUB_SHA']], text=True).splitlines()
-    artifact = production_artifact() if fast_refresh(event, changed) else None
+    refresh = (os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+               and os.getenv('GITHUB_REF') == 'refs/heads/master'
+               and event.get('inputs', {}).get('preview_refresh') in (True, 'true'))
+    artifact = production_artifact() if refresh else None
     print('preview_refresh=' + ('true' if artifact else 'false'))
     print('production_artifact=' + str(artifact or ''))
 

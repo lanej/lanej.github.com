@@ -101,7 +101,7 @@ Previews refresh with the lanej.io Pages deployment, including a manual run of
 `pages.yml` on `master`. Before posting a link, confirm the preview's adjacent
 `revision.txt` matches the Easy UI PR head SHA. The workflow compares entry-point
 bytes with the tested bundle and captures each live preview at mobile and desktop
-widths. The `live-domain-verification` artifact retains those screenshots and
+widths. The `live-domain-verification-<attempt>` artifact retains those screenshots and
 the revision report.
 
 The Pages build allows 45 minutes for the retained Storybooks and site checks.
@@ -116,13 +116,17 @@ snapshots with relative navigation, isolated assets, a source revision marker,
 and `noindex, nofollow`; the canonical website and its discovery surfaces retain
 their published content.
 
-Owned PR changes request a refresh from the trusted default-branch workflow.
-Preview-only refreshes reuse the currently published, hash-verified site bundle
-instead of rebuilding Wirelit and Easy UI Storybooks. Ordinary website changes
-still run the complete build. Both modes use the same serialized Pages publisher.
-The retained production artifact lasts 14 days; if no usable artifact remains,
-refresh planning falls back to the full build. Each preview is pinned to its PR
-head, and a broken unrelated draft is isolated. Forks are excluded.
+Successful owned PR builds request a refresh from a trusted default-branch
+dispatcher. The dispatcher does not check out PR code or consume its artifacts.
+A manual `pages.yml` dispatch on `master` with `preview_refresh=true` requests
+the same refresh. Preview-only refreshes reuse the currently published,
+hash-verified site bundle instead of rebuilding Wirelit and Easy UI Storybooks.
+PR checks and master pushes always run the complete build, including tooling-only
+changes. Both modes use the same serialized Pages publisher. The retained
+production artifact lasts 14 days; if no usable artifact of the live revision
+remains, refresh planning falls back to the full build. Each preview is pinned to
+its PR head, and a broken unrelated draft is isolated. Forks are excluded. Closed
+PRs are removed at the next refresh or default-branch deployment.
 
 The publisher uses pinned Hugo without executing PR scripts or forwarding Actions
 credentials to the preview build. It verifies deployed bytes and mobile/desktop
@@ -136,20 +140,23 @@ selection uses committed changes; routine CI activity refreshes and unchanged
 pages selected for verification do not add previews. Offline draft-only edits
 need no screenshots. Preserve its HTML markers when editing the
 description. Previews use immutable URLs on `pr-previews/<number>` branches, not
-website source. Fork PRs provide the `pr-page-previews` artifact instead.
+website source. Fork PRs provide the `pr-page-previews-<attempt>` artifact instead.
 
 Merging into `master` builds and tests one Pages artifact, deploys that exact
-artifact, then verifies `https://lanej.io/`. Production checks wait for the
+artifact, then verifies `https://lanej.io/`. Artifact names include the producing
+job's run attempt; deploy-only retries use that job's retained output rather than
+selecting an older or ambiguous artifact. A rerun from an outdated master
+revision cannot publish. Production checks wait for the
 expected revision, compare response hashes with the tested artifact, decode
 images, and capture desktop/mobile screenshots. Inspect the
-`live-domain-verification` artifact. A successful deploy alone is not verification.
+`live-domain-verification-<attempt>` artifact. A successful deploy alone is not verification.
 
 GitHub Pages should use GitHub Actions as its source. The workflow includes a
 legacy-publisher sequencing safeguard; retain it until the Pages source setting
 has been confirmed. Keep the root `CNAME` marker equal to `static/CNAME`, and do
 not maintain generated root HTML separately.
 
-To recheck production, download the same run's `site-bundle` into `public/`, then:
+To recheck production, download the same run's `site-bundle-<attempt>` into `public/`, then:
 
 ```sh
 python scripts/verify.py --url https://lanej.io/ --output artifacts/live --engines chromium,webkit

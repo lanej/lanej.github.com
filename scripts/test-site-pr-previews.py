@@ -25,12 +25,71 @@ class HostedPreviewTests(unittest.TestCase):
                         dict(pr,head={'repo':{'full_name':previews.REPOSITORY},'sha':'master'})]:
             with self.assertRaises(AssertionError): previews.trusted(changed)
 
-    def test_only_explicit_refreshes_or_nonrendering_infrastructure_take_fast_path(self):
-        self.assertTrue(previews.fast_refresh({'inputs':{'preview_refresh':True}}, []))
-        self.assertTrue(previews.fast_refresh({}, ['scripts/site-pr-previews.py','AGENTS.md']))
-        self.assertFalse(previews.fast_refresh({}, []))
-        for path in ['content/about.md','layouts/baseof.html','assets/css/site.css','data/work.yaml']:
-            self.assertFalse(previews.fast_refresh({}, ['AGENTS.md', path]))
+    def test_only_explicit_master_dispatch_can_take_fast_path(self):
+        cases = [
+            ('workflow_dispatch', 'refs/heads/master', 'true', True),
+            ('workflow_dispatch', 'refs/heads/master', True, True),
+            ('workflow_dispatch', 'refs/heads/master', 'false', False),
+            ('workflow_dispatch', 'refs/heads/feature', 'true', False),
+            ('push', 'refs/heads/master', 'true', False),
+            ('pull_request', 'refs/pull/87/merge', 'true', False),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)/'event.json'
+            for event, ref, refresh, expected in cases:
+                with self.subTest(event=event, ref=ref, refresh=refresh):
+                    path.write_text(json.dumps({'inputs':{'preview_refresh':refresh}}))
+                    with patch.dict(os.environ,{'GITHUB_EVENT_PATH':str(path),
+                                    'GITHUB_EVENT_NAME':event, 'GITHUB_REF':ref}), \
+                            patch.object(previews,'production_artifact',return_value=123) as artifact, \
+                            patch('sys.stdout',new_callable=io.StringIO) as output:
+                        previews.mode()
+                        self.assertEqual(artifact.called, expected)
+                        self.assertEqual(output.getvalue(), 'preview_refresh=' +
+                                         ('true\nproduction_artifact=123\n' if expected else
+                                          'false\nproduction_artifact=\n'))
+
+    def test_missing_current_bundle_falls_back_to_full_build(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)/'event.json'
+            path.write_text('{"inputs":{"preview_refresh":"true"}}')
+            with patch.dict(os.environ,{'GITHUB_EVENT_PATH':str(path),
+                            'GITHUB_EVENT_NAME':'workflow_dispatch', 'GITHUB_REF':'refs/heads/master'}), \
+                    patch.object(previews,'production_artifact',return_value=None), \
+                    patch('sys.stdout',new_callable=io.StringIO) as output:
+                previews.mode()
+                self.assertEqual(output.getvalue(), 'preview_refresh=false\nproduction_artifact=\n')
+
+    def test_bundle_selection_is_attempt_scoped_and_fails_closed_on_duplicates(self):
+        def artifact(name, id, expired=False):
+            return {'name':name,'id':id,'expired':expired}
+        self.assertEqual(previews.bundle_artifact([
+            artifact('site-bundle-1',1), artifact('site-bundle-2',2),
+            artifact('site-bundle-10',10), artifact('site-bundle-11',11,True),
+            artifact('github-pages-10',99)]), 10)
+        self.assertIsNone(previews.bundle_artifact([
+            artifact('site-bundle-2',2), artifact('site-bundle-2',3),
+            artifact('site-bundle-1',1)]))
+        self.assertEqual(previews.bundle_artifact([artifact('site-bundle',1)]), 1)
+        self.assertIsNone(previews.bundle_artifact([
+            artifact('site-bundle',1), artifact('site-bundle',2)]))
+
+    def test_production_artifact_matches_live_revision_not_an_old_successful_run(self):
+        current = {'id':2,'head_sha':SHA,'event':'push'}
+        old = {'id':1,'head_sha':'b'*40,'event':'push'}
+        with patch.object(previews,'read',return_value=json.dumps({'revision':SHA}).encode()), \
+                patch.object(previews,'api',side_effect=[
+                    {'workflow_runs':[old,current]},
+                    {'artifacts':[{'name':'site-bundle-2','id':123,'expired':False}]}]) as api:
+            self.assertEqual(previews.production_artifact(),123)
+            self.assertIn('head_sha='+SHA,api.call_args_list[0].args[0])
+            self.assertEqual(api.call_args_list[1].args[0],'actions/runs/2/artifacts')
+        with patch.object(previews,'read',return_value=json.dumps({'revision':SHA}).encode()), \
+                patch.object(previews,'api',return_value={'workflow_runs':[old]}) as api:
+            self.assertIsNone(previews.production_artifact())
+            api.assert_called_once()
+        with patch.object(previews,'read',side_effect=OSError('domain unavailable')):
+            self.assertIsNone(previews.production_artifact())
 
     def test_renderer_has_no_actions_or_github_credentials(self):
         with patch.dict(os.environ, {'PATH':'/bin','HOME':'/home/runner','GH_TOKEN':'secret',
