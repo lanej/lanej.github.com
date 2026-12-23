@@ -88,3 +88,60 @@
   .color-theme-color { break-inside: avoid; }
   .color-theme-section h2 a { color: inherit !important; }
 }
+
+/* Syntax specimens use the same foreground roles and Midnight surface as the native themes. */
+.sage-shades { margin: 1.5rem 0; }
+.prose .sage-shade-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .875rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.prose .sage-shade-pair {
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+  background: var(--sage-role-surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.prose .sage-shade-pair + .sage-shade-pair { margin-top: 0; }
+.prose .sage-shade-code {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 3.2em;
+  font: 500 clamp(.875rem, 1.8vw, 1.025rem)/1.6 var(--font-mono);
+  color: var(--sage-role-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sage-shade-line { display: block; }
+.sage-shade-code [data-shade-role] { color: var(--syntax-ink); }
+.sage-shade-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .9rem;
+}
+.sage-shade-label {
+  border-top: 4px solid var(--label-ink);
+  padding-top: .45rem;
+  min-width: 0;
+  line-height: 1.4;
+  print-color-adjust: exact;
+}
+.sage-shade-base { --label-ink: var(--base-ink); }
+.sage-shade-deep { --label-ink: var(--deep-ink); }
+.prose .sage-shade-label strong { display: block; color: var(--label-ink); font-size: .875rem; font-weight: 600; }
+.sage-shade-label small { display: block; margin-top: .15rem; color: var(--sage-role-text-muted); font-size: .8125rem; }
+.sage-shades figcaption { margin-top: .7rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+@media (max-width: 40rem) {
+  .prose .sage-shade-pairs { grid-template-columns: minmax(0, 1fr); }
+  .prose .sage-shade-code { min-height: 0; }
+}
+@media print {
+  .sage-shade-pair { print-color-adjust: exact; break-inside: avoid; }
+}

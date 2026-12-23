@@ -55,6 +55,44 @@ def verify_sage_palette(page):
         assert row == [color['name'], value, value, f'rgb{rgb}'], row
 
 
+    # Each shade specimen must render the released foreground role, not just
+    # show a sample swatch or display a plausible but unrelated color.
+    palette = {color['name']: f"rgb{tuple(bytes.fromhex(color['hex'][1:]))}" for color in swatches}
+    pairs = [
+        ('Teal', 'Member', 'Deep Teal', 'Number', [
+            ('total', 'syntax.member', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),
+        ]),
+        ('Cyan', 'Local call', 'Deep Cyan', 'Imported call', [
+            ('normalize', 'syntax.function', 'Cyan'), ('pricing', 'syntax.module', 'Slate'),
+            ('quote', 'syntax.function.imported', 'Deep Cyan'),
+        ]),
+        ('Blue', 'True literal', 'Deep Blue', 'Constant', [
+            ('true', 'syntax.boolean.true', 'Blue'), ('MAX_TOTAL', 'syntax.constant', 'Deep Blue'),
+        ]),
+        ('Periwinkle', 'Type', 'Deep Periwinkle', 'Enum variant', [
+            ('Status', 'syntax.type', 'Periwinkle'), ('Paid', 'syntax.variant', 'Deep Periwinkle'),
+        ]),
+    ]
+    specimens = page.locator('.sage-shade-pair')
+    assert specimens.count() == len(pairs)
+    for specimen, (base, base_label, deep, deep_label, roles) in zip(specimens.all(), pairs):
+        assert specimen.evaluate('(el) => getComputedStyle(el).backgroundColor') == palette['Midnight']
+        legends = specimen.locator('.sage-shade-label').evaluate_all("""items => items.map(el => [
+            el.querySelector('strong').textContent,
+            el.querySelector('small').textContent,
+            getComputedStyle(el.querySelector('strong')).color,
+            getComputedStyle(el).borderTopColor
+        ])""")
+        assert legends == [
+            [base, base_label, palette[base], palette[base]],
+            [deep, deep_label, palette[deep], palette[deep]],
+        ], legends
+        tokens = specimen.locator('[data-shade-role]').evaluate_all("""items => items.map(el => [
+            el.textContent, el.dataset.shadeRole, getComputedStyle(el).color
+        ])""")
+        assert tokens == [[token, role, palette[name]] for token, role, name in roles], tokens
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8765/')

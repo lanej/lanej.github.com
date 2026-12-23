@@ -16,7 +16,9 @@ families:
 ---
 ## How the shades work
 
-Four of the 28 base colors have a darker companion. In `order.total = 42`, Teal marks the member `total` and Deep Teal marks the number `42`. Deep Cyan marks imported calls, Deep Blue marks constants, and Deep Periwinkle separates enum variants from their types.
+Four of the 28 base colors have a darker companion. Together, they distinguish related syntax roles while retaining a common hue.
+
+{{< sage-shades >}}
 
 The generator starts with each base color in OKLCH. It lowers lightness by 0.0589, adds 0.0463 to chroma, and rotates hue by 5°. If needed, it raises lightness in steps of 0.0005 until the shade fits sRGB and reaches at least 4.5∶1 contrast on Midnight, Pine, and Spruce.
 
