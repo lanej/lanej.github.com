@@ -70,12 +70,12 @@
   .cover-meta { font-size: .75rem; }
 }
 @media (max-width: 44em) {
-  .cover-identity { display: block; padding-block: 24px 21px; }
+  .cover-identity { display: block; padding-block: 20px; }
   .cover-bio { gap: 14px; }
   .cover-bio figure { width: 54px; flex-basis: 54px; }
   .cover-bio h1 { font-size: 2.3rem; }
   .cover-bio p { margin-top: 5px; font-size: .82rem; }
-  .cover-deck { font-size: 1rem; margin: 11px 0 0; max-width: 40ch; }
+  .cover-deck { display: none; }
   .cover-story { grid-template-columns: minmax(0,1fr); }
   .cover-story-copy { padding: 24px 22px 0; }
   .cover-kicker { margin-bottom: 13px; }

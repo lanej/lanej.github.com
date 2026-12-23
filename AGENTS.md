@@ -46,8 +46,9 @@ that this was a predetermined career plan.
 
 Inspect first-viewport screenshots as well as full-page captures. On the homepage,
 show Josh’s name once in the opening. On phones, place the compact circular portrait
-beside the identity, with the introduction below; the complete portrait and primary
-link must fit before scrolling, including short viewports with browser chrome.
+beside the identity, with the descriptive introduction omitted and the featured
+essay following directly; the complete portrait and primary link must fit before
+scrolling, including short viewports with browser chrome.
 Interior headers use navigation on the left and only a 44-pixel circular home-link
 portrait on the right. Do not add visible name text to the header. Preserve the
 link’s accessible name, keyboard access, and focus outline. At normal text sizes,

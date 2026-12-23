@@ -45,8 +45,8 @@ img,picture{display:block;max-width:100%}img{height:auto}figure{margin:0}::selec
   .site-signature { display: none; }
   .site-header .nav-shell { min-height: 54px; padding-block: 4px; gap: 8px; }
   .site-header nav { justify-content: space-between; gap: 0; }
-  .site-header nav a { min-width: 44px; font-size: .88rem; }
-  .site-header nav .nav-icon { display: none; }
+  .site-header nav a { min-width: 44px; font-size: .88rem; flex-direction: column; gap: 2px; line-height: 1.2; padding-block: 2px 5px; }
+  .site-header nav .nav-icon { display: block; }
   .site-header .nav-label { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: nowrap; }
 }
 @media (max-width: 25em) {
