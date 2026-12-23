@@ -22,6 +22,25 @@ def verify_sage_palette(page):
     swatches = [color for family in families for color in family['swatches']]
     headings = page.locator('.color-theme-section h2 a')
     assert [title.strip() for title in headings.all_text_contents()] == [family['name'] for family in families]
+    marks = headings.evaluate_all("""(headings, paths) => headings.map((heading, index) => {
+        const actual = heading.querySelector('svg path');
+        const expected = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        expected.setAttribute('d', paths[index]);
+        return [Math.abs(actual.getTotalLength() - expected.getTotalLength()),
+                getComputedStyle(heading).color];
+    })""", [family["mark"]["path"] for family in families])
+    # Hugo minifies path commands, so compare geometry rather than source strings.
+    for family, mark in zip(families, marks):
+        rgb = tuple(bytes.fromhex(family["mark"]["ink"][1:]))
+        assert mark[0] < 0.01 and mark[1] == f"rgb{rgb}", mark
+    # The website reads the canonical stylesheet's role and named-color
+    # variables through its own reading-specific aliases.
+    styles = page.evaluate("""() => {
+        const css = getComputedStyle(document.documentElement);
+        return ['--text', '--sage-color-snow', '--sage-role-syntax-constant', '--syntax-constant']
+            .map(key => css.getPropertyValue(key).trim().toLowerCase());
+    }""")
+    assert styles[0] == styles[1] and styles[2] == styles[3], styles
     links = page.locator('.color-theme-color')
     assert links.count() == len(swatches) == 32
     actual = links.evaluate_all("""links => links.map(link => [

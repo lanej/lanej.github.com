@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/lanej/sage-midnight/blob/v0.1.0/design-system/generated/colors.json",
+  "source": "https://github.com/lanej/sage-midnight/blob/v0.2.0/design-system/generated/colors.json",
   "families": [
     {
       "name": "Redwood Shade",
@@ -36,7 +36,11 @@
           "name": "Moss",
           "hex": "#6B8575"
         }
-      ]
+      ],
+      "mark": {
+        "path": "M9 2 3 12h3l-4 6h14l-4-6h3L9 2Zm0 16v4m7-16 5 8h-2l3 5h-4",
+        "ink": "#ACC8B7"
+      }
     },
     {
       "name": "Bay Fog",
@@ -69,7 +73,11 @@
           "name": "Snow",
           "hex": "#EEF1EE"
         }
-      ]
+      ],
+      "mark": {
+        "path": "M2 9h12a3 3 0 1 0-3-3M5 13h14a2 2 0 1 0-2-2M2 17h12m4 0h3M7 21h10",
+        "ink": "#D7DFD9"
+      }
     },
     {
       "name": "Understory",
@@ -94,7 +102,11 @@
           "name": "Fern",
           "hex": "#A6CD82"
         }
-      ]
+      ],
+      "mark": {
+        "path": "M4 21Q6 11 19 5M7 15C3 5 14 4 21 3c-1 9-4 17-14 12Zm4-5V6m0 4 5 1",
+        "ink": "#B7CB91"
+      }
     },
     {
       "name": "Pacific Dusk",
@@ -131,7 +143,11 @@
           "name": "Lavender",
           "hex": "#C4B2D9"
         }
-      ]
+      ],
+      "mark": {
+        "path": "M5 13a7 7 0 0 1 14 0M2 13h20M5 17h14m-11 4h8M12 2v1M3 5l1 1m17-1-1 1",
+        "ink": "#B7BDE3"
+      }
     },
     {
       "name": "Campfire",
@@ -152,7 +168,11 @@
           "name": "Blush",
           "hex": "#D89DAE"
         }
-      ]
+      ],
+      "mark": {
+        "path": "M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-2-1-4-2-5 0 2-1 3-2 3 1-4 0-7-2-10Zm0 18c-4-1-2-4 0-6 1 2 4 5 0 6Z",
+        "ink": "#DDA783"
+      }
     }
   ]
 }
