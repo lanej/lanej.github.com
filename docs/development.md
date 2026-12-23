@@ -6,7 +6,7 @@ Start with [AGENTS.md](../AGENTS.md) for editing constraints and
 
 ## Sage Midnight
 
-The palette page and shared CSS use the same [Sage Midnight release](https://github.com/lanej/sage-midnight/releases) as Charmed and dotfiles. To update them, change `RELEASE` in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit both `data/sage.json` and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift. Use `--sage-midnight /path/to/sage-midnight` for a local checkout containing the pinned tag. Hugo reads only the checked-in files.
+The palette page and shared CSS use the same [Sage Midnight release](https://github.com/lanej/sage-midnight/releases) as Charmed and dotfiles. To update them, change `RELEASE` in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit `data/sage.json`, `assets/css/sage-release.css`, and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift. Use `--sage-midnight /path/to/sage-midnight` for a local checkout containing the pinned tag. Hugo reads only the checked-in files.
 
 ## Build and verify
 
