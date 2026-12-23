@@ -74,14 +74,44 @@
     "type": "min-font-size",
     "selector": ".cover-deck",
     "pages": [
-      "home"
+      "home",
+      "home-enlarged"
     ],
     "min": 16,
     "severity": "error",
     "designRules": [
       "DR-007"
     ],
-    "reason": "STYLE.md: Typography. Keep the home introduction at least 16 CSS pixels; reflow it instead of shrinking it to increase density."
+    "reason": "STYLE.md: Typography. Keep the desktop home introduction at least 16 CSS pixels; reflow it instead of shrinking it to increase density.",
+    "viewports": [
+      "tablet",
+      "breakpoint",
+      "laptop",
+      "desktop",
+      "4k"
+    ]
+  },
+  {
+    "id": "home-desktop-introduction-visible",
+    "type": "visible-count",
+    "selector": ".cover-deck",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "viewports": [
+      "tablet",
+      "breakpoint",
+      "laptop",
+      "desktop",
+      "4k"
+    ],
+    "min": 1,
+    "severity": "error",
+    "designRules": [
+      "DR-006"
+    ],
+    "reason": "STYLE.md: The descriptive introduction is visible alongside the identity above the mobile breakpoint."
   },
   {
     "id": "site-text-not-clipped",

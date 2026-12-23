@@ -11,6 +11,20 @@ def verify_header(page, width, *, allow_wrap=False):
     if header.locator('a[href="/writing/"]').count():
         expected.insert(0, 'Writing')
     assert links.evaluate_all('(items) => items.map(a => a.getAttribute("aria-label"))') == expected, 'Navigation labels/order changed'
+    mobile = page.evaluate("matchMedia('(max-width: 44em)').matches")
+    for link in links.all():
+        icon = link.locator('.nav-icon')
+        assert icon.count() == 1 and icon.is_visible(), 'Navigation glyph missing'
+        assert icon.get_attribute('aria-hidden') == 'true', 'Glyph must be decorative'
+        label = link.locator('.nav-label')
+        short = link.locator('.short-label')
+        assert label.is_visible() or (short.count() == 1 and short.is_visible()), 'Navigation lost its visible label'
+        direction = link.evaluate('(a) => getComputedStyle(a).flexDirection')
+        assert direction == ('column' if mobile else 'row'), 'Navigation glyph placement changed'
+    if home:
+        deck = page.locator('.cover-deck')
+        assert deck.count() == 1, 'Homepage description missing from source'
+        assert deck.is_visible() != mobile, 'Homepage description must be visible only above the mobile breakpoint'
     assert header.locator('.wordmark').count() == (0 if home else 1), 'Unexpected home-link count'
     if not home:
         avatar = header.get_by_role('link', name='Josh Lane — home', exact=True)

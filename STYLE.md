@@ -159,8 +159,11 @@ Links use the accent color with a thin underline where needed for legibility. Ho
 Do not invent article-specific link colors or animated treatments.
 
 Navigation uses Writing, Labs, Open source, Work, and About in that order.
-At 700px and below, show icons with accessible names; above that, show icons and
-labels. Keep 44px targets and mark the current destination with a short underline.
+At 44em and below, stack the existing sage glyphs above readable text labels
+in one navigation row at normal text sizes. Above that, keep glyphs inline
+with their labels. On narrow interior pages, retain the compact Source label
+and the full accessible name Open source. Keep 44px targets and mark the current
+destination with a short underline. Allow reflow at enlarged text sizes.
 Labs holds experiments with explicit prototype status and limitations. Open source
 includes maintained tools, dotfiles, activity, and upstream contributions, separate
 from career history. Activity is a dated public GitHub calendar snapshot, not a
@@ -349,7 +352,7 @@ from the stylesheet being checked.
 | Semantic outlines use the approved palette | `midnight-diagram-evidence-outline`, `midnight-diagram-caution-outline`, `midnight-diagram-attention-outline`, `midnight-diagram-mismatch-outline`, `midnight-opening-diagram-evidence-stroke` |
 | The evidence step in a sequence uses blue label ink on screen | `sequence-evidence-label-ink` (`style`) |
 | Blue evidence ink and connector on screen, with visible label and direction in print | `feedback-return-ink`, `feedback-return-line` (`style`), `feedback-return-context` (`context`) |
-| At least 16px home introduction text | `site-introduction-text` (`min-font-size`) |
+| At least 16px desktop home introduction text, omitted on phones | `site-introduction-text` (`min-font-size`), `home-desktop-introduction-visible` (`visible-count`); shared header browser checks verify mobile omission |
 | Page overflow and confirmed WCAG A/AA accessibility violations, including text contrast | Built-in Viewrule checks |
 
 The English essay corpus uses left-to-right text. The direction rule makes CSS
@@ -436,6 +439,7 @@ represent the route experiment and layout demonstration, not invented project lo
 Adjacent titles supply accessible context; symbols are decorative. New essays
 fall back to a document symbol.
 
-The homepage portrait sits to the left of the name and role. The introduction
-sits alongside them on desktop and below them on phones. Keep the portrait
-first in the source order.
+The homepage portrait sits to the left of the name, role and location. The
+descriptive introduction sits alongside them above 44em and is omitted visually
+on phones so the featured essay follows the identity directly. Keep the portrait
+first in the source order and retain the description in the document source.
