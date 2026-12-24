@@ -123,8 +123,8 @@ the same refresh. Preview-only refreshes reuse the currently published,
 hash-verified site bundle instead of rebuilding Wirelit and Easy UI Storybooks.
 PR checks and master pushes always run the complete build, including tooling-only
 changes. Both modes use the same serialized Pages publisher. The retained
-production artifact lasts 14 days; if no usable artifact of the live revision
-remains, refresh planning falls back to the full build. Each preview is pinned to
+production artifact lasts 14 days. The publisher runs a full build if the live
+revision differs from master or its bundle is unavailable. Each preview is pinned to
 its PR head, and a broken unrelated draft is isolated. Forks are excluded. Closed
 PRs are removed at the next refresh or default-branch deployment.
 

@@ -74,6 +74,14 @@ class HostedPreviewTests(unittest.TestCase):
         self.assertIsNone(previews.bundle_artifact([
             artifact('site-bundle',1), artifact('site-bundle',2)]))
 
+    def test_master_ahead_of_production_requires_a_full_build(self):
+        with patch.dict(os.environ, {'GITHUB_SHA':'b'*40}), \
+                patch.object(previews,'read',return_value=json.dumps({'revision':SHA}).encode()), \
+                patch.object(previews,'api') as api:
+            self.assertIsNone(previews.production_artifact())
+            api.assert_not_called()
+
+    @patch.dict(os.environ, {'GITHUB_SHA':SHA})
     def test_production_artifact_matches_live_revision_not_an_old_successful_run(self):
         current = {'id':2,'head_sha':SHA,'event':'push'}
         old = {'id':1,'head_sha':'b'*40,'event':'push'}

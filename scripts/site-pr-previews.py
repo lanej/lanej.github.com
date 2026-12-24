@@ -80,7 +80,7 @@ def production_artifact():
     # Never restore some older deployment just because it is still retained.
     try:
         revision = json.loads(read(DOMAIN + '/build.json'))['revision']
-        if not re.fullmatch('[0-9a-f]{40}', revision):
+        if not re.fullmatch('[0-9a-f]{40}', revision) or revision != os.getenv('GITHUB_SHA'):
             return None
         runs = api('actions/workflows/pages.yml/runs?branch=master&status=success'
                    f'&head_sha={revision}&per_page=20')
