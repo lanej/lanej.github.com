@@ -1,23 +1,33 @@
 {{ define "main" }}
 {{ $lookup := "https://lanej.io/dotfiles/design-system/tokens/" }}
 <article class="page shell color-theme">
+  {{ $coast := resources.Get "sage/northern-coast.webp" | fingerprint }}
+  {{ $lockup := resources.Get "sage/lockup.svg" | fingerprint }}
   <header class="page-header color-theme-header">
-    <div>
-      <h1>{{ .Title }}</h1>
-      <p>{{ .Description }}</p>
+    <div class="sage-title">
+      <h1><span>{{ .Title }}</span><img src="{{ $lockup.RelPermalink }}" width="572" height="100" alt="{{ .Title }}" aria-hidden="true"></h1>
+      <p>The Northern California coast in 32 colors.</p>
     </div>
-    {{ with .Params.example }}
-      <figure class="color-theme-example">
-        <blockquote>
-          <strong>{{ .label }}</strong>
-          <p>{{ .action }}</p>
-        </blockquote>
-        <figcaption>From <a href="{{ .url }}">{{ .source }}</a></figcaption>
-      </figure>
-    {{ end }}
+    <img class="sage-coast" src="{{ $coast.RelPermalink }}" width="2021" height="778" alt="A lighthouse on a forested bluff overlooking the Pacific at dusk." fetchpriority="high">
   </header>
 
-  <p class="color-theme-guide">Select a family or color to see its roles in the <a href="{{ $lookup }}">token reference</a>.</p>
+  <nav class="sage-key" aria-label="Color families">
+    {{ range hugo.Data.sage.families }}
+      <a href="#{{ .name | urlize }}">
+        <span class="sage-family" style="{{ printf "color:%s" .mark.ink | safeCSS }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="{{ .mark.path }}" />
+          </svg>
+          {{ .name }}
+        </span>
+        <span class="sage-band" aria-hidden="true">
+          {{ range .swatches }}<span style="{{ printf "background-color:%s" .hex | safeCSS }}"></span>{{ end }}
+        </span>
+        <svg class="sage-down" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M4 9l4 4 4-4"/></svg>
+      </a>
+    {{ end }}
+  </nav>
+  <p class="color-theme-guide"><a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="https://github.com/lanej/sage-midnight/releases/tag/v0.2.0">Get the palette</a></p>
   {{ range hugo.Data.sage.families }}
     {{ $id := .name | urlize }}
     {{ $mark := .mark }}

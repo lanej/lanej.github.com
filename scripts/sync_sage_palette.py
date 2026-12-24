@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the palette page and shared CSS from a pinned Sage Midnight export."""
+"""Refresh the palette, shared CSS and artwork from pinned Sage Midnight sources."""
 
 import argparse
 import json
@@ -12,6 +12,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/sage-midnight"
 RELEASE = "v0.2.0"
+BRAND_REVISION = "93a2e4de2ffded77de3f4c5f6590cfd44aaaa290"
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
@@ -26,10 +27,11 @@ SYNTAX = ("keyword", "constant", "operator", "type", "module", "function", "stri
           "number", "comment", "escape", "symbol", "annotation")
 
 
-def read_export(path, checkout):
+def read_export(path, checkout, revision=RELEASE):
     if checkout:
-        return subprocess.check_output(["git", "-C", checkout, "show", f"refs/tags/{RELEASE}:{path}"])
-    with urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPOSITORY}/{RELEASE}/{path}",
+        ref = f"refs/tags/{RELEASE}" if revision == RELEASE else revision
+        return subprocess.check_output(["git", "-C", checkout, "show", f"{ref}:{path}"])
+    with urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/{path}",
                                 timeout=30) as response:
         return response.read()
 
@@ -77,19 +79,23 @@ def render(colors, glyphs, stylesheet):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sage-midnight", type=Path, help="read the release tag from a local checkout")
+    parser.add_argument("--sage-midnight", type=Path, help="read the tag and artwork commit from a local checkout")
     parser.add_argument("--check", action="store_true", help="fail if the checked-in output is stale")
     args = parser.parse_args()
     inputs = (json.loads(read_export(EXPORT, args.sage_midnight)),
               tomllib.loads(read_export(GLYPHS, args.sage_midnight).decode()),
               read_export(STYLESHEET, args.sage_midnight).decode())
-    for path, content in render(*inputs).items():
+    outputs = {path: content.encode() for path, content in render(*inputs).items()}
+    for asset in ("brand/artwork/northern-coast.webp", "brand/marks/lockup.svg"):
+        outputs[f"assets/sage/{Path(asset).name}"] = read_export(asset, args.sage_midnight, BRAND_REVISION)
+    for path, content in outputs.items():
         target = ROOT / path
         if args.check:
-            if not target.exists() or target.read_text() != content:
+            if not target.exists() or target.read_bytes() != content:
                 parser.exit(1, f"{path} is stale. Run python3 scripts/sync_sage_palette.py.\n")
         else:
-            target.write_text(content)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
 
 
 if __name__ == "__main__":
