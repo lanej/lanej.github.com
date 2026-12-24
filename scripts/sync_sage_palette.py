@@ -86,7 +86,8 @@ def main():
               tomllib.loads(read_export(GLYPHS, args.sage_midnight).decode()),
               read_export(STYLESHEET, args.sage_midnight).decode())
     outputs = {path: content.encode() for path, content in render(*inputs).items()}
-    for asset in ("brand/artwork/northern-coast.webp", "brand/marks/lockup.svg"):
+    for asset in ("brand/artwork/northern-coast.webp", "brand/artwork/readme-mobile.webp",
+                  "brand/marks/lockup.svg"):
         outputs[f"assets/sage/{Path(asset).name}"] = read_export(asset, args.sage_midnight, BRAND_REVISION)
     for path, content in outputs.items():
         target = ROOT / path
