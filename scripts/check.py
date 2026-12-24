@@ -67,6 +67,18 @@ def main(root):
         assert doc.select('meta', name='site-revision')[0]['content'] == revision
         for prop in ('og:title', 'og:description', 'og:image', 'og:url'):
             assert doc.select('meta', property=prop), f'{path}: missing {prop}'
+        if route == '/sage-midnight/':
+            image = doc.select('meta', property='og:image')[0]['content']
+            image_url = urlparse(image)
+            assert image_url.path.startswith('/sage/readme-mobile'), 'Sage Midnight must use its branded share image'
+            assert image_url.path.endswith('.jpg'), 'Share image must use a widely supported JPEG'
+            assert doc.select('meta', name='twitter:image')[0]['content'] == image
+            assert doc.select('meta', name='twitter:card')[0]['content'] == 'summary_large_image'
+            with Image.open(root / unquote(image_url.path.lstrip('/'))) as card:
+                card.load()
+                assert card.format == 'JPEG'
+                assert card.size == (int(doc.select('meta', property='og:image:width')[0]['content']),
+                                     int(doc.select('meta', property='og:image:height')[0]['content']))
         assert doc.select('link', rel='canonical')
         assert doc.select('main', id='main') and doc.select('a', href='#main'), f'{path}: missing skip link'
         assert doc.select('nav', **{'aria-label':'Primary navigation'})

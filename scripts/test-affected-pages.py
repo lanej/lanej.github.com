@@ -40,7 +40,7 @@ class SelectionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(affected_routes([path], routes), ['/writing/example/'])
         for path in ('layouts/sage-midnight.html', 'layouts/shortcodes/sage-shades.html', 'data/sage.json',
-                     'assets/css/sage-midnight.css', 'assets/sage/lockup.svg', 'assets/sage/northern-coast.webp',
+                     'assets/css/sage-midnight.css', 'assets/sage/lockup.svg', 'assets/sage/northern-coast.webp', 'assets/sage/readme-mobile.webp',
                      'static/design-system/index.html'):
             with self.subTest(path=path):
                 self.assertEqual(affected_routes([path], routes), ['/sage-midnight/'])
