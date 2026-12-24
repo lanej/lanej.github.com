@@ -1,0 +1,73 @@
+/* Match the coastal GitHub masthead using the pinned Sage Midnight artwork. */
+.about-masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  min-height: 9rem;
+  aspect-ratio: 760 / 244;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.about-coast,
+.about-masthead::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.about-coast {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.about-masthead::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7, 12, 10, .78), rgba(7, 12, 10, .72) 38%, transparent 58%);
+}
+.about-masthead-identity {
+  padding: 1.5rem 4%;
+}
+.about-masthead h1 {
+  font-size: clamp(2rem, 6.4vw, 4rem);
+  font-weight: 700;
+  color: var(--text);
+}
+.about-masthead p {
+  margin: .35rem 0 0;
+  color: var(--accent);
+  font-size: clamp(1rem, 2.9vw, 1.75rem);
+  line-height: 1.35;
+}
+@media (max-width: 36rem) {
+  .about-masthead {
+    min-height: 10rem;
+  }
+  .about-masthead::after {
+    background: linear-gradient(90deg, rgba(7, 12, 10, .86), rgba(7, 12, 10, .75) 48%, rgba(7, 12, 10, .28));
+  }
+  .about-masthead-identity {
+    padding: 1.25rem 6%;
+  }
+}
+@media print {
+  .about-masthead {
+    display: block;
+    min-height: 0;
+    aspect-ratio: auto;
+    background: none;
+  }
+  .about-coast,
+  .about-masthead::after {
+    display: none;
+  }
+  .about-masthead-identity {
+    padding: 0;
+  }
+}
