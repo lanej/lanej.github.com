@@ -43,6 +43,7 @@
   letter-spacing: -.02em;
 }
 .sage-key {
+  container: sage-key / inline-size;
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -127,12 +128,15 @@
   .sage-key a { grid-template-columns: 8.7rem minmax(0, 1fr) auto; gap: .4rem; }
   .sage-family { font-size: .92rem; }
 }
-@media (max-width: 18rem) {
+/* Let enlarged labels wrap above the colors before they squeeze the band away. */
+@container sage-key (max-width: 15.5rem) {
+  .sage-family { overflow-wrap: anywhere; }
   .sage-key a { grid-template-columns: minmax(0, 1fr) auto; }
   .sage-band { grid-row: 2; grid-column: 1 / -1; }
 }
 @media (forced-colors: active), print {
   .sage-title h1 { width: auto; }
+  .sage-title p { color: inherit; }
   .sage-title h1 span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .sage-title h1 img, .sage-key, .sage-coast, .color-theme-header::after { display: none; }
 }

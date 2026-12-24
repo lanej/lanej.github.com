@@ -329,9 +329,11 @@ def main():
                     page.locator('.activity-counts summary').click()
                 if route == '/record/':
                     assert page.locator('.contributions').count() == 0
-                if route == '/labs/' and width in (320, 1440):
+                if route in ('/labs/', '/sage-midnight/') and width in (320, 390, 1440):
                     page.evaluate("document.documentElement.style.fontSize = '200%'")
                     verify_header(page, width, allow_wrap=True)
+                    if route == '/sage-midnight/':
+                        verify_sage_palette(page)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.evaluate("document.documentElement.style.fontSize = ''")
 
