@@ -3,7 +3,7 @@
 {{ if eq .RelPermalink "/about/" }}
   {{ $coast := resources.Get "sage/northern-coast.webp" | fingerprint }}
   <header class="page-header about-masthead">
-    <img class="about-coast" src="{{ $coast.RelPermalink }}" width="2021" height="778" alt="" fetchpriority="high">
+    <img class="about-coast" src="{{ $coast.RelPermalink }}" width="2021" height="778" alt="A lighthouse on a forested bluff overlooking the Pacific at dusk." fetchpriority="high">
     <div class="about-masthead-identity">
       <h1>{{ site.Title }}</h1>
       <p>CTO at EasyPost</p>
