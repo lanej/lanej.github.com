@@ -31,13 +31,20 @@
 @media screen{
   .chroma{color:var(--text);background:var(--surface)}
   .chroma .hl{background:var(--surface-hover)}
-  .chroma :is(.ln,.lnt,.c,.ch,.cm,.c1,.cs){color:var(--muted)}
-  .chroma :is(.k,.kc,.kd,.kn,.kp,.kr,.o,.ow,.or){color:var(--blue)}
-  .chroma :is(.kt,.nc,.nn){color:#b7bde3}
-  .chroma :is(.nf,.fm){color:#8cc5cc}
-  .chroma :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.sh,.si,.sx,.sr,.s1,.gi){color:#b7cb91}
-  .chroma :is(.m,.mb,.mf,.mh,.mi,.il,.mo){color:#c4b2d9}
-  .chroma :is(.cp,.cpf,.se,.ss){color:var(--amber)}
-  .chroma :is(.na,.nb,.bp){color:var(--copper)}
+  .chroma :is(.ln,.lnt){color:var(--muted)}
+  .chroma :is(.c,.ch,.cm,.c1,.cs){color:var(--syntax-comment)}
+  .chroma :is(.k,.kd,.kn,.kp,.kr){color:var(--syntax-keyword)}
+  .chroma :is(.kc,.no){color:var(--syntax-constant)}
+  .chroma :is(.o,.ow,.or){color:var(--syntax-operator)}
+  .chroma :is(.kt,.nc){color:var(--syntax-type)}
+  .chroma .nn{color:var(--syntax-module)}
+  .chroma :is(.nf,.fm){color:var(--syntax-function)}
+  .chroma :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.sh,.si,.sx,.sr,.s1){color:var(--syntax-string)}
+  .chroma :is(.m,.mb,.mf,.mh,.mi,.il,.mo){color:var(--syntax-number)}
+  .chroma :is(.cp,.cpf,.se){color:var(--syntax-escape)}
+  .chroma .ss{color:var(--syntax-symbol)}
+  .chroma :is(.na,.nd){color:var(--syntax-annotation)}
+  .chroma :is(.nb,.bp){color:var(--copper)}
+  .chroma .gi{color:var(--diff-add)}
   .chroma :is(.err,.ne,.gd,.gr,.gt){color:var(--rose)}
 }

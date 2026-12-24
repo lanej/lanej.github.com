@@ -1,0 +1,25 @@
+/* Site-specific aliases for the pinned Sage Midnight stylesheet. */
+:root {
+  --surface: var(--sage-role-surface);
+  --text: var(--sage-role-text-strong);
+  --text-inverse: var(--sage-role-text-inverse);
+  --focus-ring: var(--sage-role-focus);
+  --accent: var(--sage-role-accent);
+  --diff-add: var(--sage-role-diff-add);
+  --amber: var(--sage-role-status-warning);
+  --copper: var(--sage-role-status-attention);
+  --rose: var(--sage-role-status-error);
+  --syntax-keyword: var(--sage-role-syntax-keyword);
+  --syntax-constant: var(--sage-role-syntax-constant);
+  --syntax-operator: var(--sage-role-syntax-operator);
+  --syntax-type: var(--sage-role-syntax-type);
+  --syntax-module: var(--sage-role-syntax-module);
+  --syntax-function: var(--sage-role-syntax-function);
+  --syntax-string: var(--sage-role-syntax-string);
+  --syntax-number: var(--sage-role-syntax-number);
+  --syntax-comment: var(--sage-role-syntax-comment);
+  --syntax-escape: var(--sage-role-syntax-escape);
+  --syntax-symbol: var(--sage-role-syntax-symbol);
+  --syntax-annotation: var(--sage-role-syntax-annotation);
+  --blue: var(--sage-palette-blue);
+}

@@ -108,6 +108,9 @@ jobs:
         run: bash scripts/install-hugo.sh
       - name: Install pinned Viewrule
         run: bash scripts/install-viewrule.sh
+      - name: Verify pinned Sage Midnight palette and CSS
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/sync_sage_palette.py --check
       - name: Refresh public GitHub activity
         run: |
           python3 scripts/test-github-activity.py

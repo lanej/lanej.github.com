@@ -1,0 +1,178 @@
+{
+  "source": "https://github.com/lanej/sage-midnight/blob/v0.2.0/design-system/generated/colors.json",
+  "families": [
+    {
+      "name": "Redwood Shade",
+      "swatches": [
+        {
+          "name": "Midnight",
+          "hex": "#0D1513"
+        },
+        {
+          "name": "Shadow",
+          "hex": "#121D18"
+        },
+        {
+          "name": "Pine",
+          "hex": "#17231E"
+        },
+        {
+          "name": "Fir",
+          "hex": "#1C2B23"
+        },
+        {
+          "name": "Spruce",
+          "hex": "#26352D"
+        },
+        {
+          "name": "Juniper",
+          "hex": "#2A4034"
+        },
+        {
+          "name": "Laurel",
+          "hex": "#35493E"
+        },
+        {
+          "name": "Moss",
+          "hex": "#6B8575"
+        }
+      ],
+      "mark": {
+        "path": "M9 2 3 12h3l-4 6h14l-4-6h3L9 2Zm0 16v4m7-16 5 8h-2l3 5h-4",
+        "ink": "#ACC8B7"
+      }
+    },
+    {
+      "name": "Bay Fog",
+      "swatches": [
+        {
+          "name": "Flint",
+          "hex": "#909F95"
+        },
+        {
+          "name": "Smoke",
+          "hex": "#9CAB9F"
+        },
+        {
+          "name": "Stone",
+          "hex": "#A3B1A7"
+        },
+        {
+          "name": "Silver",
+          "hex": "#B1B1B1"
+        },
+        {
+          "name": "Ash",
+          "hex": "#B2BDB5"
+        },
+        {
+          "name": "Mist",
+          "hex": "#D7DFD9"
+        },
+        {
+          "name": "Snow",
+          "hex": "#EEF1EE"
+        }
+      ],
+      "mark": {
+        "path": "M2 9h12a3 3 0 1 0-3-3M5 13h14a2 2 0 1 0-2-2M2 17h12m4 0h3M7 21h10",
+        "ink": "#D7DFD9"
+      }
+    },
+    {
+      "name": "Understory",
+      "swatches": [
+        {
+          "name": "Teal",
+          "hex": "#8FB9A8"
+        },
+        {
+          "name": "Deep Teal",
+          "hex": "#52B096"
+        },
+        {
+          "name": "Sage",
+          "hex": "#ACC8B7"
+        },
+        {
+          "name": "Lichen",
+          "hex": "#B7CB91"
+        },
+        {
+          "name": "Fern",
+          "hex": "#A6CD82"
+        }
+      ],
+      "mark": {
+        "path": "M4 21Q6 11 19 5M7 15C3 5 14 4 21 3c-1 9-4 17-14 12Zm4-5V6m0 4 5 1",
+        "ink": "#B7CB91"
+      }
+    },
+    {
+      "name": "Pacific Dusk",
+      "swatches": [
+        {
+          "name": "Cyan",
+          "hex": "#8CC5CC"
+        },
+        {
+          "name": "Deep Cyan",
+          "hex": "#44B9CC"
+        },
+        {
+          "name": "Blue",
+          "hex": "#95B5D3"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#6FA3DC"
+        },
+        {
+          "name": "Periwinkle",
+          "hex": "#B7BDE3"
+        },
+        {
+          "name": "Deep Periwinkle",
+          "hex": "#A4A5EB"
+        },
+        {
+          "name": "Slate",
+          "hex": "#8EA3BB"
+        },
+        {
+          "name": "Lavender",
+          "hex": "#C4B2D9"
+        }
+      ],
+      "mark": {
+        "path": "M5 13a7 7 0 0 1 14 0M2 13h20M5 17h14m-11 4h8M12 2v1M3 5l1 1m17-1-1 1",
+        "ink": "#B7BDE3"
+      }
+    },
+    {
+      "name": "Campfire",
+      "swatches": [
+        {
+          "name": "Amber",
+          "hex": "#E8C88B"
+        },
+        {
+          "name": "Copper",
+          "hex": "#DDA783"
+        },
+        {
+          "name": "Rose",
+          "hex": "#F18C96"
+        },
+        {
+          "name": "Blush",
+          "hex": "#D89DAE"
+        }
+      ],
+      "mark": {
+        "path": "M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-2-1-4-2-5 0 2-1 3-2 3 1-4 0-7-2-10Zm0 18c-4-1-2-4 0-6 1 2 4 5 0 6Z",
+        "ink": "#DDA783"
+      }
+    }
+  ]
+}

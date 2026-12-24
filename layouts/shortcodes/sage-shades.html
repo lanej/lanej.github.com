@@ -1,0 +1,56 @@
+{{- $pairs := slice
+  (dict
+    "base" "Teal" "baseRole" "syntax.member" "baseLabel" "Member"
+    "deep" "Deep Teal" "deepRole" "syntax.number" "deepLabel" "Number"
+    "lines" (slice (slice
+      (dict "text" "order.")
+      (dict "text" "total" "role" "syntax.member")
+      (dict "text" " = ")
+      (dict "text" "42" "role" "syntax.number"))))
+  (dict
+    "base" "Cyan" "baseRole" "syntax.function" "baseLabel" "Local call"
+    "deep" "Deep Cyan" "deepRole" "syntax.function.imported" "deepLabel" "Imported call"
+    "lines" (slice
+      (slice (dict "text" "normalize" "role" "syntax.function") (dict "text" "(order)"))
+      (slice (dict "text" "pricing" "role" "syntax.module") (dict "text" "::")
+        (dict "text" "quote" "role" "syntax.function.imported") (dict "text" "(order)"))))
+  (dict
+    "base" "Blue" "baseRole" "syntax.boolean.true" "baseLabel" "True literal"
+    "deep" "Deep Blue" "deepRole" "syntax.constant" "deepLabel" "Constant"
+    "lines" (slice
+      (slice (dict "text" "enabled = ") (dict "text" "true" "role" "syntax.boolean.true"))
+      (slice (dict "text" "limit = ") (dict "text" "MAX_TOTAL" "role" "syntax.constant"))))
+  (dict
+    "base" "Periwinkle" "baseRole" "syntax.type" "baseLabel" "Type"
+    "deep" "Deep Periwinkle" "deepRole" "syntax.variant" "deepLabel" "Enum variant"
+    "lines" (slice (slice
+      (dict "text" "Status" "role" "syntax.type")
+      (dict "text" "::")
+      (dict "text" "Paid" "role" "syntax.variant"))))
+-}}
+<figure class="sage-shades" aria-label="The four base and Deep colors used as syntax foregrounds">
+  <ul class="sage-shade-pairs" role="list">
+    {{- range $pairs }}
+      <li class="sage-shade-pair" style="{{ printf "--base-ink:var(--sage-role-%s);--deep-ink:var(--sage-role-%s)" (replace .baseRole "." "-") (replace .deepRole "." "-") | safeCSS }}">
+        <code class="sage-shade-code">
+          {{- range .lines }}
+            <span class="sage-shade-line">
+              {{- range . -}}
+                {{- if .role -}}
+                  <span data-shade-role="{{ .role }}" style="{{ printf "--syntax-ink:var(--sage-role-%s)" (replace .role "." "-") | safeCSS }}">{{ .text }}</span>
+                {{- else -}}
+                  {{ .text }}
+                {{- end -}}
+              {{- end -}}
+            </span>
+          {{- end }}
+        </code>
+        <div class="sage-shade-legend">
+          <div class="sage-shade-label sage-shade-base"><strong>{{ .base }}</strong><small>{{ .baseLabel }}</small></div>
+          <div class="sage-shade-label sage-shade-deep"><strong>{{ .deep }}</strong><small>{{ .deepLabel }}</small></div>
+        </div>
+      </li>
+    {{- end }}
+  </ul>
+  <figcaption>Each pair is shown on Midnight, the terminal background.</figcaption>
+</figure>

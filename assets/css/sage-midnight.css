@@ -22,9 +22,10 @@
 .color-theme-example strong { color: var(--amber); }
 .color-theme-example p { margin: .5rem 0 0; }
 .color-theme-example figcaption { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+.color-theme-guide { color: var(--muted); margin: 0 0 1rem; }
 .color-theme-section {
   border-top: 1px solid var(--line);
-  padding-block: 24px;
+  padding-block: 24px 28px;
 }
 .color-theme-section h2 {
   margin: 0;
@@ -32,63 +33,115 @@
   font-weight: 550;
   letter-spacing: -.025em;
 }
-.color-theme-section.prose h2 {
-  padding-top: 0;
-  border: 0;
+.color-theme-section h2 a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
 }
-.color-theme-section > p {
-  max-width: 64ch;
-  margin: .4rem 0 1rem;
+.color-theme-section:not(.prose) > p {
+  margin: .25rem 0 1.125rem;
   color: var(--muted);
 }
 .color-theme-colors {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.25rem .75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.color-theme-foundation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.color-theme-accents { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .color-theme-color {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  line-height: 1.4;
+  text-decoration: none;
+  border-radius: 6px;
 }
 .color-theme-swatch {
-  min-height: 3.5rem;
-  background: var(--swatch);
-  border-bottom: 1px solid var(--line);
+  height: 4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: .55rem;
 }
-.color-theme-color-copy { padding: .75rem; }
-.color-theme-color-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .15rem .65rem;
+.color-theme-color strong { font-size: .9375rem; font-weight: 600; }
+.color-theme-color code { font: .8125rem/1.6 var(--font-mono); color: var(--muted); }
+.color-theme-color:hover strong, .color-theme-section h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
-.color-theme-color-name strong { font-weight: 650; }
-.color-theme-color-name code { font-size: .75rem; }
-.color-theme-color-copy p {
-  margin: .3rem 0 0;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.45;
+.color-theme-color:hover .color-theme-swatch { border-color: currentColor; }
+.color-theme-section.prose h2 { border: 0; padding-top: 0; }
+@media (max-width: 72rem) {
+  .color-theme-colors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .color-theme-header { grid-template-columns: minmax(0, 1fr); }
-  .color-theme-colors { grid-template-columns: minmax(0, 1fr); }
-  .color-theme-color {
-    grid-template: auto / 3.25rem minmax(0, 1fr);
-  }
-  .color-theme-swatch {
-    border: 0;
-    border-inline-end: 1px solid var(--line);
-  }
+}
+@media (max-width: 38rem) {
+  .color-theme-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .color-theme-swatch { height: 3rem; }
 }
 @media print {
   .color-theme-swatch { print-color-adjust: exact; }
   .color-theme-color { break-inside: avoid; }
+  .color-theme-section h2 a { color: inherit !important; }
+}
+
+/* Syntax specimens use the same foreground roles and Midnight surface as the native themes. */
+.sage-shades { margin: 1.5rem 0; }
+.prose .sage-shade-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .875rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.prose .sage-shade-pair {
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+  background: var(--sage-role-surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.prose .sage-shade-pair + .sage-shade-pair { margin-top: 0; }
+.prose .sage-shade-code {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 3.2em;
+  font: 500 clamp(.875rem, 1.8vw, 1.025rem)/1.6 var(--font-mono);
+  color: var(--sage-role-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sage-shade-line { display: block; }
+.sage-shade-code [data-shade-role] { color: var(--syntax-ink); }
+.sage-shade-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .9rem;
+}
+.sage-shade-label {
+  border-top: 4px solid var(--label-ink);
+  padding-top: .45rem;
+  min-width: 0;
+  line-height: 1.4;
+  print-color-adjust: exact;
+}
+.sage-shade-base { --label-ink: var(--base-ink); }
+.sage-shade-deep { --label-ink: var(--deep-ink); }
+.prose .sage-shade-label strong { display: block; color: var(--label-ink); font-size: .875rem; font-weight: 600; }
+.sage-shade-label small { display: block; margin-top: .15rem; color: var(--sage-role-text-muted); font-size: .8125rem; }
+.sage-shades figcaption { margin-top: .7rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+@media (max-width: 40rem) {
+  .prose .sage-shade-pairs { grid-template-columns: minmax(0, 1fr); }
+  .prose .sage-shade-code { min-height: 0; }
+}
+@media print {
+  .sage-shade-pair { print-color-adjust: exact; break-inside: avoid; }
 }

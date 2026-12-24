@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $siteCSS := (resources.Get "css/site.css").Content }}
+{{ $lookup := "https://lanej.io/dotfiles/design-system/tokens/" }}
 <article class="page shell color-theme">
   <header class="page-header color-theme-header">
     <div>
@@ -17,32 +17,37 @@
     {{ end }}
   </header>
 
-  {{ range .Params.palette }}
-    <section class="color-theme-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
-      <h2 id="{{ .id }}-title">{{ .title }}</h2>
-      <p>{{ .description }}</p>
-      <ul class="color-theme-colors color-theme-{{ .id }}" role="list">
-        {{ range .colors }}
-          {{ $declaration := findRESubmatch (printf "%s\\s*:\\s*(#[0-9a-fA-F]{6})\\b" .token) $siteCSS 1 }}
-          {{ if not $declaration }}
-            {{ errorf "Sage Midnight token %q needs a six-digit hex color in site.css" .token }}
-          {{ else }}
-            {{ $hex := index $declaration 0 1 }}
-            <li class="color-theme-color">
-              <span class="color-theme-swatch" style="{{ printf "--swatch:%s" $hex | safeCSS }}" aria-hidden="true"></span>
-              <div class="color-theme-color-copy">
-                <div class="color-theme-color-name"><strong>{{ .name }}</strong> <code>{{ upper $hex }}</code></div>
-                <p>{{ .use }}</p>
-              </div>
-            </li>
-          {{ end }}
+  <p class="color-theme-guide">Select a family or color to see its roles in the <a href="{{ $lookup }}">token reference</a>.</p>
+  {{ range hugo.Data.sage.families }}
+    {{ $id := .name | urlize }}
+    {{ $mark := .mark }}
+    <section class="color-theme-section" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+      <h2 id="{{ $id }}-title">
+        <a href="{{ $lookup }}?q={{ .name | urlquery }}#token-search" style="{{ printf "color:%s" $mark.ink | safeCSS }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="{{ $mark.path }}" />
+          </svg>
+          {{ .name }}
+        </a>
+      </h2>
+      <p>{{ index $.Params.families $id }}</p>
+      <ul class="color-theme-colors" role="list">
+        {{ range .swatches }}
+          <li>
+            <a class="color-theme-color" href="{{ $lookup }}?q={{ .hex | urlquery }}#token-search">
+              <span class="color-theme-swatch" style="{{ printf "background-color:%s" .hex | safeCSS }}" aria-hidden="true"></span>
+              <strong>{{ .name }}</strong>
+              <code>{{ .hex }}</code>
+            </a>
+          </li>
         {{ end }}
       </ul>
     </section>
   {{ end }}
 
-  <section class="color-theme-section prose" aria-label="Applications">
+  <section class="color-theme-section prose" aria-label="Method and applications">
     {{ .Content }}
+    <p><a href="{{ hugo.Data.sage.source }}">View the palette and its roles on GitHub</a></p>
   </section>
 </article>
 {{ end }}

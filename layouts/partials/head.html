@@ -5,7 +5,7 @@
 {{ $article := and .IsPage (eq .Section "writing") }}
 {{ $social := partial "social-image.html" . }}
 {{ $image := $social.image }}
-{{ $styles := slice (resources.Get "css/site.css") (resources.Get "css/editorial.css") }}
+{{ $styles := slice (resources.Get "css/sage-release.css") (resources.Get "css/sage-tokens.css") (resources.Get "css/site.css") (resources.Get "css/editorial.css") }}
 {{ $bundle := "css/combined.css" }}
 {{ if .IsHome }}{{ $styles = $styles | append (resources.Get "css/home.css") }}{{ $bundle = "css/home-combined.css" }}{{ end }}
 {{ if in (slice "/record/" "/open-source/") .RelPermalink }}{{ $styles = $styles | append (resources.Get "css/work.css") }}{{ $bundle = "css/work-combined.css" }}{{ end }}

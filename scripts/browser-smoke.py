@@ -17,6 +17,82 @@ ROUTES = (
 VIEWPORTS = ((320, 480), (390, 664), (768, 900), (961, 900), (1100, 900), (1440, 900))
 
 
+def verify_sage_palette(page):
+    families = json.loads(Path('data/sage.json').read_text())['families']
+    swatches = [color for family in families for color in family['swatches']]
+    headings = page.locator('.color-theme-section h2 a')
+    assert [title.strip() for title in headings.all_text_contents()] == [family['name'] for family in families]
+    marks = headings.evaluate_all("""(headings, paths) => headings.map((heading, index) => {
+        const actual = heading.querySelector('svg path');
+        const expected = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        expected.setAttribute('d', paths[index]);
+        return [Math.abs(actual.getTotalLength() - expected.getTotalLength()),
+                getComputedStyle(heading).color];
+    })""", [family["mark"]["path"] for family in families])
+    # Hugo minifies path commands, so compare geometry rather than source strings.
+    for family, mark in zip(families, marks):
+        rgb = tuple(bytes.fromhex(family["mark"]["ink"][1:]))
+        assert mark[0] < 0.01 and mark[1] == f"rgb{rgb}", mark
+    # The website reads the canonical stylesheet's role and named-color
+    # variables through its own reading-specific aliases.
+    styles = page.evaluate("""() => {
+        const css = getComputedStyle(document.documentElement);
+        return ['--text', '--sage-color-snow', '--sage-role-syntax-constant', '--syntax-constant']
+            .map(key => css.getPropertyValue(key).trim().toLowerCase());
+    }""")
+    assert styles[0] == styles[1] and styles[2] == styles[3], styles
+    links = page.locator('.color-theme-color')
+    assert links.count() == len(swatches) == 32
+    actual = links.evaluate_all("""links => links.map(link => [
+        link.querySelector('strong').textContent,
+        link.querySelector('code').textContent,
+        new URL(link.href).searchParams.get('q'),
+        getComputedStyle(link.querySelector('.color-theme-swatch')).backgroundColor
+    ])""")
+    for color, row in zip(swatches, actual):
+        value = color['hex']
+        rgb = tuple(bytes.fromhex(value[1:]))
+        assert row == [color['name'], value, value, f'rgb{rgb}'], row
+
+
+    # Each shade specimen must render the released foreground role, not just
+    # show a sample swatch or display a plausible but unrelated color.
+    palette = {color['name']: f"rgb{tuple(bytes.fromhex(color['hex'][1:]))}" for color in swatches}
+    pairs = [
+        ('Teal', 'Member', 'Deep Teal', 'Number', [
+            ('total', 'syntax.member', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),
+        ]),
+        ('Cyan', 'Local call', 'Deep Cyan', 'Imported call', [
+            ('normalize', 'syntax.function', 'Cyan'), ('pricing', 'syntax.module', 'Slate'),
+            ('quote', 'syntax.function.imported', 'Deep Cyan'),
+        ]),
+        ('Blue', 'True literal', 'Deep Blue', 'Constant', [
+            ('true', 'syntax.boolean.true', 'Blue'), ('MAX_TOTAL', 'syntax.constant', 'Deep Blue'),
+        ]),
+        ('Periwinkle', 'Type', 'Deep Periwinkle', 'Enum variant', [
+            ('Status', 'syntax.type', 'Periwinkle'), ('Paid', 'syntax.variant', 'Deep Periwinkle'),
+        ]),
+    ]
+    specimens = page.locator('.sage-shade-pair')
+    assert specimens.count() == len(pairs)
+    for specimen, (base, base_label, deep, deep_label, roles) in zip(specimens.all(), pairs):
+        assert specimen.evaluate('(el) => getComputedStyle(el).backgroundColor') == palette['Midnight']
+        legends = specimen.locator('.sage-shade-label').evaluate_all("""items => items.map(el => [
+            el.querySelector('strong').textContent,
+            el.querySelector('small').textContent,
+            getComputedStyle(el.querySelector('strong')).color,
+            getComputedStyle(el).borderTopColor
+        ])""")
+        assert legends == [
+            [base, base_label, palette[base], palette[base]],
+            [deep, deep_label, palette[deep], palette[deep]],
+        ], legends
+        tokens = specimen.locator('[data-shade-role]').evaluate_all("""items => items.map(el => [
+            el.textContent, el.dataset.shadeRole, getComputedStyle(el).color
+        ])""")
+        assert tokens == [[token, role, palette[name]] for token, role, name in roles], tokens
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8765/')
@@ -105,6 +181,7 @@ def main():
                         assert item.locator('time').is_visible()
                 elif route == '/sage-midnight/':
                     assert page.locator('h1').inner_text() == 'Sage Midnight'
+                    verify_sage_palette(page)
                     assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://lanej.io/sage-midnight/'
                 elif route == '/writing/':
                     entries = page.locator('.reading-lead, .reading-entry')

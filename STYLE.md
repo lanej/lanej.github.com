@@ -17,25 +17,7 @@ When a new page needs a new treatment, extend the system deliberately. Do not cr
 
 ## Canonical tokens
 
-[Sage Midnight](/sage-midnight/) is a dark color profile for prose, code, and terminal interfaces. The website maps it to reading and interaction roles in `assets/css/site.css`.
-
-```css
-:root {
-  --bg: #070c0a;
-  --surface: #0d1513;
-  --surface-raised: #14201c;
-  --text: #eef1ee;
-  --muted: #afbbb4;
-  --accent: #acc8b7;
-  --blue: #95b5d3;
-  --amber: #e8c88b;
-  --copper: #dda783;
-  --rose: #f18c96;
-  --line: #2b3a34;
-  --max: 1120px;
-  --copy: 680px;
-}
-```
+[Sage Midnight](/sage-midnight/) is a dark color profile for prose, code, and terminal interfaces. The [palette sync](docs/development.md#sage-midnight) maps the canonical roles to `assets/css/sage-tokens.css`. Web prose uses Snow (`--text`), panels use Midnight (`--surface`), and keyboard focus uses Lavender (`--focus-ring`). The page background, quieter reading text, fine rules, secondary accents and raised and hover surfaces are web-specific values in `assets/css/site.css`. The site width is `--max` (1120px) and the reading column is `--copy` (680px).
 
 Use these variables rather than introducing nearby colors or widths locally. A specialized component may need an additional surface or interaction color, but it should derive from the same palette and be reusable if the pattern recurs.
 
@@ -224,7 +206,7 @@ Give the reader one clear place to look for the diagram's main point. Use the se
 
 Review the diagram partials in the essays where they appear. Compare node roles and sequence layouts at phone and desktop widths.
 
-The palette in `assets/css/site.css` supplies color values. The semantic tokens in `assets/css/diagrams.css` give those values jobs such as canvas, node fill, ordinary flow, evidence, caution, attention, and mismatch. Diagram styles consume those roles. Viewrule checks the rendered result for the current palette.
+The shared Sage tokens and web surfaces supply color values. The semantic tokens in `assets/css/diagrams.css` give those values jobs such as canvas, node fill, ordinary flow, evidence, caution, attention, and mismatch. Diagram styles consume those roles. Viewrule checks the rendered result for the current palette.
 
 - **Atoms** in `layouts/partials/diagrams/atoms/` render a single labeled node or direction arrow. A node accepts a label, optional detail, and role. Roles are `neutral` (the default), `accent` for ordinary emphasis, `evidence`, `caution`, `attention`, and `mismatch`. Workflow roles include `input` for source material, `delivery` for a handoff, `decision` for a choice, `repeat` for recurring activity, and `skill` for a reusable procedure. Each node pairs its title with a role symbol. Keep symbols in neutral ink on a quiet surface. Use off-white titles on sage-outlined cards. Amber, blue, copper, and rose can also color the title. Use the neutral node when a step needs no emphasis. Give comparable cards within a figure the same structure. When the figure uses numbers or custom icons to explain its structure, apply those cues to every comparable card. Use a right or down arrow when adjacent text and diagram structure already convey the direction.
 - **Patterns** in `layouts/partials/diagrams/patterns/` compose atoms into a readable structure. The sequence takes a diagram ID, a page-unique caption ID, a panel label and description, a figure number and caption, and ordered steps. Each step supplies node fields and a note. On screen, use a sentence-case figure heading and muted subtitle. Within each card, lead with the role-colored title, then the description and a quieter note below a fine divider. Keep the figure caption at the same visual level as the notes.
