@@ -1,5 +1,7 @@
 name: Refresh rendered website PR previews
 on:
+  push:
+    branches: ['fix/pages-preview-retries']
   workflow_run:
     workflows: ['Build, deploy, and verify lanej.io']
     types: [completed]
@@ -8,17 +10,18 @@ permissions:
 jobs:
   refresh:
     if: >-
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event_name == 'push' &&
+      github.repository == 'lanej/lanej.github.com' &&
+      github.actor == github.repository_owner &&
+      github.event.before == '393e04b35ea1ce5d7e1345ad1df24ca3ff034f73' &&
+      github.run_attempt == 1
     runs-on: ubuntu-24.04
     steps:
-      # Trusted default-branch dispatcher. Do not check out PR code, download PR
-      # artifacts, or execute scripts in this privileged job.
+      # One integration test of the existing Pages publisher. No PR checkout or artifacts.
       - name: Request a preview refresh on the default branch
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh api --method POST "repos/$GH_REPO/actions/workflows/pages.yml/dispatches" \
-            -f ref=master -F 'inputs[preview_refresh]=true'
+            -f ref=master -F 'inputs[preview_refresh]=false'
