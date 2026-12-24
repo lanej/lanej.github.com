@@ -1,0 +1,20 @@
+{
+  "head_sha": "4acc04cb687291c29aa49585f8b61933c7eba598",
+  "build_sha": "23ee5504021310971e5d9c798acefb39e98fb4db",
+  "pages": [
+    {
+      "route": "/sage-midnight/",
+      "images": {
+        "mobile": {
+          "viewport": "sage-midnight-mobile.png",
+          "full": "sage-midnight-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "sage-midnight-desktop.png",
+          "full": "sage-midnight-desktop-full.png"
+        }
+      },
+      "title": "Sage Midnight"
+    }
+  ]
+}
