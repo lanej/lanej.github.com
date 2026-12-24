@@ -186,6 +186,8 @@ def affected_routes(paths, available, *, root=None, base=None, page_names=None):
         'layouts/sage-midnight.html': {'/sage-midnight/'},
         'layouts/shortcodes/sage-shades.html': {'/sage-midnight/'},
         'data/sage.json': {'/sage-midnight/'},
+        'assets/sage/lockup.svg': {'/sage-midnight/'},
+        'assets/sage/northern-coast.webp': {'/sage-midnight/'},
         'assets/css/sage-midnight.css': {'/sage-midnight/'},
         'static/design-system/index.html': {'/sage-midnight/'},
         'assets/css/citations.css': essays, 'assets/js/citations.js': essays,

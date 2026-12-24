@@ -54,10 +54,22 @@ def verify_sage_palette(page):
         rgb = tuple(bytes.fromhex(value[1:]))
         assert row == [color['name'], value, value, f'rgb{rgb}'], row
 
-
-    # Each shade specimen must render the released foreground role, not just
-    # show a sample swatch or display a plausible but unrelated color.
     palette = {color['name']: f"rgb{tuple(bytes.fromhex(color['hex'][1:]))}" for color in swatches}
+    images = page.locator('.color-theme-header img')
+    assert images.count() == 2
+    images.evaluate_all("items => Promise.all(items.map(image => image.decode()))")
+    key = page.locator('.sage-key a').evaluate_all("""links => links.map(link => [
+        link.innerText.trim(),
+        document.querySelector(link.hash)?.querySelector('h2')?.innerText.trim(),
+        link.getBoundingClientRect().height,
+        [...link.querySelectorAll('.sage-band span')].map(swatch =>
+            swatch.getBoundingClientRect().width > 0 && getComputedStyle(swatch).backgroundColor)
+    ])""")
+    for family, (label, target, height, colors) in zip(families, key, strict=True):
+        assert label == target == family['name'] and height >= 44, (label, target, height)
+        assert colors == [palette[color['name']] for color in family['swatches']], colors
+
+    # Each shade specimen must render the released foreground role.
     pairs = [
         ('Teal', 'Member', 'Deep Teal', 'Number', [
             ('total', 'syntax.member', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),

@@ -2,11 +2,6 @@
 title: Sage Midnight
 layout: sage-midnight
 description: A dark palette for reading, writing code, and working in a terminal. Its 32 colors take their names from the Northern California coast.
-example:
-  label: Merge outcome unknown
-  action: Reconcile the saved merge operation in Activity.
-  source: Publisher’s Attention view
-  url: /writing/studio/#publisher-review-has-a-return-address
 families:
   redwood-shade: Midnight is the terminal background. Pine raises a panel above it, and Spruce marks a selection.
   bay-fog: Mist is ordinary terminal text. Snow gives strong labels and the prose on this site a little more contrast.
