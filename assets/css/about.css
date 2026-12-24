@@ -3,8 +3,11 @@
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
+  width: 100%;
   max-width: 760px;
+  min-width: 0;
   min-height: 9rem;
   aspect-ratio: 760 / 244;
   background: var(--surface);
