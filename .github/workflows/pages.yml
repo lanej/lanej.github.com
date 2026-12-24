@@ -38,6 +38,8 @@ jobs:
           python3 scripts/site-pr-previews.py mode >> "$GITHUB_OUTPUT"
   preview-refresh:
     needs: mode
+    outputs:
+      artifact_attempt: ${{ steps.artifact-key.outputs.attempt }}
     if: needs.mode.outputs.preview_refresh == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -46,6 +48,8 @@ jobs:
       actions: read
       pull-requests: read
     steps:
+      - id: artifact-key
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -61,20 +65,23 @@ jobs:
           python3 scripts/site-pr-previews.py build
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: site-bundle
+          name: site-bundle-${{ steps.artifact-key.outputs.attempt }}
           path: public/
           include-hidden-files: true
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: site-pr-previews
+          name: site-pr-previews-${{ steps.artifact-key.outputs.attempt }}
           path: artifacts/site-pr-previews.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
+          name: github-pages-${{ steps.artifact-key.outputs.attempt }}
           path: public/
   build:
     needs: mode
+    outputs:
+      artifact_attempt: ${{ steps.artifact-key.outputs.attempt }}
     if: needs.mode.outputs.preview_refresh != 'true'
     runs-on: ubuntu-24.04
     # Retained Easy UI previews are rebuilt before site and browser checks.
@@ -83,6 +90,8 @@ jobs:
       VIEWRULE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       VIEWRULE_FULL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
+      - id: artifact-key
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -121,13 +130,13 @@ jobs:
         run: |
           python3 scripts/test-easy-ui-previews.py
           bash scripts/build-easy-ui-pr-preview.sh
+      - name: Verify hosted preview publisher
+        run: python3 scripts/test-site-pr-previews.py
       - name: Build rendered website PR previews
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/test-site-pr-previews.py
-          python3 scripts/site-pr-previews.py build
+        run: python3 scripts/site-pr-previews.py build
       - name: Select affected pages
         run: |
           python3 scripts/test-affected-pages.py
@@ -159,14 +168,14 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.event_name == 'pull_request'
         with:
-          name: pr-page-previews
+          name: pr-page-previews-${{ steps.artifact-key.outputs.attempt }}
           path: artifacts/pr-previews/
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: preflight-verification
+          name: preflight-verification-${{ steps.artifact-key.outputs.attempt }}
           path: |
             artifacts/smoke/
             artifacts/local/citation-phrases.json
@@ -180,7 +189,7 @@ jobs:
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: site-bundle
+          name: site-bundle-${{ steps.artifact-key.outputs.attempt }}
           path: public/
           include-hidden-files: true
           retention-days: 14
@@ -188,11 +197,12 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
-          name: site-pr-previews
+          name: site-pr-previews-${{ steps.artifact-key.outputs.attempt }}
           path: artifacts/site-pr-previews.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
+          name: github-pages-${{ steps.artifact-key.outputs.attempt }}
           path: public/
   publish-previews:
     needs: build
@@ -208,7 +218,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: pr-page-previews
+          name: pr-page-previews-${{ needs.build.outputs.artifact_attempt }}
           path: artifacts/pr-previews/
       - name: Embed durable screenshots in PR description
         env:
@@ -237,19 +247,25 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: site-bundle
+          name: site-bundle-${{ needs.build.outputs.artifact_attempt || needs.preview-refresh.outputs.artifact_attempt }}
           path: public/
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: site-pr-previews
+          name: site-pr-previews-${{ needs.build.outputs.artifact_attempt || needs.preview-refresh.outputs.artifact_attempt }}
           path: artifacts/
       - name: Check Pages configuration and avoid overlapping publishers
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/wait-legacy.py
+      - name: Refuse stale default-branch deployments
+        run: |
+          master=$(git ls-remote origin refs/heads/master | cut -f1)
+          test "$master" = "$GITHUB_SHA"
       - name: Deploy tested Hugo output
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages-${{ needs.build.outputs.artifact_attempt || needs.preview-refresh.outputs.artifact_attempt }}
       - name: Verify the actual custom domain
         run: |
           python3 -m venv .venv
@@ -271,7 +287,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: live-domain-verification
+          name: live-domain-verification-${{ github.run_attempt }}
           path: artifacts/live/
           retention-days: 14
           if-no-files-found: error

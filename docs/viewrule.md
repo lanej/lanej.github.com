@@ -38,7 +38,7 @@ for composition and native-scale tiles for text and diagram detail. At 4K, a red
 full-page image alone is insufficient evidence. Failed rules and incomplete captures
 exit 1; invalid setup exits 2. CI runs this command in the existing build job against
 the same `public/` artifact that can deploy, using the runner's Chrome binary.
-Reports are retained in `preflight-verification`, including when the check fails.
+Reports are retained in `preflight-verification-<attempt>`, including when the check fails.
 
 ## Selecting affected pages
 
