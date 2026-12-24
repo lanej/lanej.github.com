@@ -1,15 +1,20 @@
 """Build and verify revision-pinned Easy UI PR Storybooks under lanej.io."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import platform
 import re
+import shutil
+import stat
 import subprocess
 import tempfile
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'lanej/easy-ui'
@@ -58,36 +63,163 @@ def preview_heads():
     return sorted(heads.items())
 
 
-def build(root):
-    heads = preview_heads()
-    environment = {key: value for key, value in os.environ.items()
-                   if key not in ('GH_TOKEN', 'GITHUB_TOKEN')}
-    destination = root / 'previews/easy-ui'
-    destination.mkdir(parents=True, exist_ok=True)
-    previews = []
-    with tempfile.TemporaryDirectory(prefix='easy-ui-previews-') as temporary:
+ENTRYPOINTS = ('index.html', 'iframe.html', 'index.json')
+SITE_REPOSITORY = 'lanej/lanej.github.com'
+PREVIEW_INPUTS = {
+    'data/easy-ui-previews.json', 'scripts/easy-ui-previews.py',
+    'scripts/test-easy-ui-previews.py', 'scripts/build-easy-ui-pr-preview.sh',
+    '.github/workflows/pages.yml',
+}
+
+
+def needs_build(base):
+    if not base:
+        return True
+    result = subprocess.run(['git', 'diff', '--name-only', base, 'HEAD'],
+                            check=True, capture_output=True, text=True)
+    return bool(PREVIEW_INPUTS.intersection(result.stdout.splitlines()))
+
+
+def recipe():
+    # The source revision includes Easy UI's lockfile and build configuration.
+    # Invalidate when the site-side builder or resolved toolchain changes.
+    settings = {
+        'builder': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'node': subprocess.check_output(['node', '--version'], text=True).strip(),
+        'npm': subprocess.check_output(['npm', '--version'], text=True).strip(),
+        'platform': platform.system() + '/' + platform.machine(),
+        'runner': os.getenv('ImageOS', platform.platform()),
+    }
+    return hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
+
+
+def api(path):
+    return json.loads(read(f'https://api.github.com/repos/{SITE_REPOSITORY}/{path}'))
+
+
+def prior_artifact(key):
+    # Only successful, trusted default-branch production workflows are producers.
+    # The published artifact is attempt-specific: do not restore a failed attempt.
+    runs = api('actions/workflows/pages.yml/runs?branch=master&status=success&per_page=50')
+    for run in runs['workflow_runs']:
+        if run['event'] not in ('push', 'schedule', 'workflow_dispatch'):
+            continue
+        name = f'easy-ui-bundle-{key}-{run["run_attempt"]}'
+        artifacts = api(f'actions/runs/{run["id"]}/artifacts?per_page=100')['artifacts']
+        matches = [a for a in artifacts if not a['expired'] and a['name'] == name]
+        if len(matches) == 1:
+            return matches[0]['id']
+        if matches:
+            raise ValueError('Ambiguous Easy UI artifacts')
+    return None
+
+
+def restore_artifact(artifact_id, root):
+    # Stream the archive to disk: retained Storybooks are large.
+    request = Request(f'https://api.github.com/repos/{SITE_REPOSITORY}/actions/artifacts/{artifact_id}/zip',
+                      headers={'User-Agent': 'lanej-storybook-preview'})
+    token = os.getenv('GH_TOKEN') or os.getenv('GITHUB_TOKEN')
+    if token:
+        request.add_unredirected_header('Authorization', f'Bearer {token}')
+    with tempfile.TemporaryFile() as archive:
+        with urlopen(request, timeout=60) as response:
+            shutil.copyfileobj(response, archive)
+        with ZipFile(archive) as zipped:
+            for item in zipped.infolist():
+                path = PurePosixPath(item.filename)
+                assert not path.is_absolute() and '..' not in path.parts, 'Unsafe artifact path'
+                assert not stat.S_ISLNK(item.external_attr >> 16), 'Artifact contains symlink'
+            zipped.extractall(root)
+
+
+def tree_hashes(root):
+    paths = sorted(root.rglob('*'))
+    assert not any(path.is_symlink() for path in paths), 'Storybook contains symlink'
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in paths if p.is_file()}
+
+
+def verified_records(root, key):
+    manifest = json.loads((root / 'manifest.json').read_text())
+    assert manifest['recipe'] == key, 'Wrong build recipe'
+    records = {}
+    for item in manifest['previews']:
+        number, sha = item['number'], item['sha']
+        assert type(number) is int and number > 0
+        assert re.fullmatch('[0-9a-f]{40}', sha)
+        assert item['path'] == f'previews/easy-ui/pr-{number}/'
+        source = root / f'pr-{number}'
+        assert (source / 'revision.txt').read_text().strip() == sha
+        hashes = tree_hashes(source / 'storybook')
+        assert hashes == item['tree'], 'Cached Storybook bytes differ'
+        assert item['files'] == {name: hashes[name] for name in ENTRYPOINTS}
+        records[sha] = source / 'storybook'
+    return records
+
+
+def build_revision(sha, output):
+    # Each parallel worker has its own checkout and node_modules. npm's
+    # content-addressed download cache may be shared; never share build outputs.
+    allowed = {'PATH', 'HOME', 'TMPDIR', 'TMP', 'TEMP', 'LANG', 'LC_ALL',
+               'SSL_CERT_FILE', 'SSL_CERT_DIR', 'HTTP_PROXY', 'HTTPS_PROXY',
+               'NO_PROXY', 'http_proxy', 'https_proxy', 'no_proxy', 'CI'}
+    environment = {key: value for key, value in os.environ.items() if key in allowed}
+    with tempfile.TemporaryDirectory(prefix='easy-ui-build-') as temporary:
         checkout = Path(temporary) / 'easy-ui'
-        subprocess.run(['git', 'clone', '--quiet', '--no-checkout', '--filter=blob:none',
-                        f'https://github.com/{REPOSITORY}.git', str(checkout)], check=True, env=environment)
+        subprocess.run(['git', 'init', '--quiet', str(checkout)], check=True, env=environment)
+        subprocess.run(['git', '-C', str(checkout), 'fetch', '--quiet', '--depth=1',
+                        f'https://github.com/{REPOSITORY}.git', sha], check=True, env=environment)
+        subprocess.run(['git', '-C', str(checkout), 'checkout', '--quiet', '--detach', sha],
+                       check=True, env=environment)
+        subprocess.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=checkout, check=True, env=environment)
+        subprocess.run(['npm', 'run', 'build'], cwd=checkout, check=True, env=environment)
+        subprocess.run(['npm', 'run', 'build:storybook', '--', '--output-dir', str(output)],
+                       cwd=checkout, check=True, env=environment)
+    hashes = tree_hashes(output)
+    assert all(name in hashes for name in ENTRYPOINTS), 'Incomplete Storybook'
+
+
+def build(root, *, reuse=False, workers=2):
+    started = time.monotonic()
+    heads = preview_heads()
+    key = recipe()
+    destination = root / 'previews/easy-ui'
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+    with tempfile.TemporaryDirectory(prefix='easy-ui-previews-') as temporary:
+        staging = Path(temporary)
+        sources = {}
+        if reuse:
+            artifact = prior_artifact(key)
+            if artifact is not None:
+                cached = staging / 'cached'
+                cached.mkdir()
+                restore_artifact(artifact, cached)
+                sources = verified_records(cached, key)
+        wanted = {sha for _, sha in heads}
+        missing = sorted(wanted - sources.keys())
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {sha: pool.submit(build_revision, sha, staging / sha) for sha in missing}
+            for sha, future in futures.items():
+                future.result()  # A failed build must stop assembly.
+                sources[sha] = staging / sha
+        previews = []
         for number, sha in heads:
-            subprocess.run(['git', '-C', str(checkout), 'fetch', '--quiet', '--depth=1', 'origin', sha], check=True, env=environment)
-            subprocess.run(['git', '-C', str(checkout), 'checkout', '--quiet', '--detach', sha], check=True, env=environment)
             output = destination / f'pr-{number}'
-            subprocess.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=checkout, check=True, env=environment)
-            # Docgen follows project references into dist; build declarations first.
-            subprocess.run(['npm', 'run', 'build'], cwd=checkout, check=True, env=environment)
-            subprocess.run(['npm', 'run', 'build:storybook', '--', '--output-dir',
-                            str(output / 'storybook')], cwd=checkout, check=True, env=environment)
-            files = ['index.html', 'iframe.html', 'index.json']
-            digests = {name: hashlib.sha256((output / 'storybook' / name).read_bytes()).hexdigest()
-                       for name in files}
+            shutil.copytree(sources[sha], output / 'storybook')
+            hashes = tree_hashes(output / 'storybook')
             (output / 'revision.txt').write_text(sha + '\n')
-            previews.append({'number': number, 'sha': sha, 'path': f'previews/easy-ui/pr-{number}/', 'files': digests})
-            print(f'Built Easy UI PR #{number} at {sha}', flush=True)
-    (destination / 'manifest.json').write_text(json.dumps({'previews': previews}, indent=2) + '\n')
+            previews.append({'number': number, 'sha': sha, 'path': f'previews/easy-ui/pr-{number}/',
+                             'files': {name: hashes[name] for name in ENTRYPOINTS}, 'tree': hashes, 'built': sha in missing,
+                             'needs_verify': sha in missing or sources[sha].parent.name != f'pr-{number}'})
+        (destination / 'manifest.json').write_text(json.dumps({'recipe': key, 'previews': previews}, indent=2) + '\n')
+    print(json.dumps({'easy_ui_previews': len(heads), 'revision_hits': len(wanted) - len(missing),
+                      'revision_builds': len(missing), 'workers': workers,
+                      'elapsed_seconds': round(time.monotonic() - started, 2)}), flush=True)
 
 
-def verify(root, base, output, chromium_path):
+def verify(root, base, output, chromium_path, built_only=False):
     from playwright.sync_api import sync_playwright
     output.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((root / 'previews/easy-ui/manifest.json').read_text())
@@ -96,6 +228,8 @@ def verify(root, base, output, chromium_path):
         browser = pw.chromium.launch(**({'executable_path': chromium_path, 'args': ['--no-sandbox']} if chromium_path else {}))
         try:
             for preview in manifest['previews']:
+                if built_only and not preview.get('needs_verify', True):
+                    continue
                 url = urljoin(base.rstrip('/') + '/', preview['path'])
                 for attempt in range(18):
                     try:
@@ -146,17 +280,28 @@ def verify(root, base, output, chromium_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['build', 'verify'])
+    parser.add_argument('command', choices=['build', 'verify', 'recipe', 'needs-build'])
     parser.add_argument('--root', type=Path, default=ROOT / 'public')
     parser.add_argument('--url', default='http://127.0.0.1:8765/')
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/easy-ui-previews')
     parser.add_argument('--chromium-path', default='')
+    parser.add_argument('--reuse', action='store_true')
+    parser.add_argument('--built-only', action='store_true')
+    parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--base', default='')
     args = parser.parse_args()
     if args.command == 'build':
-        build(args.root.resolve())
+        if args.workers < 1:
+            parser.error('--workers must be positive')
+        build(args.root.resolve(), reuse=args.reuse, workers=args.workers)
+    elif args.command == 'recipe':
+        print(recipe())
+    elif args.command == 'needs-build':
+        print(str(needs_build(args.base)).lower())
     else:
-        verify(args.root.resolve(), args.url, args.output, args.chromium_path)
+        verify(args.root.resolve(), args.url, args.output, args.chromium_path, args.built_only)
 
 
 if __name__ == '__main__':
     main()
+
