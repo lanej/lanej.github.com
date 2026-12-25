@@ -1,0 +1,32 @@
+/* Sage Midnight code gallery: real text, semantic roles, native disclosure. */
+.sage-gallery-return { margin: 0 0 .65rem; }
+.sage-gallery .page-header { margin-bottom: 1.5rem; }
+.sage-gallery-nav { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; border-block: 1px solid var(--line); }
+.sage-gallery-nav a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+.sage-gallery-nav span, .sage-gallery-note { color: var(--muted); }
+.sage-gallery-note { font-size: .925rem; max-width: 72ch; margin: 1rem 0 1.5rem; }
+.sage-gallery-group { margin: 2rem 0; scroll-margin-top: 1rem; }
+.sage-gallery-group h2 { margin: 0 0 .9rem; font-size: 1.5rem; letter-spacing: -.025em; }
+.sage-specimen { min-width: 0; border: 1px solid var(--line); border-radius: 6px; margin: .6rem 0; background: var(--sage-role-surface); }
+.sage-specimen summary { cursor: pointer; padding: .75rem 1rem; min-height: 44px; color: var(--sage-role-text); }
+.sage-specimen summary strong { color: var(--sage-role-accent); font-weight: 600; margin-right: .75rem; }
+.sage-specimen summary span { font-size: .9rem; color: var(--sage-role-text-muted); }
+.sage-specimen summary code { float: right; font: .82rem/1.5 var(--font-mono); color: var(--sage-role-text-subtle); }
+.sage-specimen[open] summary { border-bottom: 1px solid var(--line); }
+.sage-specimen-code { box-sizing: border-box; margin: 0; padding: 1.1rem 1.25rem; max-width: 100%; overflow-x: auto; white-space: pre; background: var(--sage-role-surface); color: var(--sage-role-text); font: .925rem/1.65 var(--font-mono); }
+.sage-specimen-code code { font: inherit; background: none; padding: 0; color: inherit; }
+.sage-specimen-code [data-sage-role] { color: var(--sample-ink); }
+.sage-specimen-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; list-style: none; margin: 0; padding: .75rem 1rem; border-top: 1px solid var(--line); }
+.sage-specimen-legend li { display: inline-flex; align-items: center; gap: .35rem; font: .75rem/1.5 var(--font-mono); color: var(--sage-role-text-muted); }
+.sage-specimen-legend span { width: .65rem; height: .65rem; border-radius: 2px; background: var(--sample-ink); flex: none; }
+@media (max-width: 42rem) {
+  .sage-gallery-nav { display: grid; gap: 0; }
+  .sage-specimen summary span { display: block; margin-top: .3rem; }
+  .sage-specimen summary code { float: none; display: block; margin-top: .25rem; }
+  .sage-specimen-code { padding: .85rem; }
+}
+@media print {
+  .sage-specimen[open] { break-inside: avoid; }
+  .sage-specimen-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sage-specimen-code [data-sage-role] { color: inherit; }
+}

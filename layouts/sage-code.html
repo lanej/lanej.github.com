@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{ $groups := hugo.Data.sage_samples }}
+{{ $palette := (resources.Get "css/sage-release.css").Content }}
+<article class="page shell sage-gallery">
+  <header class="page-header">
+    <p class="sage-gallery-return"><a href="{{ "sage-midnight/" | relURL }}">Sage Midnight</a></p>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  <nav class="sage-gallery-nav" aria-label="Code sample categories">
+    {{ range $groups }}<a href="#{{ .id }}">{{ .title }} <span>({{ len .samples }})</span></a>{{ end }}
+  </nav>
+  <p class="sage-gallery-note">These annotated specimens show intended semantic roles on Midnight. Actual highlighting varies with the editor, parser, and language server.</p>
+  {{ range $groups }}
+    <section class="sage-gallery-group" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+      <h2 id="{{ .id }}-title">{{ .title }}</h2>
+      {{ $group := .id }}
+      {{ range $index, $sample := .samples }}
+        <details class="sage-specimen" name="sage-{{ $group }}" id="sample-{{ .id }}" {{ if eq $index 0 }}open{{ end }}>
+          <summary>
+            <strong>{{ .title }}</strong>
+            <span>{{ .focus }}</span>
+            <code>{{ .file }}</code>
+          </summary>
+          <pre class="sage-specimen-code" tabindex="0" aria-label="{{ .title }} code sample"><code>
+            {{- range .tokens -}}
+              {{- if .role -}}
+                {{- $variable := printf "--sage-role-%s" (replace .role "." "-") -}}
+                {{- if not (in $palette (printf "%s:" $variable)) }}{{ errorf "Unknown Sage Midnight code role %s in %s" .role $sample.id }}{{ end -}}
+                <span data-sage-role="{{ .role }}" title="{{ .role }}" style="{{ printf "--sample-ink:var(%s)" $variable | safeCSS }}">{{ .text }}</span>
+              {{- else -}}{{ .text }}{{- end -}}
+            {{- end -}}
+          </code></pre>
+          <ul class="sage-specimen-legend" aria-label="Semantic roles in this sample">
+            {{ range .legend }}
+              <li style="{{ printf "--sample-ink:var(--sage-role-%s)" (replace . "." "-") | safeCSS }}"><span aria-hidden="true"></span>{{ . }}</li>
+            {{ end }}
+          </ul>
+        </details>
+      {{ end }}
+    </section>
+  {{ end }}
+  <section class="sage-gallery-group" id="neovim" aria-labelledby="neovim-title">
+    <h2 id="neovim-title">Use it in Neovim</h2>
+    <p>The native Lua colorscheme is generated from the same palette and roles. Enable true color, then select <code>colorscheme sage-midnight</code>.</p>
+    <p><a href="https://github.com/lanej/sage-midnight#neovim">Plugin installation</a> · <a href="https://github.com/lanej/sage-midnight/blob/v0.2.0/design-system/generated/native/colors/sage-midnight.lua">Standalone Lua colorscheme</a> · <a href="https://github.com/lanej/sage-midnight/releases">Releases</a></p>
+  </section>
+</article>
+{{ end }}

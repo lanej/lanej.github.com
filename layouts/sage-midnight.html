@@ -27,7 +27,7 @@
       </a>
     {{ end }}
   </nav>
-  <p class="color-theme-guide"><a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="https://github.com/lanej/sage-midnight/releases/tag/v0.2.0">Get the palette</a></p>
+  <p class="color-theme-guide"><a href="{{ "sage-midnight/code/" | relURL }}">Code samples</a> &nbsp;&middot;&nbsp; <a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="https://github.com/lanej/sage-midnight/releases/tag/v0.2.0">Get the palette</a> &nbsp;&middot;&nbsp; <a href="{{ "sage-midnight/code/" | relURL }}#neovim">Neovim</a></p>
   {{ range hugo.Data.sage.families }}
     {{ $id := .name | urlize }}
     {{ $mark := .mark }}

@@ -68,6 +68,15 @@ def main(root):
         for prop in ('og:title', 'og:description', 'og:image', 'og:url'):
             assert doc.select('meta', property=prop), f'{path}: missing {prop}'
         if route == '/sage-midnight/':
+            assert doc.select('a', href='/sage-midnight/code/'), 'Missing code gallery link'
+        if route == '/sage-midnight/code/':
+            samples = [sample for group in json.loads(Path('data/sage_samples.json').read_text()) for sample in group['samples']]
+            assert len(doc.select('details', **{'class': 'sage-specimen'})) == len(samples)
+            for sample in samples:
+                assert doc.select('details', id='sample-' + sample['id']), 'Missing sample'
+            roles = {token['role'] for sample in samples for token in sample['tokens'] if 'role' in token}
+            assert {attrs['data-sage-role'] for _, attrs in doc.tags if 'data-sage-role' in attrs} == roles
+        if route in ('/sage-midnight/', '/sage-midnight/code/'):
             image = doc.select('meta', property='og:image')[0]['content']
             image_url = urlparse(image)
             assert image_url.path.startswith('/sage/readme-mobile'), 'Sage Midnight must use its branded share image'
