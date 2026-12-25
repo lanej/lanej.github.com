@@ -1,0 +1,34 @@
+{
+  "head_sha": "a2e476fab52bcd9cbe5170a11e245d3717d2f8c8",
+  "build_sha": "2ec3e7b32ce978c51399f75ad18f3c56053dfc79",
+  "pages": [
+    {
+      "route": "/sage-midnight/",
+      "images": {
+        "mobile": {
+          "viewport": "sage-midnight-mobile.png",
+          "full": "sage-midnight-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "sage-midnight-desktop.png",
+          "full": "sage-midnight-desktop-full.png"
+        }
+      },
+      "title": "Sage Midnight"
+    },
+    {
+      "route": "/sage-midnight/code/",
+      "images": {
+        "mobile": {
+          "viewport": "sage-midnight-code-mobile.png",
+          "full": "sage-midnight-code-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "sage-midnight-code-desktop.png",
+          "full": "sage-midnight-code-desktop-full.png"
+        }
+      },
+      "title": "Sage Midnight code samples"
+    }
+  ]
+}
