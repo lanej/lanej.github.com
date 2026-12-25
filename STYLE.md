@@ -86,6 +86,14 @@ stack the month above its entries and their metadata below the description.
 
 Whitespace should separate ideas before borders or containers do. Prefer vertical rhythm to card proliferation.
 
+## Site footer
+
+Use small, decorative icons next to the location and every footer link. Preserve
+the visible labels and original link destinations. Reuse the Sage Midnight glyph
+and local GitHub mark; use thin current-color line icons for other destinations.
+Keep icon and label together with at least a 44px link target and allow the links
+to reflow on phones and at enlarged text sizes.
+
 ## Article chrome
 
 Every essay uses `layouts/writing/single.html`, `layouts/partials/essay-content.html`, and `assets/css/essays.css`. No article-specific layout or stylesheet.

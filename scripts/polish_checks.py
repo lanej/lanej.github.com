@@ -9,6 +9,15 @@ from citation_checks import verify_citations
 
 def verify_polish(page, width, route, out, engine, label):
     result = {'header': verify_header(page, width)}
+    footer = page.locator('.site-footer')
+    links = footer.locator('.footer-links a')
+    assert [text.strip() for text in links.all_inner_texts()] == ['Sage Midnight', 'RSS', 'GitHub', 'LinkedIn'], 'Footer labels or order changed'
+    assert footer.locator('.footer-icon').count() == 5, 'Footer glyph missing'
+    for glyph in footer.locator('.footer-icon').all():
+        assert glyph.get_attribute('aria-hidden') == 'true', 'Footer glyph must be decorative'
+    assert all(link.locator('.footer-icon').count() == 1 for link in links.all())
+    assert footer.locator('img.footer-icon').get_attribute('alt') == ''
+    result['footer_labels'] = links.all_inner_texts()
     if width in (320, 390, 1440):
         page.locator('.site-header').screenshot(path=str(out/f'{engine}-{width}-{label}-header.png'))
 
