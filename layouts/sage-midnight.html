@@ -5,8 +5,8 @@
   {{ $lockup := resources.Get "sage/lockup.svg" | fingerprint }}
   <header class="page-header color-theme-header">
     <div class="sage-title">
-      <h1><span>{{ .Title }}</span><img src="{{ $lockup.RelPermalink }}" width="572" height="100" alt="{{ .Title }}" aria-hidden="true"></h1>
-      <p>The Northern California coast in 32 colors.</p>
+      <h1><span>{{ .Title }}</span><img src="{{ $lockup.RelPermalink }}" width="487" height="112" alt="{{ .Title }}" aria-hidden="true"></h1>
+      <p>Natural color. Deliberate contrast.</p>
     </div>
     <img class="sage-coast" src="{{ $coast.RelPermalink }}" width="2021" height="778" alt="A lighthouse on a forested bluff overlooking the Pacific at dusk." fetchpriority="high">
   </header>
@@ -27,7 +27,7 @@
       </a>
     {{ end }}
   </nav>
-  <p class="color-theme-guide"><a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="https://github.com/lanej/sage-midnight/releases/tag/v0.2.0">Get the palette</a></p>
+  <p class="color-theme-guide"><a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="https://github.com/lanej/sage-midnight/releases/tag/v0.3.0">Get the palette</a></p>
   {{ range hugo.Data.sage.families }}
     {{ $id := .name | urlize }}
     {{ $mark := .mark }}

@@ -34,7 +34,7 @@ def main(root):
         assert all(icon.convert('RGB').getpixel(point) == (13, 21, 19)
                    for point in ((0, 0), (179, 0), (0, 179), (179, 179))), 'Touch icon must have dark-green corners'
     revision = os.getenv('HUGO_PARAMS_REVISION', 'local')
-    aliases = {'/design-system/': '/sage-midnight/'}
+    aliases = {'/design-system/': '/headland/', '/sage-midnight/': '/headland/'}
     for route in aliases:
         assert (root / route.strip('/') / 'index.html').is_file(), f'Missing redirect for {route}'
     documents = {}
@@ -67,10 +67,10 @@ def main(root):
         assert doc.select('meta', name='site-revision')[0]['content'] == revision
         for prop in ('og:title', 'og:description', 'og:image', 'og:url'):
             assert doc.select('meta', property=prop), f'{path}: missing {prop}'
-        if route == '/sage-midnight/':
+        if route == '/headland/':
             image = doc.select('meta', property='og:image')[0]['content']
             image_url = urlparse(image)
-            assert image_url.path.startswith('/sage/readme-mobile'), 'Sage Midnight must use its branded share image'
+            assert image_url.path.startswith('/sage/social-preview'), 'Headland must use its branded share image'
             assert image_url.path.endswith('.jpg'), 'Share image must use a widely supported JPEG'
             assert doc.select('meta', name='twitter:image')[0]['content'] == image
             assert doc.select('meta', name='twitter:card')[0]['content'] == 'summary_large_image'

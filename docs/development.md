@@ -4,13 +4,13 @@ Start with [AGENTS.md](../AGENTS.md) for editing constraints and
 [STYLE.md](../STYLE.md) for the visual contract. Edit source, never generated
 `public/`. Keep one publishing path.
 
-## Sage Midnight
+## Headland
 
-The palette page and shared CSS use the same [Sage Midnight release](https://github.com/lanej/sage-midnight/releases) as Charmed and dotfiles. To update them, change `RELEASE` in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit `data/sage.json`, `assets/css/sage-release.css`, and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift.
+The palette page and shared CSS use the same [Headland release](https://github.com/lanej/sage-midnight/releases) as Charmed and dotfiles. To update them, change `RELEASE` in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit `data/sage.json`, `assets/css/sage-release.css`, and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift.
 
-The [coastal illustration and logo](https://github.com/lanej/sage-midnight/tree/main/brand) have a separate pin, `BRAND_REVISION`, in the same script. To update them, set it to the full commit SHA, run the sync and commit `assets/sage/`. The wordmark uses outlines from [DM Sans](https://github.com/lanej/sage-midnight/blob/main/brand/DM-Sans-OFL.txt).
+The [coastal illustration and logo](https://github.com/lanej/sage-midnight/tree/main/brand/headland) have a separate pin, `BRAND_REVISION`, in the same script. To update them, set it to the full commit SHA, run the sync and commit `assets/sage/`. The wordmark uses outlines from [DM Sans](https://github.com/lanej/sage-midnight/blob/main/brand/headland/licenses/DM-Sans-OFL.txt).
 
-Use `--sage-midnight /path/to/sage-midnight` for a local checkout containing both the pinned tag and artwork commit. Hugo reads only the checked-in files.
+Use `--headland /path/to/headland` for a local checkout containing both the pinned tag and artwork commit. Hugo reads only the checked-in files.
 
 ## Build and verify
 

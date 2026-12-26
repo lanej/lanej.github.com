@@ -9,7 +9,7 @@ from header_checks import verify_header
 
 
 ROUTES = (
-    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/sage-midnight/', 'sage-midnight'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
+    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/headland/', 'headland'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
 ) + tuple(
     (f'/writing/{path.parent.name}/', path.parent.name)
     for path in sorted(Path('public/writing').glob('*/index.html'))
@@ -149,7 +149,8 @@ def main():
             page.on('pageerror', lambda error: errors.append(str(error)))
 
             for route, label in routes:
-                entry = '/design-system/' if route == '/sage-midnight/' and width == 390 else route
+                entry = ({320: '/sage-midnight/', 390: '/design-system/'}.get(width, route)
+                         if route == '/headland/' else route)
                 response = page.goto(urljoin(args.url, entry), wait_until='networkidle')
                 if entry != route:
                     page.wait_for_url(urljoin(args.url, route))
@@ -191,10 +192,10 @@ def main():
                     for item in page.locator('.cover-entry').all():
                         assert item.locator('.item-visual svg').count() == 1
                         assert item.locator('time').is_visible()
-                elif route == '/sage-midnight/':
-                    assert page.locator('h1').inner_text() == 'Sage Midnight'
+                elif route == '/headland/':
+                    assert page.locator('h1').inner_text() == 'Headland'
                     verify_sage_palette(page)
-                    assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://lanej.io/sage-midnight/'
+                    assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://lanej.io/headland/'
                 elif route == '/writing/':
                     entries = page.locator('.reading-lead, .reading-entry')
                     assert entries.count() >= 1, 'Writing archive is empty'
@@ -329,10 +330,10 @@ def main():
                     page.locator('.activity-counts summary').click()
                 if route == '/record/':
                     assert page.locator('.contributions').count() == 0
-                if route in ('/labs/', '/sage-midnight/') and width in (320, 390, 1440):
+                if route in ('/labs/', '/headland/') and width in (320, 390, 1440):
                     page.evaluate("document.documentElement.style.fontSize = '200%'")
                     verify_header(page, width, allow_wrap=True)
-                    if route == '/sage-midnight/':
+                    if route == '/headland/':
                         verify_sage_palette(page)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.evaluate("document.documentElement.style.fontSize = ''")

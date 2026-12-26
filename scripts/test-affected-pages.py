@@ -35,15 +35,15 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(affected_routes(['layouts/labs.html'], self.routes), ['/labs/'])
 
     def test_shared_diagrams_and_sage_midnight_select_their_own_pages(self):
-        routes = self.routes | {'/sage-midnight/'}
+        routes = self.routes | {'/headland/'}
         for path in ('assets/css/diagrams.css', 'assets/css/essays.css', 'layouts/partials/diagrams/atoms/node.html'):
             with self.subTest(path=path):
                 self.assertEqual(affected_routes([path], routes), ['/writing/example/'])
         for path in ('layouts/sage-midnight.html', 'layouts/shortcodes/sage-shades.html', 'data/sage.json',
                      'assets/css/sage-midnight.css', 'assets/sage/lockup.svg', 'assets/sage/northern-coast.webp', 'assets/sage/readme-mobile.webp',
-                     'static/design-system/index.html'):
+                     'assets/sage/social-preview.webp', 'static/sage-midnight/index.html', 'static/design-system/index.html'):
             with self.subTest(path=path):
-                self.assertEqual(affected_routes([path], routes), ['/sage-midnight/'])
+                self.assertEqual(affected_routes([path], routes), ['/headland/'])
 
     def test_editorial_assets_select_their_own_consumers(self):
         self.assertEqual(affected_routes(['assets/study/studio-plate.svg'], self.routes), ['/'])
