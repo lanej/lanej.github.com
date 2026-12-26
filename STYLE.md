@@ -17,7 +17,7 @@ When a new page needs a new treatment, extend the system deliberately. Do not cr
 
 ## Canonical tokens
 
-[Sage Midnight](/sage-midnight/) is a dark color profile for prose, code, and terminal interfaces. The [palette sync](docs/development.md#sage-midnight) maps the canonical roles to `assets/css/sage-tokens.css`. Web prose uses Snow (`--text`), panels use Midnight (`--surface`), and keyboard focus uses Lavender (`--focus-ring`). The page background, quieter reading text, fine rules, secondary accents and raised and hover surfaces are web-specific values in `assets/css/site.css`. The site width is `--max` (1120px) and the reading column is `--copy` (680px).
+[Headland](/headland/) is a dark color profile for prose, code, and terminal interfaces. The [palette sync](docs/development.md#headland) maps the canonical roles to `assets/css/sage-tokens.css`. Web prose uses Snow (`--text`), panels use Midnight (`--surface`), and keyboard focus uses Lavender (`--focus-ring`). The page background, quieter reading text, fine rules, secondary accents and raised and hover surfaces are web-specific values in `assets/css/site.css`. The site width is `--max` (1120px) and the reading column is `--copy` (680px).
 
 Use these variables rather than introducing nearby colors or widths locally. A specialized component may need an additional surface or interaction color, but it should derive from the same palette and be reusable if the pattern recurs.
 
@@ -89,7 +89,7 @@ Whitespace should separate ideas before borders or containers do. Prefer vertica
 ## Site footer
 
 Use small, decorative icons next to the location and every footer link. Preserve
-the visible labels and original link destinations. Reuse the Sage Midnight glyph
+the visible labels and canonical link destinations. Reuse the Headland glyph
 and local GitHub mark; use thin current-color line icons for other destinations.
 Keep icon and label together with at least a 44px link target and allow the links
 to reflow on phones and at enlarged text sizes.
@@ -246,7 +246,7 @@ Inline code uses the shared dark surface and compact padding. Code blocks use th
 
 Chapter tables follow the prose in DOM order alongside other supporting visuals, using the right column on wide screens and stacking below prose at narrow widths. They remain inline in full-text RSS. Tables may scroll horizontally on narrow screens. Do not shrink table text until it becomes unreadable merely to avoid scrolling.
 
-Fenced code uses Sage Midnight syntax colors through shared Chroma classes in `assets/css/editorial.css`. In print, code inherits the document ink color.
+Fenced code uses Headland syntax colors through shared Chroma classes in `assets/css/editorial.css`. In print, code inherits the document ink color.
 
 ## Responsive behavior
 

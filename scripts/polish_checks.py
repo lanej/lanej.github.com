@@ -11,7 +11,8 @@ def verify_polish(page, width, route, out, engine, label):
     result = {'header': verify_header(page, width)}
     footer = page.locator('.site-footer')
     links = footer.locator('.footer-links a')
-    assert [text.strip() for text in links.all_inner_texts()] == ['Sage Midnight', 'RSS', 'GitHub', 'LinkedIn'], 'Footer labels or order changed'
+    assert [text.strip() for text in links.all_inner_texts()] == ['Headland', 'RSS', 'GitHub', 'LinkedIn'], 'Footer labels or order changed'
+    assert urlsplit(links.first.get_attribute('href')).path.endswith('/headland/'), 'Headland footer link must use the canonical route'
     assert footer.locator('.footer-icon').count() == 5, 'Footer glyph missing'
     for glyph in footer.locator('.footer-icon').all():
         assert glyph.get_attribute('aria-hidden') == 'true', 'Footer glyph must be decorative'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the palette, shared CSS and artwork from pinned Sage Midnight sources."""
+"""Refresh the palette, shared CSS and artwork from pinned Headland sources."""
 
 import argparse
 import json
@@ -7,12 +7,14 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/sage-midnight"
-RELEASE = "v0.2.0"
-BRAND_REVISION = "93a2e4de2ffded77de3f4c5f6590cfd44aaaa290"
+RENAMED_REPOSITORY = "lanej/headland"
+RELEASE = "v0.3.0"
+BRAND_REVISION = "86d8c607034cd5946a8b8c28c3b04413142111cf"
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
@@ -31,14 +33,19 @@ def read_export(path, checkout, revision=RELEASE):
     if checkout:
         ref = f"refs/tags/{RELEASE}" if revision == RELEASE else revision
         return subprocess.check_output(["git", "-C", checkout, "show", f"{ref}:{path}"])
-    with urllib.request.urlopen(f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/{path}",
-                                timeout=30) as response:
-        return response.read()
+    for repository in (REPOSITORY, RENAMED_REPOSITORY):
+        try:
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{repository}/{revision}/{path}",
+                                        timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or repository == RENAMED_REPOSITORY:
+                raise
 
 
 def render(colors, glyphs, stylesheet):
     if colors["theme"] != "sage":
-        raise ValueError("expected the Sage Midnight export")
+        raise ValueError("expected the Headland export")
 
     def rgb(value):
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
@@ -61,7 +68,7 @@ def render(colors, glyphs, stylesheet):
     source = f"https://github.com/{REPOSITORY}/blob/{RELEASE}/{EXPORT}"
     data = {"source": source, "families": families}
     bindings = SITE | {f"syntax-{name}": f"syntax.{name}" for name in SYNTAX}
-    css = ["/* Site-specific aliases for the pinned Sage Midnight stylesheet. */", ":root {"]
+    css = ["/* Site-specific aliases for the pinned Headland stylesheet. */", ":root {"]
     for variable, role in bindings.items():
         key = "--sage-role-" + role.replace(".", "-").replace("_", "-")
         expected = rgb(colors["roles"][role])
@@ -79,16 +86,19 @@ def render(colors, glyphs, stylesheet):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sage-midnight", type=Path, help="read the tag and artwork commit from a local checkout")
+    parser.add_argument("--headland", "--sage-midnight", dest="sage_midnight", type=Path, help="read the tag and artwork commit from a local checkout")
     parser.add_argument("--check", action="store_true", help="fail if the checked-in output is stale")
     args = parser.parse_args()
     inputs = (json.loads(read_export(EXPORT, args.sage_midnight)),
               tomllib.loads(read_export(GLYPHS, args.sage_midnight).decode()),
               read_export(STYLESHEET, args.sage_midnight).decode())
     outputs = {path: content.encode() for path, content in render(*inputs).items()}
-    for asset in ("brand/artwork/northern-coast.webp", "brand/artwork/readme-mobile.webp",
-                  "brand/marks/lockup.svg"):
-        outputs[f"assets/sage/{Path(asset).name}"] = read_export(asset, args.sage_midnight, BRAND_REVISION)
+    assets = {"artwork/northern-coast.webp": "northern-coast.webp",
+              "artwork/readme-mobile.webp": "readme-mobile.webp",
+              "artwork/social-preview.webp": "social-preview.webp",
+              "marks/lockup-dark.svg": "lockup.svg"}
+    for asset, name in assets.items():
+        outputs[f"assets/sage/{name}"] = read_export("brand/headland/" + asset, args.sage_midnight, BRAND_REVISION)
     for path, content in outputs.items():
         target = ROOT / path
         if args.check:
