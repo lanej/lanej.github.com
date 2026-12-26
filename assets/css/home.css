@@ -59,7 +59,11 @@
 .second-lab { margin-top: 10px; }
 .cover-background { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; padding: 34px 0 26px; margin-top: 25px; border-block: 1px solid var(--line); }
 .cover-background h2 { font-size: 1.4rem; color: var(--accent); }
-.cover-background section:last-child h2 { color: var(--rose); }
+.cover-background .cover-work h2 { color: var(--rose); display: flex; align-items: center; gap: .4em; }
+.cover-work h2 .nav-icon { width: 1em; height: 1em; }
+.cover-work > a { gap: .45em; max-width: 100%; }
+.cover-work > a .nav-icon { width: 1.05em; height: 1.05em; }
+.cover-work h2 span,.cover-work > a span { min-width: 0; }
 .cover-background p { max-width: 45ch; color: var(--muted); font-size: 1rem; margin: 0; }
 @media (max-width: 52em) {
   .cover-story { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }

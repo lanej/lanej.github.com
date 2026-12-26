@@ -1,0 +1,24 @@
+{{ if eq . "headland" }}
+{{/* Headland glyph from assets/sage/lockup.svg, preserving the approved artwork. */}}
+<svg class="footer-icon" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true" focusable="false">
+<defs><clipPath id="footer-headland-dark"><rect x="3" y="3" width="94" height="94" rx="22"/></clipPath></defs><g clip-path="url(#footer-headland-dark)">
+ <rect x="3" y="3" width="94" height="94" fill="#17231E"/>
+ <path d="M3 26H97V34H3Z" fill="#8EA3BB"/><path d="M3 34H97V40H3Z" fill="#B7BDE3"/>
+ <path d="M3 40H97V46H3Z" fill="#D89DAE"/><path d="M3 46H97V52H3Z" fill="#DDA783"/>
+ <circle cx="77" cy="25" r="11" fill="#E8C88B"/>
+ <path d="M3 52H97V97H3Z" fill="#2A4034"/>
+ <path d="M61 53H97V60H61ZM74 69H100V76H74ZM16 86H100V93H16Z" fill="#6FA3DC"/>
+ <path d="M68 62H86V66H68ZM58 79H85V83H58Z" fill="#8CC5CC"/>
+ <path d="M3 40 17 37 30 41 41 33 63 33 69 39 65 44 59 48 57 61 46 73H3Z" fill="#6B8575"/>
+ <path d="M3 40 17 37 30 41 41 33 63 33 69 39 65 44 58 46 46 43 30 48 15 44 3 48Z" fill="#ACC8B7"/>
+ <path d="M49 34 50 15H57L59 34Z" fill="#EEF1EE"/><path d="M48 12 54 7 60 12V15H48Z" fill="#DDA783"/>
+ <path d="M7 77H42L49 80H63" fill="none" stroke="#8FB9A8" stroke-width="5" stroke-linecap="round"/></g>
+</svg>
+{{ else }}
+<svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{{ if eq . "location" }}<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+{{ else if eq . "rss" }}<path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
+{{ else if eq . "linkedin" }}<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 11v6M11.5 17v-6m0 2.5c0-3.5 5-3.5 5 0V17"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/>
+{{ end }}
+</svg>
+{{ end }}

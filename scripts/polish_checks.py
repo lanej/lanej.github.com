@@ -9,11 +9,29 @@ from citation_checks import verify_citations
 
 def verify_polish(page, width, route, out, engine, label):
     result = {'header': verify_header(page, width)}
+    footer = page.locator('.site-footer')
+    links = footer.locator('.footer-links a')
+    assert [text.strip() for text in links.all_inner_texts()] == ['Headland', 'RSS', 'GitHub', 'LinkedIn'], 'Footer labels or order changed'
+    assert urlsplit(links.first.get_attribute('href')).path.endswith('/headland/'), 'Headland footer link must use the canonical route'
+    assert footer.locator('.footer-icon').count() == 5, 'Footer glyph missing'
+    for glyph in footer.locator('.footer-icon').all():
+        assert glyph.get_attribute('aria-hidden') == 'true', 'Footer glyph must be decorative'
+    assert all(link.locator('.footer-icon').count() == 1 for link in links.all())
+    assert footer.locator('img.footer-icon').get_attribute('alt') == ''
+    result['footer_labels'] = links.all_inner_texts()
     if width in (320, 390, 1440):
         page.locator('.site-header').screenshot(path=str(out/f'{engine}-{width}-{label}-header.png'))
 
     if route == '/':
         assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
+        work = page.locator('.cover-work')
+        assert work.get_by_role('heading', name='Work', exact=True).count() == 1
+        assert work.get_by_role('link', name='Career and speaking', exact=True).count() == 1
+        assert work.locator('h2 > .nav-icon').count() == 1
+        assert work.locator('a > .nav-icon').count() == 1
+        assert not work.locator('p svg, p img').count(), 'Keep career summary as plain linked prose'
+        for glyph in work.locator('.nav-icon').all():
+            assert glyph.get_attribute('aria-hidden') == 'true', 'Work glyph must be decorative'
         if width in (390, 1440) and page.locator('.cover-story').count():
             page.locator('.cover-story').screenshot(path=str(out/f'{engine}-{width}-editorial-cover.png'))
 
