@@ -1849,5 +1849,36 @@
       "DR-007"
     ],
     "reason": "STYLE.md: Footer links stay separate at all viewport widths and text sizes."
+  },
+  {
+    "id": "home-work-glyphs-present",
+    "type": "visible-count",
+    "selector": ".cover-work .nav-icon",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "min": 2,
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: The Work heading and Career and speaking link retain their decorative navigation glyphs."
+  },
+  {
+    "id": "home-work-glyphs-no-overlap",
+    "type": "no-overlap",
+    "selector": ".cover-work h2 > *, .cover-work > a > *",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: The Work navigation glyphs remain separate from their visible labels as text reflows."
   }
 ]

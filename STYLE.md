@@ -108,6 +108,11 @@ Chapter numbers come from heading order, not handwritten numbers. Do not indepen
 
 ## Work icons
 
+On the homepage, pair the rose Work heading with the same briefcase glyph used
+in primary navigation. Add a trailing arrow to the Career and speaking link.
+Keep glyphs decorative, aligned with their visible labels, and inherit the label
+color. Keep the career summary as ordinary linked prose without inline logos.
+
 Use actual company logos beside company headings and career entries, consistently
 fitted inside 36px circular frames with 5px padding and a white interior. Preserve
 each logo's proportions and brand colors. Bundle the assets locally; do not use

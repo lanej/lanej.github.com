@@ -24,6 +24,14 @@ def verify_polish(page, width, route, out, engine, label):
 
     if route == '/':
         assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
+        work = page.locator('.cover-work')
+        assert work.get_by_role('heading', name='Work', exact=True).count() == 1
+        assert work.get_by_role('link', name='Career and speaking', exact=True).count() == 1
+        assert work.locator('h2 > .nav-icon').count() == 1
+        assert work.locator('a > .nav-icon').count() == 1
+        assert not work.locator('p svg, p img').count(), 'Keep career summary as plain linked prose'
+        for glyph in work.locator('.nav-icon').all():
+            assert glyph.get_attribute('aria-hidden') == 'true', 'Work glyph must be decorative'
         if width in (390, 1440) and page.locator('.cover-story').count():
             page.locator('.cover-story').screenshot(path=str(out/f'{engine}-{width}-editorial-cover.png'))
 
