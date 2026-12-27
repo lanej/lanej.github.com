@@ -40,6 +40,27 @@
     "reason": "STYLE.md: Component names remain visible at enlarged text sizes."
   },
   {
+    "id": "studio-print-companion-detail-order",
+    "type": "vertical-order",
+    "selector": ".studio-system-companion-card",
+    "groups": [
+      {
+        "selector": ".flow-node-with-detail > strong",
+        "optional": false
+      },
+      {
+        "selector": ".flow-node-with-detail > span",
+        "optional": false
+      }
+    ],
+    "tolerance": 1,
+    "pages": [
+      "writing/studio-print"
+    ],
+    "severity": "error",
+    "reason": "STYLE.md: Printed companion card descriptions follow their titles rather than running into them."
+  },
+  {
     "id": "socrates-handoff-context",
     "type": "context",
     "selector": "#workflow-figure",

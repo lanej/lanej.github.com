@@ -214,7 +214,8 @@ The cover and essay opening use the same six-component illustration, marks and
 primary-title/subtitle hierarchy. The featured title remains a single semantic
 heading; the essay preserves the shared opening columns, article metadata and
 chapter layout. The working-loop diagram inside the essay depicts actual handoffs
-and GitHub as external.
+and GitHub as external. In print, companion card descriptions stay on a
+separate line below their titles so the two do not run together.
 
 Prefer CSS/HTML diagrams when they need to reflow with content. Prefer static images only when the visual cannot reasonably be represented responsively in the site system.
 

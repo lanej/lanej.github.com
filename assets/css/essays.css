@@ -866,4 +866,5 @@
 @media print{
   .carry-path .flow-node-with-detail > span,
   .studio-system-companion-card .flow-node-with-detail > span{color:#333}
+  .studio-system-companion-card .flow-node-with-detail > span {display:block;margin-top:4px}
 }
