@@ -190,12 +190,12 @@ def main():
                             'Indie', 'Copydesk', 'Producer', 'Stagehand', 'OneSheet', 'Publisher'
                         ], 'The cover should represent all six Studio components'
                         feature.locator('.studio-cover-art').evaluate('(img) => img.decode()')
-                        for label, asset in zip(labels.all(), ['indie', 'copydesk', 'producer', 'stagehand', None, 'publisher'], strict=True):
-                            assert label.is_visible()
+                        for component_label, asset in zip(labels.all(), ['indie', 'copydesk', 'producer', 'stagehand', None, 'publisher'], strict=True):
+                            assert component_label.is_visible()
                             if asset:
-                                assert label.locator(f'image[href$="/logos/projects/{asset}.svg"]').is_visible()
+                                assert component_label.locator(f'image[href$="/logos/projects/{asset}.svg"]').is_visible()
                             else:
-                                assert label.locator('svg path').is_visible()
+                                assert component_label.locator('svg path').is_visible()
                         workflow.focus()
                         page.keyboard.press('ArrowRight')
                         assert terminal.is_checked() and feature.locator('.plate-terminal img').is_visible()
