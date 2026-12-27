@@ -1,6 +1,6 @@
 {
-  "head_sha": "3abcc0bef2c067a465a29a823f57ce2602a941cd",
-  "build_sha": "6a1624b987d7a5eaaa84cc26c1caf422353b05a9",
+  "head_sha": "2a0e5e5d07a82f0a1ea870ee305a2f206ee8ef87",
+  "build_sha": "a7f7e99481a22ef6d739b2a7273559264e7d5bd6",
   "pages": [
     {
       "route": "/",
@@ -140,7 +140,7 @@
           "full": "writing-studio-desktop-full.png"
         }
       },
-      "title": "Studio: A Workshop for Coding Agents"
+      "title": "Studio\nA Workshop for Coding Agents"
     },
     {
       "route": "/writing/systems-that-remember/",
