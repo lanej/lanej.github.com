@@ -1798,7 +1798,7 @@
   },
   {
     "id": "footer-glyphs-present",
-    "type": "visible-count",
+    "type": "min-size",
     "selector": ".site-footer .footer-icon",
     "pages": [
       "home",
@@ -1806,7 +1806,8 @@
       "writing",
       "writing-enlarged"
     ],
-    "min": 5,
+    "minWidth": 12,
+    "minHeight": 12,
     "severity": "error",
     "designRules": [
       "DR-006",
@@ -1852,13 +1853,14 @@
   },
   {
     "id": "home-work-glyphs-present",
-    "type": "visible-count",
+    "type": "min-size",
     "selector": ".cover-work .nav-icon",
     "pages": [
       "home",
       "home-enlarged"
     ],
-    "min": 2,
+    "minWidth": 12,
+    "minHeight": 12,
     "severity": "error",
     "designRules": [
       "DR-006",
@@ -1883,13 +1885,14 @@
   },
   {
     "id": "home-identity-glyphs-present",
-    "type": "visible-count",
+    "type": "min-size",
     "selector": ".identity-meta .identity-glyph",
     "pages": [
       "home",
       "home-enlarged"
     ],
-    "min": 2,
+    "minWidth": 12,
+    "minHeight": 12,
     "severity": "error",
     "designRules": [
       "DR-006",
