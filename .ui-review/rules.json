@@ -837,7 +837,7 @@
   {
     "id": "home-destination-right-edge",
     "type": "align",
-    "selector": ".cover-story, .cover-labs, .footer-shell",
+    "selector": ".cover-story, .cover-labs, .cover-open-source, .footer-shell",
     "pages": [
       "home"
     ],
@@ -853,12 +853,12 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The Labs shelf reaches the feature’s right edge on wide screens."
+    "reason": "STYLE.md: The Labs and Open source shelves reach the feature’s right edge on wide screens."
   },
   {
     "id": "home-destinations-no-overlap",
     "type": "no-overlap",
-    "selector": ".cover-writing, .cover-labs",
+    "selector": ".cover-writing, .cover-labs, .cover-open-source",
     "pages": [
       "home",
       "home-enlarged"
@@ -867,7 +867,7 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The Writing and Labs shelves remain distinct at all text sizes."
+    "reason": "STYLE.md: Writing, Labs, and Open source remain distinct at all text sizes."
   },
   {
     "id": "home-destinations-phone-order",
@@ -885,6 +885,10 @@
       {
         "selector": ".cover-labs",
         "optional": false
+      },
+      {
+        "selector": ".cover-open-source",
+        "optional": false
       }
     ],
     "viewports": [
@@ -896,10 +900,35 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: Phone layouts stack Writing before Labs."
+    "reason": "STYLE.md: Phone layouts stack Writing, Labs, and Open source in order."
   },
   {
-    "id": "home-work-follows-destinations",
+    "id": "home-open-source-follows-labs",
+    "type": "vertical-order",
+    "selector": ".cover-secondary",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "groups": [
+      {
+        "selector": ".cover-labs",
+        "optional": false
+      },
+      {
+        "selector": ".cover-open-source",
+        "optional": false
+      }
+    ],
+    "tolerance": 2,
+    "severity": "error",
+    "designRules": [
+      "DR-006"
+    ],
+    "reason": "STYLE.md: Open source follows Labs in its column and when stacked."
+  },
+  {
+    "id": "home-feature-precedes-destinations",
     "type": "vertical-order",
     "selector": "main",
     "pages": [
@@ -918,10 +947,6 @@
       {
         "selector": ".cover-shelves",
         "optional": false
-      },
-      {
-        "selector": ".cover-background",
-        "optional": false
       }
     ],
     "tolerance": 2,
@@ -929,7 +954,7 @@
     "designRules": [
       "DR-006"
     ],
-    "reason": "STYLE.md: The feature comes before the shelves and the background sections."
+    "reason": "STYLE.md: The identity and feature precede the discovery shelves."
   },
   {
     "id": "home-portrait-and-identity-no-overlap",
@@ -1852,70 +1877,6 @@
     "reason": "STYLE.md: Footer links stay separate at all viewport widths and text sizes."
   },
   {
-    "id": "home-work-glyphs-present",
-    "type": "min-size",
-    "selector": ".cover-work .nav-icon",
-    "pages": [
-      "home",
-      "home-enlarged"
-    ],
-    "minWidth": 12,
-    "minHeight": 12,
-    "severity": "error",
-    "designRules": [
-      "DR-006",
-      "DR-007"
-    ],
-    "reason": "STYLE.md: The Work heading and Career and speaking link retain their decorative navigation glyphs."
-  },
-  {
-    "id": "home-work-glyphs-no-overlap",
-    "type": "no-overlap",
-    "selector": ".cover-work h2 > *, .cover-work > a > *",
-    "pages": [
-      "home",
-      "home-enlarged"
-    ],
-    "severity": "error",
-    "designRules": [
-      "DR-006",
-      "DR-007"
-    ],
-    "reason": "STYLE.md: The Work navigation glyphs remain separate from their visible labels as text reflows."
-  },
-  {
-    "id": "home-company-marks-present",
-    "type": "min-size",
-    "selector": ".cover-work .work-company-mark",
-    "pages": [
-      "home",
-      "home-enlarged"
-    ],
-    "minWidth": 12,
-    "minHeight": 12,
-    "severity": "error",
-    "designRules": [
-      "DR-006",
-      "DR-007"
-    ],
-    "reason": "STYLE.md: The career summary uses readable authentic company marks beside the linked names."
-  },
-  {
-    "id": "home-company-marks-no-overlap",
-    "type": "no-overlap",
-    "selector": ".cover-work .work-company-link > *",
-    "pages": [
-      "home",
-      "home-enlarged"
-    ],
-    "severity": "error",
-    "designRules": [
-      "DR-006",
-      "DR-007"
-    ],
-    "reason": "STYLE.md: Each company mark remains separate from its label as the career summary reflows."
-  },
-  {
     "id": "home-identity-glyphs-present",
     "type": "min-size",
     "selector": ".identity-meta .identity-glyph",
@@ -1930,12 +1891,12 @@
       "DR-006",
       "DR-007"
     ],
-    "reason": "STYLE.md: Both compact identity metadata items retain their decorative glyphs."
+    "reason": "STYLE.md: The compact identity retains its decorative location pin."
   },
   {
     "id": "home-identity-glyphs-no-overlap",
     "type": "no-overlap",
-    "selector": ".identity-detail > *",
+    "selector": ".identity-meta > *",
     "pages": [
       "home",
       "home-enlarged"
@@ -1945,6 +1906,6 @@
       "DR-006",
       "DR-007"
     ],
-    "reason": "STYLE.md: Identity glyphs and their labels stay separate as metadata wraps."
+    "reason": "STYLE.md: The location pin remains separate from its visible label."
   }
 ]

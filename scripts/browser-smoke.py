@@ -173,9 +173,9 @@ def main():
                 assert all(height >= 44 for height in nav_heights), f'{route}: small navigation target'
 
                 if route == '/':
-                    assert page.locator('.cover-shelves > section').evaluate_all(
+                    assert page.locator('.cover-shelves section').evaluate_all(
                         '(items) => items.map(el => el.id)'
-                    ) == ['writing', 'labs'], 'Writing must lead Labs'
+                    ) == ['writing', 'labs', 'open-source'], 'Writing must lead Labs and Open source'
                     assert page.locator('.cover-entry').count() >= 1, 'Homepage writing missing'
                     assert page.locator('.cover-labs .lab-label').inner_text().startswith('Interactive')
                     assert page.locator('.cover-labs h3 a').get_attribute('href').startswith('/labs/#')

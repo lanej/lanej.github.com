@@ -21,7 +21,7 @@ When a new page needs a new treatment, extend the system deliberately. Do not cr
 
 Use these variables rather than introducing nearby colors or widths locally. A specialized component may need an additional surface or interaction color, but it should derive from the same palette and be reusable if the pattern recurs.
 
-Sage green anchors links and navigation. Amber identifies Writing, essay subjects, and chapter markers. Copper identifies Labs headings, experiment symbols, and prototype labels. Rose marks the homepage Work heading and the rule on essay opening quotes. Labels and shapes carry the same meaning in print.
+Sage green anchors links and navigation. Amber identifies Writing, essay subjects, and chapter markers. Copper identifies Labs headings, experiment symbols, and prototype labels. Rose marks the rule on essay opening quotes. Labels and shapes carry the same meaning in print.
 
 ## Typography
 
@@ -76,7 +76,9 @@ charcoal panel against the near-black page. Its title, description, date,
 reading time and link sit beside the cover illustration on wide screens and above
 it on phones. Below the feature, place recent writing to the left of Labs.
 Keep that reading order when the columns stack. Link to the writing archive,
-RSS and the experiments from their respective sections. Open source and Work follow.
+RSS and the experiments from their respective sections. Open source follows Labs
+in the same right-hand column on wide screens and in document order on phones.
+Work remains a primary navigation destination, not a duplicate homepage section.
 
 The Writing archive leads with the latest essay and links to its opening
 chapters when available. Group the remaining essays by publication month in
@@ -88,10 +90,10 @@ Whitespace should separate ideas before borders or containers do. Prefer vertica
 
 ## Home identity and site footer
 
-In the compact homepage identity, use the authentic EasyPost mark beside the
-role and the shared location pin beside Oakland. Preserve visible text, use
-small decorative glyphs, and allow the two metadata items to wrap without
-shrinking the text or moving the portrait.
+In the compact homepage identity, use the shared decorative location pin beside
+Oakland. Keep the identity independent of employer and role. The existing
+editorial introduction describes the subjects of the writing; the Work and About
+pages provide career context. On phones, retain the compact name and location.
 
 Use small, decorative icons next to the location and every footer link. Preserve
 the visible labels and canonical link destinations. Reuse the Headland glyph
@@ -112,13 +114,6 @@ Every essay uses `layouts/writing/single.html`, `layouts/partials/essay-content.
 Chapter numbers come from heading order, not handwritten numbers. Do not independently opt articles into a different contents menu, heading treatment, or metadata position.
 
 ## Work icons
-
-On the homepage, pair the rose Work heading with the same briefcase glyph used
-in primary navigation. Add a trailing arrow to the Career and speaking link.
-Keep glyphs decorative, aligned with their visible labels, and inherit the label
-color. In the linked career summary, pair each company name with its locally
-bundled, authentic brand mark in the same white circular frame used in the
-identity. Scale the frame with text and keep it beside its label as prose wraps.
 
 Use actual company logos beside company headings and career entries, consistently
 fitted inside 36px circular frames with 5px padding and a white interior. Preserve

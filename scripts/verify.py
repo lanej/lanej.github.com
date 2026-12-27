@@ -29,7 +29,7 @@ def verify_identity_labels(page):
 
 
 def verify_home_opening(page, width, height):
-    """Show the complete identity, then writing, before employer background."""
+    """Show the complete editorial identity, then writing, before project discovery."""
     def bounds(selector):
         el = page.locator(selector)
         return el.bounding_box() if el.count() else None
@@ -38,14 +38,16 @@ def verify_home_opening(page, width, height):
         'portrait': bounds('.cover-bio figure'), 'identity': bounds('.cover-bio h1'),
         'intro': bounds('.cover-deck'), 'link': bounds('.site-header nav a[href="/writing/"]'),
         'writing': bounds('.cover-writing'), 'featured': bounds('.cover-story'),
-        'background': bounds('.cover-background')
+        'projects': bounds('.cover-open-source')
     }
     assert page.locator('.cover-identity h1').inner_text() == 'Josh Lane'
     assert page.locator('.cover-identity + #discover').count() == 1
-    assert 'CTO at EasyPost' not in page.title(), 'Homepage search title is employer-led'
-    career = page.locator('#background-title').locator('..').inner_text()
-    for company in ('EasyPost', 'Fastly', 'Engine Yard', 'UPS'):
-        assert company in career, f'Missing career context: {company}'
+    for text in (page.title(), page.locator('meta[name="description"]').get_attribute('content'),
+                 page.locator('.cover-identity').inner_text()):
+        assert 'EasyPost' not in text and 'CTO' not in text, 'Homepage identity is employer-led'
+    assert page.locator('.cover-shelves section').evaluate_all(
+        '(items) => items.map(el => el.id)'
+    ) == ['writing', 'labs', 'open-source'], 'Homepage discovery order changed'
 
     portrait, identity = opening['portrait'], opening['identity']
     assert 44 <= portrait['width'] <= 88, 'Portrait should stay compact'
@@ -61,7 +63,6 @@ def verify_home_opening(page, width, height):
         assert page.locator('.site-header nav a').first.get_attribute('href') == '/writing/'
         assert page.locator('.cover-writing a[href="/writing/"]').count() == 1
         assert page.locator('.cover-writing a[href="/index.xml"]').count() == 1
-        assert opening['writing']['y'] + opening['writing']['height'] <= opening['background']['y'] + 1
         entries = page.locator('.cover-entry')
         assert entries.count() <= 3
         assert entries.count() or opening['featured'], 'Missing published writing'

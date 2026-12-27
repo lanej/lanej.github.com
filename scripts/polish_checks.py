@@ -21,32 +21,14 @@ def verify_glyphs(page, route):
 
     if route == '/':
         identity = page.locator('.identity-meta')
-        assert identity.locator('.identity-detail').count() == 2
-        assert identity.locator('.identity-glyph').count() == 2
-        assert identity.locator('img.identity-company-mark').get_attribute('alt') == ''
-        for glyph in identity.locator('.identity-glyph').all():
-            assert glyph.is_visible(), 'Identity glyph must be visible on the page'
-            assert glyph.get_attribute('aria-hidden') == 'true', 'Identity glyph must be decorative'
-        assert 'CTO at EasyPost' in identity.inner_text() and 'Oakland, CA' in identity.inner_text()
-        assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
-        work = page.locator('.cover-work')
-        assert work.get_by_role('heading', name='Work', exact=True).count() == 1
-        assert work.get_by_role('link', name='Career and speaking', exact=True).count() == 1
-        assert work.locator('h2 > .nav-icon').count() == 1
-        assert work.locator('a > .nav-icon').count() == 1
-        companies = {'EasyPost': 'easypost.svg', 'Fastly': 'fastly.png', 'Engine Yard': 'engine-yard.png', 'UPS': 'ups.svg'}
-        assert work.locator('p a').all_inner_texts() == list(companies), 'Preserve the linked career summary'
-        assert work.locator('p img.work-company-mark').count() == len(companies), 'Each company needs one mark'
-        for name, filename in companies.items():
-            link = work.get_by_role('link', name=name, exact=True)
-            mark = link.locator('img.work-company-mark')
-            assert mark.count() == 1 and mark.is_visible(), f'Missing company mark for {name}'
-            assert mark.get_attribute('alt') == '' and mark.get_attribute('aria-hidden') == 'true'
-            assert urlsplit(mark.get_attribute('src')).path.endswith('/logos/companies/' + filename)
-            mark.evaluate('(img) => img.decode()')
-        for glyph in work.locator('.nav-icon').all():
-            assert glyph.is_visible(), 'Work glyph must be visible on the page'
-            assert glyph.get_attribute('aria-hidden') == 'true', 'Work glyph must be decorative'
+        assert identity.inner_text().strip() == 'Oakland, CA', 'Keep the homepage identity independent of employer'
+        glyph = identity.locator('svg.identity-glyph')
+        assert glyph.count() == 1 and glyph.is_visible(), 'Identity location pin must be visible'
+        assert glyph.get_attribute('aria-hidden') == 'true', 'Identity glyph must be decorative'
+        assert not identity.locator('img').count(), 'Do not brand the homepage identity with a company'
+        assert not page.locator('main').get_by_role('heading', name='Work', exact=True).count(), 'Keep career history on Work'
+        assert page.locator('.site-header nav').get_by_role('link', name='Work', exact=True).count() == 1
+        assert page.locator('.cover-open-source a[href="/open-source/"]').count() == 1
 
     return links.all_inner_texts()
 

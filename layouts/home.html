@@ -5,8 +5,10 @@
   <section class="cover-identity" aria-labelledby="intro-title">
     <div class="cover-bio">
       <figure>{{ partial "portrait.html" . }}</figure>
-      <div><h1 id="intro-title">{{ .Title }}</h1><p class="identity-meta"><span class="identity-detail"><img class="identity-glyph identity-company-mark" src="{{ "/logos/companies/easypost.svg" | relURL }}" alt="" aria-hidden="true" width="16" height="16"><span>{{ strings.TrimSuffix "." .Params.focus }}</span></span>
-      <span class="identity-detail">{{ partial "location-icon.html" "identity-glyph" }}<span>Oakland, CA</span></span></p></div>
+      <div>
+        <h1 id="intro-title">{{ .Title }}</h1>
+        <p class="identity-meta">{{ partial "location-icon.html" "identity-glyph" }}<span>Oakland, CA</span></p>
+      </div>
     </div>
     <p class="cover-deck">{{ .Params.intro }}</p>
   </section>
@@ -64,31 +66,34 @@
         <a class="cover-rss" href="{{ "index.xml" | relURL }}">Follow via RSS</a>
       </section>
       {{ end }}
-      {{ with site.GetPage "/labs" }}
-      <section class="cover-labs" id="labs" aria-labelledby="labs-title">
-        <header class="shelf-head"><h2 id="labs-title">{{ .Title }}</h2><a href="{{ .RelPermalink }}">All labs</a></header>
-        {{ $labs := .RelPermalink }}
-        {{ range $index, $entry := .Params.featured }}
-        {{ $link := printf "%s#%s" $labs .anchor }}
-        {{ if eq $index 0 }}
-          {{ if eq .anchor "delivery-time" }}
-          <div class="lab-map"><img src="{{ "images/labs/delivery-time-preview.png" | relURL }}" alt="Delivery estimates shown as surfaces over three areas of Oakland." width="1120" height="1020" loading="lazy"></div>
+      <div class="cover-secondary">
+        {{ with site.GetPage "/labs" }}
+        <section class="cover-labs" id="labs" aria-labelledby="labs-title">
+          <header class="shelf-head"><h2 id="labs-title">{{ .Title }}</h2><a href="{{ .RelPermalink }}">All labs</a></header>
+          {{ $labs := .RelPermalink }}
+          {{ range $index, $entry := .Params.featured }}
+          {{ $link := printf "%s#%s" $labs .anchor }}
+          {{ if eq $index 0 }}
+            {{ if eq .anchor "delivery-time" }}
+            <div class="lab-map"><img src="{{ "images/labs/delivery-time-preview.png" | relURL }}" alt="Delivery estimates shown as surfaces over three areas of Oakland." width="1120" height="1020" loading="lazy"></div>
+            {{ end }}
+            <p class="entry-meta lab-label">{{ .status }}</p>
+            <h3><a href="{{ $link }}">{{ .title }}</a></h3>
+            <p class="entry-description">{{ .description }}</p>
+          {{ else }}
+            <a class="second-lab" href="{{ $link }}">{{ .title }}</a>
           {{ end }}
-          <p class="entry-meta lab-label">{{ .status }}</p>
-          <h3><a href="{{ $link }}">{{ .title }}</a></h3>
-          <p class="entry-description">{{ .description }}</p>
-        {{ else }}
-          <a class="second-lab" href="{{ $link }}">{{ .title }}</a>
+          {{ end }}
+        </section>
         {{ end }}
-        {{ end }}
-      </section>
-      {{ end }}
+        <section class="cover-open-source" id="open-source" aria-labelledby="open-source-title">
+          <header class="shelf-head"><h2 id="open-source-title">Open source</h2></header>
+          <p class="entry-description">My everyday tools include <a href="{{ "open-source/#dotfiles" | relURL }}">Dotfiles</a>, <a href="{{ "open-source/#viewrule" | relURL }}">Viewrule</a>, and <a href="{{ "open-source/#wirelit" | relURL }}">Wirelit</a>.</p>
+          <a class="cover-projects" href="{{ "open-source/" | relURL }}">Projects and contributions</a>
+        </section>
+      </div>
     </div>
   </div>
 
-  <div class="cover-background" id="background">
-    <section><h2>Open source</h2><p>My everyday tools include <a href="{{ "open-source/#dotfiles" | relURL }}">Dotfiles</a>, <a href="{{ "open-source/#viewrule" | relURL }}">Viewrule</a>, and <a href="{{ "open-source/#wirelit" | relURL }}">Wirelit</a>.</p><a href="{{ "open-source/" | relURL }}">Projects and contributions</a></section>
-    <section class="cover-work" aria-labelledby="background-title"><h2 id="background-title">{{ partial "nav-icon.html" "work" }}<span>Work</span></h2><p>CTO at <a class="work-company-link" href="{{ "record/#easypost-technology-strategy" | relURL }}"><img class="work-company-mark" src="{{ "logos/companies/easypost.svg" | relURL }}" alt="" aria-hidden="true" width="19" height="19"><span>EasyPost</span></a>. Previously <a class="work-company-link" href="{{ "record/#fastly" | relURL }}"><img class="work-company-mark" src="{{ "logos/companies/fastly.png" | relURL }}" alt="" aria-hidden="true" width="19" height="19"><span>Fastly</span></a> and <a class="work-company-link" href="{{ "record/#engine-yard" | relURL }}"><img class="work-company-mark" src="{{ "logos/companies/engine-yard.png" | relURL }}" alt="" aria-hidden="true" width="19" height="19"><span>Engine Yard</span></a>, with earlier work at <a class="work-company-link" href="{{ "record/#early-career" | relURL }}"><img class="work-company-mark" src="{{ "logos/companies/ups.svg" | relURL }}" alt="" aria-hidden="true" width="19" height="19"><span>UPS</span></a>.</p><a href="{{ "record/" | relURL }}"><span>Career and speaking</span>{{ partial "nav-icon.html" "arrow-right" }}</a></section>
-  </div>
 </div>
 {{ end }}
