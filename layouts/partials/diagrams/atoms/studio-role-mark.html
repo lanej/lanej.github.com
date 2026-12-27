@@ -1,5 +1,11 @@
+{{- if eq . "OneSheet" -}}
+  <svg class="studio-role-mark" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2h8l4 4v12H4zM12 2v4h4M7 10h6M7 13h6M7 16h3"/>
+  </svg>
+{{- else -}}
 {{- with index (dict "Studio" "studio" "Producer" "producer" "Publisher" "publisher" "Copydesk" "copydesk" "Stagehand" "stagehand" "Indie" "indie" "GitHub" "github") . -}}
   <svg class="studio-role-mark" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">
     <image href="{{ printf "logos/projects/%s.svg" . | relURL }}" width="20" height="20"/>
   </svg>
+{{- end -}}
 {{- end -}}

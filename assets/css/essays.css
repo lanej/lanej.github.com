@@ -83,8 +83,6 @@
   [data-essay-diagram] .formalization-steps .diagram-evidence > strong{color:var(--diagram-role-ink)}
   [data-essay-diagram] .feedback-return.diagram-evidence{color:var(--diagram-role-ink);border-color:currentColor}
   .sc-hero-symbol :is(.art-node,.art-line):is(.diagram-caution,.diagram-evidence){stroke:var(--diagram-role-ink);opacity:1}
-  .sc-hero-symbol.sc-hero-studio .sc-hero-steps::before{border-color:var(--diagram-evidence-ink)}
-  .sc-hero-symbol.sc-hero-studio .sc-hero-step:first-child::after{color:var(--diagram-evidence-ink)}
 }
 .sc-section-visuals .essay-diagram figcaption{font:.875rem/1.6 var(--font-sans);margin-top:18px}
 .sc-section-visuals .ownership-roles{display:grid;gap:14px}
@@ -132,7 +130,6 @@
 .sc-section-visuals{align-self:start}
 .sc-hero-art{align-self:start}
 .sc-hero-mobile-diagram{display:none}
-.sc-hero-step .studio-role-mark{display:inline-block;vertical-align:-.25em;margin-inline-end:.4em}
 .sc-hero-symbol{container:hero-symbol / inline-size}
 @media screen{
 @container hero-symbol (max-width:24rem){
@@ -302,6 +299,7 @@
   gap:9px;
   min-width:0;
 }
+.studio-system-support {display:grid;gap:10px;min-width:0}
 .studio-system-companion-line {
   border-top:1px dashed var(--diagram-outline);
   width:calc(100% + var(--studio-companion-gap) + 9px);
@@ -338,6 +336,16 @@
   .studio-system-companion {margin:12px 0 0 20px;grid-template-columns:10px minmax(0,1fr)}
   .studio-system-companion-line {margin-top:20px}
     .studio-system-handoff {padding:12px 0 12px 20px}
+}
+@container essay-diagram (max-width:15rem) {
+  .studio-system-stages {--studio-loop-gutter:10px}
+  .studio-system-core {grid-template-columns:minmax(0,1fr);gap:5px;padding:10px}
+  .studio-system-number {display:none}
+  .studio-system-companion {margin-left:4px;grid-template-columns:minmax(0,1fr);gap:0}
+  .studio-system-companion-line {display:none}
+  .studio-system-handoff {padding-left:4px}
+  .studio-system .flow-node-role-marker {width:1em;height:1em;flex:0 0 1em}
+  .studio-system .flow-node-role-marker .studio-role-mark {width:.85em;height:.85em}
 }
 @media print {
   .sc-section-visuals .studio-system {background:white;border-color:#888}
@@ -858,4 +866,5 @@
 @media print{
   .carry-path .flow-node-with-detail > span,
   .studio-system-companion-card .flow-node-with-detail > span{color:#333}
+  .studio-system-companion-card .flow-node-with-detail > span {display:block;margin-top:4px}
 }

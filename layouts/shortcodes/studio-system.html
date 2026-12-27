@@ -1,12 +1,12 @@
 {{ $stages := slice
-  (dict "label" "Indie" "mark" "Indie" "detail" "Conversation, specification, task graph, human decisions" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "companionMark" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
-  (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "companionMark" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Accepted change")
+  (dict "label" "Indie" "mark" "Indie" "detail" "Conversation, Morris specification, human approval" "role" "decision" "stage" "Decide & approve" "companion" "Copydesk" "companionMark" "Copydesk" "connection" "Editor connection" "companionDetail" "Neovim documents and selected feedback" "handoff" "Approved work")
+  (dict "label" "Producer" "mark" "Producer" "detail" "Agent attempts, verification, review evidence, recovery" "role" "evidence" "stage" "Run & verify" "companion" "Stagehand" "companionMark" "Stagehand" "connection" "Workspace connection" "companionDetail" "Isolated worktrees and safe cleanup" "handoff" "Change + evidence")
   (dict "label" "Publisher" "mark" "Publisher" "detail" "PRs, checks, reviews, guarded GitHub operations" "role" "delivery" "stage" "Publish & follow up" "companion" "GitHub" "companionMark" "GitHub" "connection" "External record" "external" true "companionDetail" "Code review and publication state")
 }}
 <figure class="essay-diagram studio-system diagram-restyled" data-essay-diagram="studio-system" aria-labelledby="studio-system-title" aria-describedby="studio-system-caption">
   <div class="studio-system-intro">
     <h3 class="diagram-label diagram-figure-title" id="studio-system-title">{{ partial "diagrams/atoms/studio-role-mark.html" "Studio" }}The working loop</h3>
-    <p class="diagram-description diagram-figure-subtitle">Three accountable stages. Two supporting tools. One return path.</p>
+    <p class="diagram-description diagram-figure-subtitle">Six Studio components, with GitHub as the external record.</p>
   </div>
   <ol class="studio-system-stages" role="list">
     {{ range $index, $stage := $stages }}
@@ -20,9 +20,17 @@
         </div>
         <div class="studio-system-companion{{ if $stage.external }} studio-system-external{{ end }}">
           <span class="studio-system-companion-line" aria-hidden="true"></span>
-          <div class="studio-system-companion-card">
-            <span class="studio-system-kicker">{{ $stage.connection }}</span>
-            {{ partial "diagrams/atoms/node.html" (dict "label" $stage.companion "mark" $stage.companionMark "detail" $stage.companionDetail) }}
+          <div class="studio-system-support">
+            <div class="studio-system-companion-card">
+              <span class="studio-system-kicker">{{ $stage.connection }}</span>
+              {{ partial "diagrams/atoms/node.html" (dict "label" $stage.companion "mark" $stage.companionMark "detail" $stage.companionDetail) }}
+            </div>
+            {{ if eq $stage.label "Producer" }}
+              <div class="studio-system-companion-card">
+                <span class="studio-system-kicker">Optional evidence</span>
+                {{ partial "diagrams/atoms/node.html" (dict "label" "OneSheet" "mark" "OneSheet" "detail" "Source-linked change diagrams") }}
+              </div>
+            {{ end }}
           </div>
         </div>
         {{ with $stage.handoff }}
@@ -32,7 +40,7 @@
     {{ end }}
   </ol>
   <figcaption id="studio-system-caption">
-    <span>Figure 1.</span> Copydesk and Stagehand support the workflow; GitHub is the external record.
+    <span>Figure 1.</span> Copydesk supports editing, Stagehand isolates work, and OneSheet can explain changes for review. These tools can also be used independently.
     <span class="studio-system-loop-caption">The return arrow carries review feedback and results from Publisher back to the owning Indie conversation.</span>
   </figcaption>
 </figure>

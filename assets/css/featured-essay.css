@@ -1,0 +1,27 @@
+/* The feature title and component illustration shared by the cover and essay. */
+:where(.cover-main-title),:where(.cover-subtitle) { display: block; }
+:where(.cover-main-title) { font-size: clamp(4.5rem,8.5vw,7.6rem); font-weight: 650; letter-spacing: normal; line-height: .95; margin-left: -.045em; }
+:where(.cover-subtitle) { font-size: clamp(1.35rem,2.4vw,2rem); font-weight: 470; line-height: 1.2; letter-spacing: -.038em; margin-top: 10px; }
+.plate-frame { container: studio-plate / inline-size; min-width: 0; }
+.plate-drawing > img { display: block; width: 100%; height: auto; }
+.plate-diagram { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; gap: 4px; }
+.plate-drawing { min-width: 0; }
+.plate-legend { color: var(--workflow-label, #d6d3cd); display: grid; grid-template-rows: 26fr repeat(6,60fr) 34fr; align-items: center; padding-inline-end: 8px; font: .85rem/1.25 var(--font-mono); }
+.plate-legend::before, .plate-legend::after { content: ""; }
+.plate-legend > span { display: flex; align-items: center; gap: .35em; min-width: 0; }
+.plate-legend .studio-role-mark { flex: none; width: 1.25em; height: 1.25em; }
+@container studio-plate (max-width: 16rem) {
+  .plate-diagram { grid-template-columns: minmax(0,1fr); }
+  .plate-legend { grid-template-rows: none; gap: .45em; padding: .5em 12px 1em; }
+  .plate-legend::before, .plate-legend::after { display: none; }
+}
+.sc-title h1:has(.cover-main-title) { max-width: none; container-type: inline-size; }
+.sc-title .cover-main-title { font-size: min(clamp(3.6rem,7vw,5.05rem),28cqi); margin-left: 0; }
+.sc-title .cover-subtitle { text-wrap: pretty; }
+.sc-hero-plate .plate-drawing > img { opacity: 1; mask-image: none; }
+.sc-hero-plate .sc-caption { margin-top: 10px; }
+@media print {
+  .sc-title h1:has(.cover-main-title) { container-type: normal; }
+  .sc-title :is(.cover-main-title,.cover-subtitle) { display: inline; font: inherit; letter-spacing: inherit; margin: 0; }
+  .sc-title .cover-main-title::after { content: ": "; }
+}

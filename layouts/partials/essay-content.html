@@ -6,7 +6,7 @@
 <div class="article-body">
 <section class="sc-hero{{ if not (or .Params.essay_image .Params.essay_visual) }} sc-hero-text{{ end }}">
 <header class="article-header">
-<div class="sc-title">{{ partial "writing-item-visual.html" . }}<h1 id="essay-title">{{ .Title }}</h1></div>
+<div class="sc-title">{{ partial "writing-item-visual.html" . }}<h1 id="essay-title"{{ if eq .Params.essay_visual "studio" }} aria-label="{{ .Title }}"{{ end }}>{{ if eq .Params.essay_visual "studio" }}{{ partial "featured-title.html" .Title }}{{ else }}{{ .Title }}{{ end }}</h1></div>
 {{ with .Description }}<p class="sc-deck">{{ . }}</p>{{ end }}
 </header>
 <div class="sc-hero-copy">

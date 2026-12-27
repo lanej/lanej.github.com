@@ -1,85 +1,81 @@
 +++
 title = "Studio: A Workshop for Coding Agents"
-description = "The small tools behind my workflow for deciding, executing, editing, and publishing work with AI."
+description = "Six tools for deciding, editing, executing, explaining, and publishing agent work without losing ownership."
 date = 2026-11-25T12:00:00-08:00
 draft = false
 essay_visual = "studio"
 +++
 
-An agent can produce a patch that passes tests. The harder part begins when the work leaves that one conversation. I open a plan in Neovim. A second agent needs a separate checkout. A review finds code that works but is painful to read. GitHub responds after I've moved on to something else.
+Suppose an agent sends a merge request to GitHub and loses its connection before receiving the response. A failed request and a successful merge with a lost response can look identical from the terminal. Starting the operation again is not a sound recovery strategy.
 
-Those aren't all the same problem. Giving one agent authority over every part of the process would hide the distinctions I need to see.
+The same problem appears in less dramatic forms. I have a specification open in Neovim while an agent makes another revision. Two workers need separate checkouts. A patch passes its tests, but a reviewer can't tell why the author chose that implementation. In each case, a new conversation is a poor place to reconstruct the state.
 
 > A patch is only one artifact. The decision behind it, the evidence that it works, and the feedback that follows still need owners.
 
-I've been turning my coding-agent customizations into a small collection of tools. **Studio** is where we work together. The other names describe jobs around it: Producer, Stagehand, Copydesk, and Publisher.
+[Studio](https://github.com/lanej/studio) has grown from my coding-agent customizations into six tools in one repository. Indie is the agent I work with. Copydesk, Producer, Stagehand, OneSheet, and Publisher address different parts of the work around it.
 
-## One workflow, separate jobs
+## One repository, separate responsibilities
 
-Studio is the conversation and decision surface. It helps me investigate a problem, revise the specification, see the work graph, and approve what should execute. [Beads](https://github.com/steveyegge/beads) keeps task identities and dependencies; it does not make the decisions for me.
-
-Producer is the execution role within Studio. It admits ready work, runs agents, retains evidence, and manages verification and recovery. Stagehand prepares the Git worktrees those agents operate in. Copydesk connects Studio-owned documents to Neovim, where I can edit the actual text instead of negotiating revisions inside a chat window. Publisher handles the GitHub side: PRs, checks, reviews, and feedback delivery.
-
-{{< studio-system >}}
+Studio now ships as one collection rather than a set of separately maintained repositories. The [collection architecture](https://github.com/lanej/studio/blob/f24402aebe3d8c20bc396ec99d0bec5846ae48f1/docs/architecture.md) preserves independent component commands and explicit contracts. I can use Indie without running Producer, or allocate a worktree with Stagehand without involving a coding agent.
 
 The distinction is about authority as much as implementation. A worktree manager shouldn't choose what deserves to run. An editor adapter shouldn't approve its own specification. A tool that publishes a PR shouldn't quietly decide its result has been accepted.
 
-## Studio in practice
+{{< studio-system >}}
 
-The conversation stays visible, but it is no longer the only place to find the state of the work. Studio puts the specification's open properties beside the transcript, so an unanswered question or stale assessment does not get lost in a wall of messages.
+The components share a repository and release process, not an undifferentiated runtime. Indie submits managed work over Producer's private control socket; Stagehand exposes a CLI with structured output; Copydesk uses a versioned editor protocol. Publisher has its own delivery API. OneSheet is an optional command-line tool.
 
-{{< ui-capture id="studio-specification" file="studio-specification.png" mobile="studio-specification-mobile.webp" number="01 / Studio" title="Specification, in context" alt="Studio’s specification lists open scope and harmony questions, partial verification and risk assessments, and the dependency graph for the proposed work." caption="The specification sidebar keeps open properties and the task graph in view as the conversation changes. Native terminal capture from the Studio project." >}}
+## Indie: from conversation to approved work {data-studio-role="Indie"}
 
-Before work runs, the approval view puts task dependencies, delivery choices, and verification arguments in one inspection surface. That is where a person can notice that the plan is incomplete or that a child task is going to publish something it shouldn't.
+[Indie](https://github.com/lanej/studio/tree/main/indie) is the interactive coding agent, built on Pi. Ordinary coding can happen in the session itself. For work that needs more durable decisions, Morris brings [Socrates](/writing/socrates/) into the session so that an investigation can become a specification with assessed properties, a work graph and explicit delivery choices.
 
-{{< ui-capture id="studio-approval" file="studio-plan.png" mobile="studio-plan-mobile.webp" number="02 / Studio" title="Review before dispatch" alt="Studio’s approval view shows an event-export task graph, local notes on hold, and two proposed pull requests sharing the event schema." caption="Approval exposes dependencies and delivery decisions before execution. This capture is a representative fixture, not a live customer or private project." >}}
+The specification stays inspectable as the conversation changes. An unanswered scope question doesn't have to survive by being repeated in a prompt. I can revise the document directly and inspect the proposed tasks before approving anything.
 
-## Follow one change
+{{< ui-capture id="studio-specification" file="studio-specification.png" mobile="studio-specification-mobile.webp" number="01 / Indie" title="Specification, in context" alt="An earlier Studio terminal lists open scope and harmony questions, partial verification and risk assessments, and the dependency graph for proposed work." caption="An earlier native terminal capture of the planning surface, now part of Indie. Open properties and the work graph stay visible beside the conversation." >}}
 
-Suppose I ask Studio to change how a tool handles an interrupted operation. We can investigate the current behavior, decide what should happen after an uncertain result, and make those decisions explicit before anything is dispatched.
+Approval is a separate operation. Morris records the revision and delivery policy a person approved; Producer admits the corresponding work through its control API. [Beads](https://github.com/steveyegge/beads) preserves task identities and dependencies. It does not decide whether a specification is good.
 
-The approved plan becomes tasks. Producer selects eligible work and starts a worker. Stagehand gives that worker an isolated checkout and preserves its ownership, including when a process fails in a way that leaves the outcome uncertain. A second attempt shouldn't silently inherit the first attempt's files.
+{{< ui-capture id="studio-approval" file="studio-plan.png" mobile="studio-plan-mobile.webp" number="02 / Indie" title="Review before dispatch" alt="An earlier Studio approval view shows an event-export task graph, local notes on hold, and two proposed pull requests sharing the event schema." caption="An earlier representative planning fixture shows where dependencies and delivery choices become explicit before execution." >}}
 
-The worker can produce an implementation and passing tests. That is useful evidence, not the whole answer. Review still has to ask whether the implementation matches the decision, whether the tests exercise the failure, and whether the code is understandable. If the plan calls for a PR, Publisher sends the change to GitHub and brings subsequent feedback back to the owning work. The conversation survives the handoff.
+## Producer and Stagehand: follow one change {data-studio-role="Producer"}
+
+Return to the interrupted-operation example. Once the plan is approved, [Producer](https://github.com/lanej/studio/tree/main/producer) can select ready tasks, start an attempt, and retain implementation, verification and reviewer evidence. The execution control API can remain available independently of the scheduler.
+
+[Stagehand](https://github.com/lanej/studio/tree/main/stagehand) owns the checkout rather than the task. It allocates, protects and inventories isolated Git worktrees and handles explicit cleanup. A second attempt shouldn't silently inherit the first attempt's files. Keeping workspace ownership separate from scheduling also makes Stagehand useful outside the managed workflow.
+
+The worker can implement a recovery path and produce passing tests. A review still needs to establish whether the tests actually exercise the ambiguous case, whether the implementation matches the approved decision, and whether the code is understandable.
+
+## OneSheet: make the change inspectable {data-studio-role="OneSheet"}
+
+The artifact a reviewer needs is not always another summary. For the recovery example, a compact diagram showing a request, the unknown outcome, and reconciliation against the external record would make the important behavior easier to inspect than a list of edited files.
+
+[OneSheet](https://github.com/lanej/studio/tree/main/one-sheet) is Studio's optional static change-evidence and diagram tool. It lets an agent author a focused, source-linked explanation and render it for review. The explanation comes from the agent; the tool makes the evidence inspectable. It does not establish that the implementation is correct or replace verification. Publication still belongs to Publisher.
 
 ## Publisher: review has a return address {data-studio-role="Publisher"}
 
-Publishing a PR is the start of another feedback cycle. The dashboard puts deliveries needing intervention ahead of routine progress. Selecting one reveals the next safe action, the available check and review evidence, and whether a merge has actually been confirmed.
+[Publisher](https://github.com/lanej/studio/tree/main/publisher) owns GitHub PR delivery, observations of checks and reviews, and guarded operations. The dashboard puts deliveries needing intervention ahead of routine progress. A selected delivery exposes what is known, what needs attention and the next safe action. A plan that requires manual merge should still require manual merge.
 
-{{< ui-capture id="publisher-attention" file="publisher-attention.png" mobile="publisher-attention-mobile.webp" number="03 / Publisher" title="The Attention dashboard" alt="Publisher’s Attention view shows an unconfirmed merge and directs the operator to reconcile the saved operation in Activity." caption="The selected delivery explains what needs attention and what evidence is already known. Publisher’s OpenTUI dashboard is shown in Sage Midnight with illustrative records." >}}
+{{< ui-capture id="publisher-attention" file="publisher-attention.png" mobile="publisher-attention-mobile.webp" number="03 / Publisher" title="The Attention dashboard" alt="Publisher’s Attention view shows an unconfirmed merge and directs the operator to reconcile the saved operation in Activity." caption="The selected delivery explains what needs attention and what evidence is already known. Earlier native dashboard capture in the palette now called Headland, using illustrative records." >}}
 
-The activity view exposes a different distinction: *requesting* an operation is not the same as knowing its result. When GitHub's answer is uncertain, Publisher retains the saved request and its evidence. The next action is to reconcile that operation, not blindly run it again.
+The activity view makes the distinction in the opening example visible: requesting an operation is not the same as knowing its result. When GitHub's answer is uncertain, Publisher retains the saved request and its evidence. The next action is reconciliation, not another unqualified merge attempt.
 
-{{< ui-capture id="publisher-activity" file="publisher-activity.png" mobile="publisher-activity-mobile.webp" number="04 / Publisher" title="An inspectable activity trail" alt="Publisher’s Activity view shows the saved merge request, the time of the last evidence, and the shortcut for reconciling GitHub’s uncertain response." caption="Publisher retains the requested merge and the latest evidence from GitHub. Reconcile checks the saved operation before another attempt." >}}
+{{< ui-capture id="publisher-activity" file="publisher-activity.png" mobile="publisher-activity-mobile.webp" number="04 / Publisher" title="An inspectable activity trail" alt="Publisher’s Activity view shows the saved merge request, the time of the last evidence, and the shortcut for reconciling GitHub’s uncertain response." caption="Publisher retains the requested merge and the latest evidence from GitHub. Reconcile checks the saved operation before another attempt. Earlier native capture." >}}
+
+GitHub is the external record. Results and review feedback can return to the owning Indie conversation instead of requiring me to remember which session produced a change.
 
 ## Copydesk keeps editing in Neovim {#neovim-stays-where-editing-happens data-studio-role="Copydesk"}
 
-Copydesk came from a specific friction: I wanted to discuss a specification in Studio but edit the document in Neovim. A chat transcript is useful for decisions; it is a poor substitute for text objects, selections, buffers, and diffs.
+[Copydesk](https://github.com/lanej/studio/tree/main/copydesk) came from a specific friction: I wanted to discuss a specification in the agent session but edit the document in Neovim. A chat transcript is useful for decisions; it is a poor substitute for text objects, selections, buffers and diffs.
 
-With the editor bridge, Studio keeps document authority while Neovim handles the editing experience. Saving a buffer submits a revision-checked change. Selecting lines and adding a comment sends feedback to the owning conversation, even if the selection contains unsaved edits. If an agent changes a document while I'm editing, the local text must remain available for comparison rather than being overwritten.
+With the editor bridge, Indie keeps authority over the planning document while Neovim handles editing. Saving a buffer submits a revision-checked change. Selecting lines and adding a comment sends feedback to the owning conversation, even if the selection contains unsaved edits. When revisions diverge, the local text must remain available for comparison rather than being overwritten.
 
-That boundary is also useful beyond Studio. The editor integration doesn't need to know how the host schedules tasks, stores approvals, or runs its model.
+That boundary is useful beyond Indie. The editor integration doesn't need to know how its host schedules tasks, stores approvals or runs its model.
 
-{{< ui-capture id="copydesk-neovim" file="copydesk-neovim.png" mobile="copydesk-neovim-mobile.webp" number="05 / Copydesk" title="Comment directly on a selection" alt="Copydesk shows two selected lines in an unsaved Neovim specification and a comment ready to send with Enter or cancel with Escape." caption="Selection feedback, including unsaved text, can be composed beside the relevant lines and sent back to Studio. Captured from the native editor integration." >}}
+{{< ui-capture id="copydesk-neovim" file="copydesk-neovim.png" mobile="copydesk-neovim-mobile.webp" number="05 / Copydesk" title="Comment directly on a selection" alt="Copydesk shows two selected lines in an unsaved Neovim specification and a comment ready to send with Enter or cancel with Escape." caption="Selection feedback, including unsaved text, can be composed beside the relevant lines and sent back to the owning session. Earlier native editor capture." >}}
 
 ## Passing is not the final pass
 
-Coding agents have become good at reaching a working result. They are less reliable at producing code that another person will want to maintain.
+Coding agents have become good at reaching a working result. A passing check still tells me relatively little about whether another person will want to maintain the code.
 
-I want the workflow to separate three questions: does the change work, can someone understand it, and is it fast enough? Tests answer part of the first. A deliberate readability review should examine names, control flow, abstractions, and whether the implementation is larger than the problem. Performance comes after we know which behavior and structure we intend to keep.
+I want to separate three questions: does the change work, can someone understand it, and is it fast enough? A deliberate readability review should examine names, control flow, abstractions and whether the implementation is larger than the problem. Performance comes after we know which behavior and structure we intend to keep. Studio supports independent review and retains its evidence; the appropriate checks and delivery policy still depend on the task.
 
-An independent readability pass is a direction I'm developing, not a claim that every Studio task already runs one. An agent saying “done” is not the same thing as accepted work.
-
-## The tools and their boundaries
-
-| Name | Responsibility |
-| --- | --- |
-| **[Studio](https://github.com/lanej/studio)** | Conversation, specification, approval, and working interface |
-| **[Producer](https://github.com/lanej/studio/blob/main/RUNTIME.md)** | Execution, verification, and attempt recovery |
-| **[Stagehand](https://github.com/lanej/worktree-manager)** | Worktree allocation, protection, inventory, and cleanup |
-| **[Copydesk](https://github.com/lanej/copydesk)** | Neovim editing and feedback for host-owned documents |
-| **[Publisher](https://github.com/lanej/octo-manager)** | GitHub PR publication, checks, reviews, and delivery |
-
-Producer is a responsibility inside Studio, not a separate released project. The dashboard is called [Publisher](https://github.com/lanej/octo-manager/issues/62). Its repository and command are still named `octo-manager`. Stagehand ships from [`worktree-manager`](https://github.com/lanej/worktree-manager) under the `worktree` command. The diagram shows the intended division of labor; individual integrations are at different stages of completion.
-
-The aim is not to remove the person from the process. It's to make substantial agent work easier to start, inspect, interrupt, revise, and finish without losing who decided what or why.
+The aim is to make substantial agent work easier to start, inspect, interrupt, revise and finish without losing who decided what or why. The [Studio documentation](https://github.com/lanej/studio#readme) covers installation and the independently usable components.
