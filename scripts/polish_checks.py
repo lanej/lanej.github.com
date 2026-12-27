@@ -7,13 +7,48 @@ from header_checks import verify_header
 from citation_checks import verify_citations
 
 
+def verify_glyphs(page, route):
+    footer = page.locator('.site-footer')
+    links = footer.locator('.footer-links a')
+    assert [text.strip() for text in links.all_inner_texts()] == ['Headland', 'RSS', 'GitHub', 'LinkedIn'], 'Footer labels or order changed'
+    assert urlsplit(links.first.get_attribute('href')).path.endswith('/headland/'), 'Headland footer link must use the canonical route'
+    assert footer.locator('.footer-icon').count() == 5, 'Footer glyph missing'
+    for glyph in footer.locator('.footer-icon').all():
+        assert glyph.is_visible(), 'Glyph must be visible on the page'
+        assert glyph.get_attribute('aria-hidden') == 'true', 'Footer glyph must be decorative'
+    assert all(link.locator('.footer-icon').count() == 1 for link in links.all())
+    assert footer.locator('img.footer-icon').get_attribute('alt') == ''
+
+    if route == '/':
+        identity = page.locator('.identity-meta')
+        assert identity.locator('.identity-detail').count() == 2
+        assert identity.locator('.identity-glyph').count() == 2
+        assert identity.locator('img.identity-company-mark').get_attribute('alt') == ''
+        for glyph in identity.locator('.identity-glyph').all():
+            assert glyph.is_visible(), 'Identity glyph must be visible on the page'
+            assert glyph.get_attribute('aria-hidden') == 'true', 'Identity glyph must be decorative'
+        assert 'CTO at EasyPost' in identity.inner_text() and 'Oakland, CA' in identity.inner_text()
+        assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
+        work = page.locator('.cover-work')
+        assert work.get_by_role('heading', name='Work', exact=True).count() == 1
+        assert work.get_by_role('link', name='Career and speaking', exact=True).count() == 1
+        assert work.locator('h2 > .nav-icon').count() == 1
+        assert work.locator('a > .nav-icon').count() == 1
+        assert not work.locator('p svg, p img').count(), 'Keep career summary as plain linked prose'
+        for glyph in work.locator('.nav-icon').all():
+            assert glyph.is_visible(), 'Work glyph must be visible on the page'
+            assert glyph.get_attribute('aria-hidden') == 'true', 'Work glyph must be decorative'
+
+    return links.all_inner_texts()
+
+
 def verify_polish(page, width, route, out, engine, label):
     result = {'header': verify_header(page, width)}
+    result['footer_labels'] = verify_glyphs(page, route)
     if width in (320, 390, 1440):
         page.locator('.site-header').screenshot(path=str(out/f'{engine}-{width}-{label}-header.png'))
 
     if route == '/':
-        assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
         if width in (390, 1440) and page.locator('.cover-story').count():
             page.locator('.cover-story').screenshot(path=str(out/f'{engine}-{width}-editorial-cover.png'))
 
@@ -40,9 +75,12 @@ def verify_polish(page, width, route, out, engine, label):
 
     if route == '/about/':
         biography = page.locator('.prose').first.inner_text()
-        for company in ('UPS', 'EMC', '3M', 'Brontes Technologies', 'HubSpot', 'Engine Yard', 'Fastly', 'EasyPost'):
+        # About summarizes the trajectory. The record checks the full employer list.
+        for company in ('UPS', 'Engine Yard', 'Fastly', 'EasyPost'):
             assert company in biography, f'Missing career context: {company}'
         assert 'package handler and then a supervisor' in biography, 'Preserve the operational starting point'
+        assert 'quality engineering and software development' in biography
+        assert page.get_by_role('link', name='Career and speaking', exact=True).get_attribute('href') == '/record/'
         resources = page.locator('details.speaker-resources')
         assert resources.count() == 1 and resources.get_attribute('open') is None
         assert page.locator('#contact').count() == 1

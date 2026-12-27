@@ -52,8 +52,9 @@ def verify_home_opening(page, width, height):
     assert 0 <= portrait['y'] and portrait['y'] + portrait['height'] <= height
     assert 0 <= portrait['x'] and portrait['x'] + portrait['width'] <= identity['x']
     if width <= 700:
-        intro = opening['intro']
-        assert intro['y'] >= portrait['y'] + portrait['height'], 'Phone introduction crowds the identity'
+        assert opening['intro'] is None, 'Phone introduction should be omitted'
+        if opening['featured']:
+            assert opening['featured']['y'] >= max(portrait['y'] + portrait['height'], identity['y'] + identity['height']), 'Featured essay crowds the identity'
         if opening['link']:
             assert opening['link']['y'] + opening['link']['height'] <= height - 16
     if opening['writing']:

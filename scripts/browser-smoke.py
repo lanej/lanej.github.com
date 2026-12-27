@@ -6,6 +6,7 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 from header_checks import verify_header
+from polish_checks import verify_glyphs
 
 
 ROUTES = (
@@ -160,6 +161,7 @@ def main():
                 assert not errors, f'{route}: browser errors: {errors}'
 
                 verify_header(page, width)
+                verify_glyphs(page, route)
                 page.evaluate('document.activeElement?.blur()')
                 page.keyboard.press('Tab')
                 assert page.locator('.skip-link').evaluate('(a) => a === document.activeElement'), f'{route}: skip link not first focus target'

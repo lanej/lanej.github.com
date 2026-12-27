@@ -86,6 +86,19 @@ stack the month above its entries and their metadata below the description.
 
 Whitespace should separate ideas before borders or containers do. Prefer vertical rhythm to card proliferation.
 
+## Home identity and site footer
+
+In the compact homepage identity, use the authentic EasyPost mark beside the
+role and the shared location pin beside Oakland. Preserve visible text, use
+small decorative glyphs, and allow the two metadata items to wrap without
+shrinking the text or moving the portrait.
+
+Use small, decorative icons next to the location and every footer link. Preserve
+the visible labels and canonical link destinations. Reuse the Headland glyph
+and local GitHub mark; use thin current-color line icons for other destinations.
+Keep icon and label together with at least a 44px link target and allow the links
+to reflow on phones and at enlarged text sizes.
+
 ## Article chrome
 
 Every essay uses `layouts/writing/single.html`, `layouts/partials/essay-content.html`, and `assets/css/essays.css`. No article-specific layout or stylesheet.
@@ -99,6 +112,11 @@ Every essay uses `layouts/writing/single.html`, `layouts/partials/essay-content.
 Chapter numbers come from heading order, not handwritten numbers. Do not independently opt articles into a different contents menu, heading treatment, or metadata position.
 
 ## Work icons
+
+On the homepage, pair the rose Work heading with the same briefcase glyph used
+in primary navigation. Add a trailing arrow to the Career and speaking link.
+Keep glyphs decorative, aligned with their visible labels, and inherit the label
+color. Keep the career summary as ordinary linked prose without inline logos.
 
 Use actual company logos beside company headings and career entries, consistently
 fitted inside 36px circular frames with 5px padding and a white interior. Preserve
