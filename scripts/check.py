@@ -94,7 +94,9 @@ def main(root):
             assert 'defer' in script and script.get('integrity','').startswith('sha256-'), 'Script must be deferred, local, and fingerprinted'
             assert is_labs or 'data-citation-previews' in script, 'Citation marker missing'
         assert 'citation-popover' not in text, 'Interactive cards must not replace static endnotes'
-        assert all(a.get('alt') for a in doc.select('img')), f'{path}: missing image description'
+        # Decorative marks next to visible labels must stay silent to assistive technology.
+        assert all(a.get('alt') or ('alt' in a and a.get('alt') in (None, '') and a.get('aria-hidden') == 'true')
+                   for a in doc.select('img')), f'{path}: missing image description'
         for forbidden in ('New writing will appear here', 'Evidence over chronology', 'new-about-josh2.jpg', 'headshot-v4'):
             assert forbidden not in text, f'{path}: leftover placeholder or image'
 
