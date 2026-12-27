@@ -1,6 +1,5 @@
 ---
 title: Josh Lane
-description: Writing and work by Josh Lane, CTO at EasyPost, on software, organizations, AI, and systems design.
-focus: CTO at EasyPost.
+description: Essays and projects by Josh Lane on software, organizations, AI, and systems design.
 intro: Notes on software, organizations, AI, and systems design.
 ---
