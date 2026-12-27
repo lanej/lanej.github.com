@@ -1,5 +1,39 @@
 [
   {
+    "id": "studio-cover-art-labels-no-overlap",
+    "type": "no-overlap",
+    "selector": ".plate-drawing, .plate-legend > span",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "severity": "error",
+    "reason": "STYLE.md: The six component labels and work surfaces occupy distinct space even at enlarged text sizes."
+  },
+  {
+    "id": "studio-cover-component-labels",
+    "type": "min-font-size",
+    "selector": ".plate-legend > span",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "min": 13,
+    "severity": "error",
+    "reason": "STYLE.md: Keep all six component labels legible; reflow them instead of scaling or clipping the component inventory."
+  },
+  {
+    "id": "studio-cover-component-labels-not-clipped",
+    "type": "no-clip",
+    "selector": ".plate-legend > span",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "severity": "error",
+    "reason": "STYLE.md: Component names remain visible at enlarged text sizes."
+  },
+  {
     "id": "socrates-handoff-context",
     "type": "context",
     "selector": "#workflow-figure",

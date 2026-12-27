@@ -1,6 +1,6 @@
-{{ $captions := dict "feedback" "Close the loop against reality." "harmony" "The parts must preserve the same promise." "ownership" "Own the problem. Test the outcome." "dose" "Enough intervention to learn what matters." "memory" "Learning becomes part of the system." "studio" "Studio approves the work, Producer runs and verifies it, and Publisher returns review feedback to Studio." }}
+{{ $captions := dict "feedback" "Close the loop against reality." "harmony" "The parts must preserve the same promise." "ownership" "Own the problem. Test the outcome." "dose" "Enough intervention to learn what matters." "memory" "Learning becomes part of the system." "studio" "Indie holds the decision and human approval, Producer runs and verifies the work, and Publisher returns review feedback to its owner." }}
 {{ if not (isset $captions .) }}{{ errorf "Unknown essay visual: %s" . }}{{ end }}
-{{ $steps := dict "feedback" (slice "Intent" "Action" "Reality" "Feedback") "harmony" (slice "Requirements" "Constraints" "Verification") "ownership" (slice "Problem" "Owner + authority" "Outcome") "dose" (slice "Uncertainty" "One complete path" "Evidence") "memory" (slice "Experience" "Encoded learning" "Behavior") "studio" (slice "Studio" "Producer" "Publisher") }}
+{{ $steps := dict "feedback" (slice "Intent" "Action" "Reality" "Feedback") "harmony" (slice "Requirements" "Constraints" "Verification") "ownership" (slice "Problem" "Owner + authority" "Outcome") "dose" (slice "Uncertainty" "One complete path" "Evidence") "memory" (slice "Experience" "Encoded learning" "Behavior") "studio" (slice "Indie" "Producer" "Publisher") }}
 {{ $stepTones := dict "Constraints" "diagram-caution" "Verification" "diagram-evidence" "Feedback" "diagram-evidence" "Uncertainty" "diagram-caution" "Evidence" "diagram-evidence" }}
 <figure class="sc-hero-art sc-hero-symbol{{ if eq . "studio" }} sc-hero-studio{{ end }}">
 <svg viewBox="0 0 420 400" aria-hidden="true" focusable="false">
@@ -44,8 +44,8 @@
 <path class="art-line" d="M210 122v42m-7-8 7 8 7-8M210 232v42m-7-8 7 8 7-8"/>
 <path class="art-line diagram-evidence" d="M309 311h42q12 0 12-12V93q0-12-12-12h-42m10-8-10 8 10 8"/>
 <rect class="art-node" x="110" y="54" width="200" height="68" rx="8"/>
-<image href="{{ "logos/projects/studio.svg" | relURL }}" x="172" y="76" width="24" height="24"/>
-<text class="art-label" x="222" y="94">Studio</text>
+<image href="{{ "logos/projects/indie.svg" | relURL }}" x="172" y="76" width="24" height="24"/>
+<text class="art-label" x="222" y="94">Indie</text>
 <rect class="art-node" x="110" y="164" width="200" height="68" rx="8"/>
 <image href="{{ "logos/projects/producer.svg" | relURL }}" x="162" y="186" width="24" height="24"/>
 <text class="art-label" x="222" y="204">Producer</text>

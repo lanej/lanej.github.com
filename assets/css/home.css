@@ -87,7 +87,7 @@
   .cover-story { grid-template-columns: minmax(0,1fr); }
   .cover-story-copy { padding: 24px 22px 0; }
   .cover-kicker { margin-bottom: 13px; }
-  .cover-main-title { font-size: min(clamp(4.4rem,16vw,6rem),32cqi); }
+  .cover-main-title { font-size: min(clamp(4.4rem,16vw,6rem),26cqi); }
   .cover-subtitle { margin-top: 6px; font-size: clamp(1.35rem,4.5vw,1.7rem); }
   .cover-summary { margin-top: 12px; }
   .cover-action { margin-top: 15px; }
@@ -109,13 +109,21 @@
   .cover-plate,.cover-background { display: none; }
   .cover-story { display: block; }
 }
-.plate-legend { display: none; }
+.plate-diagram { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; gap: 4px; }
+.plate-drawing { min-width: 0; }
+.plate-legend { color: var(--workflow-label); display: grid; grid-template-rows: 26fr repeat(6,60fr) 34fr; align-items: center; padding-inline-end: 8px; font: .85rem/1.25 var(--font-mono); }
+.plate-legend::before, .plate-legend::after { content: ""; }
+.plate-legend > span { display: flex; align-items: center; gap: .35em; min-width: 0; }
+.plate-legend .studio-role-mark { flex: none; width: 1.25em; height: 1.25em; }
+@container (max-width: 16rem) {
+  .plate-tabs { position: static; margin-inline: 12px; justify-content: flex-start; flex-wrap: wrap; gap: .3em 1em; }
+  .plate-tabs label { overflow-wrap: normal; white-space: nowrap; }
+  .plate-stage { padding-top: 6px; }
+  .plate-diagram { grid-template-columns: minmax(0,1fr); }
+  .plate-legend { grid-template-rows: none; gap: .45em; padding: .5em 12px 1em; }
+  .plate-legend::before, .plate-legend::after { display: none; }
+}
 @media (max-width: 44em) {
-  .plate-diagram { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; }
-  .plate-drawing { overflow: hidden; }
-  .plate-drawing > img { width: 145%; max-width: none; margin-left: -8%; }
-  .plate-legend { min-width: min(6rem,32vw); color: var(--workflow-label); display: grid; grid-template-rows: repeat(3,1fr); align-items: center; padding: 4% 0 7%; font: .83rem/1.2 var(--font-mono); }
-  .plate-legend > span { display: flex; align-items: center; gap: .35em; }
   .plate-terminal picture { aspect-ratio: auto; max-width: 24rem; margin-inline: auto; }
   .plate-terminal img { width: 100%; height: auto; aspect-ratio: 666 / 1080; }
 }

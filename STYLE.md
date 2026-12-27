@@ -207,10 +207,13 @@ All diagrams should:
 
 Use the Midnight canvas for shared live diagram panels and the raised surface for nodes in HTML and SVG. Use sage for ordinary flow, blue for verification and evidence, amber for constraints and unverified output, copper for items that need attention, and rose for a broken guarantee. Pair each color with visible text or a distinct shape or line pattern that communicates the same meaning in grayscale and print. Illustrations, screenshots, brand marks, and data visualizations retain their own colors.
 
-The Studio cover depicts three jobs in a single copper ink on charcoal planes.
-Studio has a branching graph, Producer has schedule bars and Publisher has
-checkmarks with heavier strokes than their boxes. Use the same neutral label and
-edge colors on all three planes. The graph, bars and checks identify the jobs.
+The Studio cover depicts the six components in one repository as exploded work
+surfaces, with Headland accent colors and distinct motifs: Indie (decisions),
+Copydesk (editing), Producer (execution), Stagehand (isolated checkouts),
+OneSheet (change evidence), and Publisher (delivery). The layers are an inventory,
+not a dependency stack. Keep component labels in responsive HTML, use official
+marks when available, and reflow instead of clipping labels at enlarged text.
+The essay's working-loop diagram depicts actual handoffs and GitHub as external.
 
 Prefer CSS/HTML diagrams when they need to reflow with content. Prefer static images only when the visual cannot reasonably be represented responsively in the site system.
 

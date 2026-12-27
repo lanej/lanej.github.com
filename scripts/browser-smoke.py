@@ -182,9 +182,20 @@ def main():
                     assert page.locator('.cover-labs a[href="/labs/"]').count() == 1
                     feature = page.locator('.cover-story')
                     if feature.count():
-                        workflow = feature.get_by_role('radio', name='Workflow')
+                        workflow = feature.get_by_role('radio', name='Components')
                         terminal = feature.get_by_role('radio', name='Terminal')
                         assert workflow.is_checked() and feature.locator('.studio-cover-art').is_visible()
+                        labels = feature.locator('.plate-legend > span')
+                        assert [label.strip() for label in labels.all_text_contents()] == [
+                            'Indie', 'Copydesk', 'Producer', 'Stagehand', 'OneSheet', 'Publisher'
+                        ], 'The cover should represent all six Studio components'
+                        feature.locator('.studio-cover-art').evaluate('(img) => img.decode()')
+                        for label, asset in zip(labels.all(), ['indie', 'copydesk', 'producer', 'stagehand', None, 'publisher'], strict=True):
+                            assert label.is_visible()
+                            if asset:
+                                assert label.locator(f'image[href$="/logos/projects/{asset}.svg"]').is_visible()
+                            else:
+                                assert label.locator('svg path').is_visible()
                         workflow.focus()
                         page.keyboard.press('ArrowRight')
                         assert terminal.is_checked() and feature.locator('.plate-terminal img').is_visible()
@@ -230,13 +241,16 @@ def main():
                         assert loop.locator('#studio-system-title image[href$="/logos/projects/studio.svg"]').is_visible()
                         for selector, expected in (
                             ('.studio-system-core strong', [('Indie', 'indie'), ('Producer', 'producer'), ('Publisher', 'publisher')]),
-                            ('.studio-system-companion-card strong', [('Copydesk', 'copydesk'), ('Stagehand', 'stagehand'), ('GitHub', 'github')]),
+                            ('.studio-system-companion-card strong', [('Copydesk', 'copydesk'), ('Stagehand', 'stagehand'), ('OneSheet', None), ('GitHub', 'github')]),
                         ):
                             titles = loop.locator(selector)
                             assert [name.strip() for name in titles.all_text_contents()] == [name for name, _ in expected]
                             for title, (_, asset) in zip(titles.all(), expected, strict=True):
                                 marker = title.locator('.flow-node-role-marker')
                                 assert marker.count() == 1 and not marker.text_content().strip(), f'{asset}: generic fallback marker'
+                                if asset is None:
+                                    assert marker.locator('svg path').is_visible(), 'Missing evidence symbol'
+                                    continue
                                 image = marker.locator(f'image[href$="/logos/projects/{asset}.svg"]')
                                 assert image.is_visible(), f'{asset}: missing brand mark'
                                 image.evaluate('''element => {

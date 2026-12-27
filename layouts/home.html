@@ -29,17 +29,17 @@
         <legend class="visually-hidden">Studio feature view</legend>
         <input class="plate-radio" type="radio" id="workflow-view" name="studio-view" checked>
         <input class="plate-radio" type="radio" id="terminal-view" name="studio-view">
-        <div class="plate-tabs"><label for="workflow-view">Workflow</label><label for="terminal-view">Terminal</label></div>
+        <div class="plate-tabs"><label for="workflow-view">Components</label><label for="terminal-view">Terminal</label></div>
         <div class="plate-stage">
           <div class="plate-diagram">
             {{ $plate := resources.Get "study/studio-plate.svg" | resources.ExecuteAsTemplate "study/studio-plate.svg" . }}
-            <div class="plate-drawing"><img class="studio-cover-art" src="{{ $plate.RelPermalink }}" width="580" height="320" alt="Studio’s decision graph above Producer’s execution schedule and Publisher’s review checks."></div>
-            <div class="plate-legend" aria-hidden="true">{{ range slice "Studio" "Producer" "Publisher" }}<span>{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ . }}</span>{{ end }}</div>
+            <div class="plate-drawing"><img class="studio-cover-art" src="{{ $plate.RelPermalink }}" width="408" height="420" alt="Six exploded work surfaces: Indie (decisions), Copydesk (editing), Producer (execution), Stagehand (worktrees), OneSheet (change diagrams), and Publisher (delivery)."></div>
+            <div class="plate-legend" aria-hidden="true">{{ range slice "Indie" "Copydesk" "Producer" "Stagehand" "OneSheet" "Publisher" }}<span>{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ . }}</span>{{ end }}</div>
           </div>
           <div class="plate-terminal">
-            <a href="{{ .RelPermalink }}studio-specification.png" aria-label="Open the full Studio specification screenshot"><picture>
+            <a href="{{ .RelPermalink }}studio-specification.png" aria-label="Open the full earlier Studio specification screenshot"><picture>
               <source media="(max-width: 700px)" srcset="{{ .RelPermalink }}studio-specification-mobile.webp">
-              <img src="{{ .RelPermalink }}studio-specification.png" width="1024" height="576" alt="Studio’s terminal with the specification beside the conversation." loading="lazy">
+              <img src="{{ .RelPermalink }}studio-specification.png" width="1024" height="576" alt="Earlier Studio terminal with the specification beside the conversation." loading="lazy">
             </picture></a>
           </div>
         </div>
