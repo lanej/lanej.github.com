@@ -116,7 +116,9 @@ Chapter numbers come from heading order, not handwritten numbers. Do not indepen
 On the homepage, pair the rose Work heading with the same briefcase glyph used
 in primary navigation. Add a trailing arrow to the Career and speaking link.
 Keep glyphs decorative, aligned with their visible labels, and inherit the label
-color. Keep the career summary as ordinary linked prose without inline logos.
+color. In the linked career summary, pair each company name with its locally
+bundled, authentic brand mark in the same white circular frame used in the
+identity. Scale the frame with text and keep it beside its label as prose wraps.
 
 Use actual company logos beside company headings and career entries, consistently
 fitted inside 36px circular frames with 5px padding and a white interior. Preserve

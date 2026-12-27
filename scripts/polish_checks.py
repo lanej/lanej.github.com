@@ -34,7 +34,16 @@ def verify_glyphs(page, route):
         assert work.get_by_role('link', name='Career and speaking', exact=True).count() == 1
         assert work.locator('h2 > .nav-icon').count() == 1
         assert work.locator('a > .nav-icon').count() == 1
-        assert not work.locator('p svg, p img').count(), 'Keep career summary as plain linked prose'
+        companies = {'EasyPost': 'easypost.svg', 'Fastly': 'fastly.png', 'Engine Yard': 'engine-yard.png', 'UPS': 'ups.svg'}
+        assert work.locator('p a').all_inner_texts() == list(companies), 'Preserve the linked career summary'
+        assert work.locator('p img.work-company-mark').count() == len(companies), 'Each company needs one mark'
+        for name, filename in companies.items():
+            link = work.get_by_role('link', name=name, exact=True)
+            mark = link.locator('img.work-company-mark')
+            assert mark.count() == 1 and mark.is_visible(), f'Missing company mark for {name}'
+            assert mark.get_attribute('alt') == '' and mark.get_attribute('aria-hidden') == 'true'
+            assert urlsplit(mark.get_attribute('src')).path.endswith('/logos/companies/' + filename)
+            mark.evaluate('(img) => img.decode()')
         for glyph in work.locator('.nav-icon').all():
             assert glyph.is_visible(), 'Work glyph must be visible on the page'
             assert glyph.get_attribute('aria-hidden') == 'true', 'Work glyph must be decorative'

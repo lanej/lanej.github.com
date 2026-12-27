@@ -14,7 +14,7 @@
 .cover-bio > div { min-width: 0; }
 .identity-detail { display: inline-flex; align-items: center; gap: .35em; min-width: 0; max-width: 100%; }
 .cover-bio .identity-glyph { flex: none; width: 1.2em; height: 1.2em; }
-.cover-bio .identity-company-mark { padding: .12em; object-fit: contain; background: #fff; border-radius: 50%; }
+.cover-bio .identity-company-mark, .work-company-mark { padding: .12em; object-fit: contain; background: #fff; border-radius: 50%; }
 .cover-deck { margin: 0; color: var(--accent); font-size: clamp(1.03rem,1.4vw,1.22rem); line-height: 1.45; letter-spacing: -.02em; }
 .cover-story { container-type: inline-size; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); background: var(--surface); border-block: 1px solid var(--line); }
 .cover-story-copy { padding: clamp(26px,3.2vw,45px) 0 clamp(30px,3.5vw,47px) clamp(25px,3.3vw,47px); position: relative; }
@@ -65,6 +65,8 @@
 .cover-background h2 { font-size: 1.4rem; color: var(--accent); }
 .cover-background .cover-work h2 { color: var(--rose); display: flex; align-items: center; gap: .4em; }
 .cover-work h2 .nav-icon { width: 1em; height: 1em; }
+.cover-work p .work-company-link { display: inline-block; max-width: 100%; }
+.work-company-mark { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.23em; margin-inline-end: .3em; }
 .cover-work > a { gap: .45em; max-width: 100%; }
 .cover-work > a .nav-icon { width: 1.05em; height: 1.05em; }
 .cover-work h2 span,.cover-work > a span { min-width: 0; }

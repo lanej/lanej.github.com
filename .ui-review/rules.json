@@ -1884,6 +1884,38 @@
     "reason": "STYLE.md: The Work navigation glyphs remain separate from their visible labels as text reflows."
   },
   {
+    "id": "home-company-marks-present",
+    "type": "min-size",
+    "selector": ".cover-work .work-company-mark",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "minWidth": 12,
+    "minHeight": 12,
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: The career summary uses readable authentic company marks beside the linked names."
+  },
+  {
+    "id": "home-company-marks-no-overlap",
+    "type": "no-overlap",
+    "selector": ".cover-work .work-company-link > *",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: Each company mark remains separate from its label as the career summary reflows."
+  },
+  {
     "id": "home-identity-glyphs-present",
     "type": "min-size",
     "selector": ".identity-meta .identity-glyph",
