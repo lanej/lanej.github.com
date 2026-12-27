@@ -5,7 +5,9 @@
     "selector": ".plate-drawing, .plate-legend > span",
     "pages": [
       "home",
-      "home-enlarged"
+      "home-enlarged",
+      "writing/studio",
+      "writing/studio-enlarged"
     ],
     "severity": "error",
     "reason": "STYLE.md: The six component labels and work surfaces occupy distinct space even at enlarged text sizes."
@@ -16,7 +18,9 @@
     "selector": ".plate-legend > span",
     "pages": [
       "home",
-      "home-enlarged"
+      "home-enlarged",
+      "writing/studio",
+      "writing/studio-enlarged"
     ],
     "min": 13,
     "severity": "error",
@@ -28,7 +32,9 @@
     "selector": ".plate-legend > span",
     "pages": [
       "home",
-      "home-enlarged"
+      "home-enlarged",
+      "writing/studio",
+      "writing/studio-enlarged"
     ],
     "severity": "error",
     "reason": "STYLE.md: Component names remain visible at enlarged text sizes."

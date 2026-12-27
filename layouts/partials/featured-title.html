@@ -1,0 +1,2 @@
+{{- $parts := split . ": " -}}
+<span class="cover-main-title">{{ index $parts 0 }}</span>{{ with after 1 $parts }} <span class="cover-subtitle">{{ delimit . ": " }}</span>{{ end }}

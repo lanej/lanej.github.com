@@ -210,7 +210,11 @@ Copydesk (editing), Producer (execution), Stagehand (isolated checkouts),
 OneSheet (change evidence), and Publisher (delivery). The layers are an inventory,
 not a dependency stack. Keep component labels in responsive HTML, use official
 marks when available, and reflow instead of clipping labels at enlarged text.
-The essay's working-loop diagram depicts actual handoffs and GitHub as external.
+The cover and essay opening use the same six-component illustration, marks and
+primary-title/subtitle hierarchy. The featured title remains a single semantic
+heading; the essay preserves the shared opening columns, article metadata and
+chapter layout. The working-loop diagram inside the essay depicts actual handoffs
+and GitHub as external.
 
 Prefer CSS/HTML diagrams when they need to reflow with content. Prefer static images only when the visual cannot reasonably be represented responsively in the site system.
 

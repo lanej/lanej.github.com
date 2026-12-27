@@ -46,7 +46,10 @@ class SelectionTests(unittest.TestCase):
                 self.assertEqual(affected_routes([path], routes), ['/headland/'])
 
     def test_editorial_assets_select_their_own_consumers(self):
-        self.assertEqual(affected_routes(['assets/study/studio-plate.svg'], self.routes), ['/'])
+        routes = self.routes | {'/writing/studio/'}
+        for path in ('assets/study/studio-plate.svg', 'assets/css/featured-essay.css',
+                     'layouts/partials/featured-title.html', 'layouts/partials/diagrams/patterns/studio-plate.html'):
+            self.assertEqual(affected_routes([path], routes), ['/', '/writing/studio/'])
         self.assertEqual(affected_routes(['assets/css/reading.css'], self.routes), ['/writing/', '/writing/example/'])
 
     def test_studio_mark_selects_its_header_and_discovery_entries(self):

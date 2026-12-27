@@ -15,11 +15,10 @@
 
   <div id="discover">
     {{ range $featured }}
-    {{ $title := split .Title ": " }}
     <article class="cover-story" id="studio-cover" aria-labelledby="studio-cover-title">
       <div class="cover-story-copy">
         <div class="cover-kicker">{{ partial "writing-item-visual.html" . }} Featured essay</div>
-        <h2 id="studio-cover-title"><a href="{{ .RelPermalink }}" aria-label="{{ .Title }}"><span class="cover-main-title">{{ index $title 0 }}</span>{{ with after 1 $title }} <span class="cover-subtitle">{{ delimit . ": " }}</span>{{ end }}</a></h2>
+        <h2 id="studio-cover-title"><a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ partial "featured-title.html" .Title }}</a></h2>
         <p class="cover-summary">{{ .Description }}</p>
         <div class="cover-action">
           <a class="read-essay" href="{{ .RelPermalink }}">Read the essay</a>
@@ -33,11 +32,7 @@
         <input class="plate-radio" type="radio" id="terminal-view" name="studio-view">
         <div class="plate-tabs"><label for="workflow-view">Components</label><label for="terminal-view">Terminal</label></div>
         <div class="plate-stage">
-          <div class="plate-diagram">
-            {{ $plate := resources.Get "study/studio-plate.svg" | resources.ExecuteAsTemplate "study/studio-plate.svg" . }}
-            <div class="plate-drawing"><img class="studio-cover-art" src="{{ $plate.RelPermalink }}" width="408" height="420" alt="Six exploded work surfaces: Indie (decisions), Copydesk (editing), Producer (execution), Stagehand (worktrees), OneSheet (change diagrams), and Publisher (delivery)."></div>
-            <div class="plate-legend" aria-hidden="true">{{ range slice "Indie" "Copydesk" "Producer" "Stagehand" "OneSheet" "Publisher" }}<span>{{ partial "diagrams/atoms/studio-role-mark.html" . }}{{ . }}</span>{{ end }}</div>
-          </div>
+          {{ partial "diagrams/patterns/studio-plate.html" . }}
           <div class="plate-terminal">
             <a href="{{ .RelPermalink }}studio-specification.png" aria-label="Open the full earlier Studio specification screenshot"><picture>
               <source media="(max-width: 700px)" srcset="{{ .RelPermalink }}studio-specification-mobile.webp">

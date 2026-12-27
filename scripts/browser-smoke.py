@@ -106,6 +106,22 @@ def verify_sage_palette(page):
         assert tokens == [[token, role, palette[name]] for token, role, name in roles], tokens
 
 
+def verify_studio_plate(container):
+    title = [container.locator(f'.cover-{part}').inner_text().strip()
+             for part in ('main-title', 'subtitle')]
+    labels = container.locator('.plate-legend > span')
+    assert labels.all_text_contents() and [name.strip() for name in labels.all_text_contents()] == [
+        'Indie', 'Copydesk', 'Producer', 'Stagehand', 'OneSheet', 'Publisher'
+    ]
+    plate = container.locator('.studio-cover-art')
+    assert plate.is_visible()
+    plate.evaluate('(img) => img.decode()')
+    for component, asset in zip(labels.all(), ['indie', 'copydesk', 'producer', 'stagehand', None, 'publisher'], strict=True):
+        assert component.is_visible()
+        assert component.locator(f'image[href$="/logos/projects/{asset}.svg"]' if asset else 'svg path').is_visible()
+    return title, plate.get_attribute('src'), plate.get_attribute('alt')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8765/')
@@ -149,6 +165,7 @@ def main():
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
 
+            cover_signature = None
             for route, label in routes:
                 entry = ({320: '/sage-midnight/', 390: '/design-system/'}.get(width, route)
                          if route == '/headland/' else route)
@@ -185,17 +202,8 @@ def main():
                         workflow = feature.get_by_role('radio', name='Components')
                         terminal = feature.get_by_role('radio', name='Terminal')
                         assert workflow.is_checked() and feature.locator('.studio-cover-art').is_visible()
-                        labels = feature.locator('.plate-legend > span')
-                        assert [label.strip() for label in labels.all_text_contents()] == [
-                            'Indie', 'Copydesk', 'Producer', 'Stagehand', 'OneSheet', 'Publisher'
-                        ], 'The cover should represent all six Studio components'
-                        feature.locator('.studio-cover-art').evaluate('(img) => img.decode()')
-                        for component_label, asset in zip(labels.all(), ['indie', 'copydesk', 'producer', 'stagehand', None, 'publisher'], strict=True):
-                            assert component_label.is_visible()
-                            if asset:
-                                assert component_label.locator(f'image[href$="/logos/projects/{asset}.svg"]').is_visible()
-                            else:
-                                assert component_label.locator('svg path').is_visible()
+                        cover_signature = verify_studio_plate(feature)
+                        assert cover_signature[0] == ['Studio', 'A Workshop for Coding Agents']
                         workflow.focus()
                         page.keyboard.press('ArrowRight')
                         assert terminal.is_checked() and feature.locator('.plate-terminal img').is_visible()
@@ -237,6 +245,10 @@ def main():
                     assert page.locator('.sc-hero-art').count() == 1, f'{route}: missing opening visual'
                     assert page.locator('.sc-hero-copy > .sc-accent').count() == 1, f'{route}: missing opening callout'
                     if label == 'studio':
+                        essay_signature = verify_studio_plate(page.locator('.sc-hero'))
+                        assert essay_signature[0] == ['Studio', 'A Workshop for Coding Agents']
+                        if cover_signature:
+                            assert essay_signature == cover_signature, 'Studio essay must reuse the featured title and illustration'
                         loop = page.locator('[data-essay-diagram="studio-system"]')
                         assert loop.locator('#studio-system-title image[href$="/logos/projects/studio.svg"]').is_visible()
                         for selector, expected in (
@@ -262,8 +274,7 @@ def main():
                     if label == 'studio' and width in (390, 1440):
                         stamp = 'image[href$="/logos/projects/publisher.svg"]'
                         assert page.locator('#publisher-review-has-a-return-address').locator(stamp).count() == 1
-                        assert page.locator('.sc-hero-studio > svg').locator(stamp).count() == 1
-                        assert page.locator('.sc-hero-step').locator(stamp).count() == 1
+                        assert page.locator('.sc-hero-plate .plate-legend').locator(stamp).count() == 1
                         assert page.locator('.studio-system-core.diagram-delivery').locator(stamp).count() == 1
                         nib = 'image[href$="/logos/projects/copydesk.svg"]'
                         editor_chapter = page.locator('#neovim-stays-where-editing-happens')
@@ -280,9 +291,6 @@ def main():
                                 const title = svg.closest('strong').getBoundingClientRect()
                                 return icon.width >= 16 && icon.width <= 24 && icon.top >= title.top - 1 && icon.bottom <= title.bottom + 1
                             }'''), 'Role marks must fit inside their stage titles'
-                        if page.locator('.sc-hero-mobile-diagram').is_visible():
-                            for mark in page.locator('.sc-hero-step .studio-role-mark').all():
-                                assert 16 <= mark.bounding_box()['width'] <= 24, 'The mobile hero must keep marks inline with stage labels'
                         images = page.locator('.sc-ui-capture img')
                         assert images.count() == 5, 'Studio needs all five interface captures'
                         for image in images.all():

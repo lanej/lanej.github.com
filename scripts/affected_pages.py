@@ -165,7 +165,10 @@ def affected_routes(paths, available, *, root=None, base=None, page_names=None):
     documents = None
     direct = {
         'layouts/home.html': {'/'}, 'assets/css/home.css': {'/'},
-        'assets/study/studio-plate.svg': {'/'},
+        'assets/study/studio-plate.svg': {'/', '/writing/studio/'},
+        'assets/css/featured-essay.css': {'/', '/writing/studio/'},
+        'layouts/partials/featured-title.html': {'/', '/writing/studio/'},
+        'layouts/partials/diagrams/patterns/studio-plate.html': {'/', '/writing/studio/'},
         'layouts/shortcodes/studio-system.html': {'/writing/studio/'},
         'static/logos/projects/producer.svg': {'/', '/writing/studio/'},
         'static/logos/projects/copydesk.svg': {'/', '/writing/studio/'},
