@@ -10,7 +10,11 @@
 .cover-bio img { width: 100%; height: auto; }
 .cover-bio h1 { margin: 0; font-weight: 610; font-size: clamp(2.2rem,4.1vw,3.65rem); line-height: 1; letter-spacing: -.065em; }
 .cover-bio p { margin: 8px 0 0; font-size: .89rem; color: var(--muted); }
-.cover-bio p span { color: var(--accent-muted); margin: 0 5px; }
+.cover-bio .identity-meta { display: flex; flex-wrap: wrap; gap: .25em .85em; }
+.cover-bio > div { min-width: 0; }
+.identity-detail { display: inline-flex; align-items: center; gap: .35em; min-width: 0; max-width: 100%; }
+.cover-bio .identity-glyph { flex: none; width: 1.2em; height: 1.2em; }
+.cover-bio .identity-company-mark { padding: .12em; object-fit: contain; background: #fff; border-radius: 50%; }
 .cover-deck { margin: 0; color: var(--accent); font-size: clamp(1.03rem,1.4vw,1.22rem); line-height: 1.45; letter-spacing: -.02em; }
 .cover-story { container-type: inline-size; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); background: var(--surface); border-block: 1px solid var(--line); }
 .cover-story-copy { padding: clamp(26px,3.2vw,45px) 0 clamp(30px,3.5vw,47px) clamp(25px,3.3vw,47px); position: relative; }

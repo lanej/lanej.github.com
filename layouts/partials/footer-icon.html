@@ -1,4 +1,5 @@
-{{ if eq . "headland" }}
+{{ if eq . "location" }}{{ partial "location-icon.html" "footer-icon" }}
+{{ else if eq . "headland" }}
 {{/* Headland glyph from assets/sage/lockup.svg, preserving the approved artwork. */}}
 <svg class="footer-icon" viewBox="0 0 100 100" width="16" height="16" aria-hidden="true" focusable="false">
 <defs><clipPath id="footer-headland-dark"><rect x="3" y="3" width="94" height="94" rx="22"/></clipPath></defs><g clip-path="url(#footer-headland-dark)">
@@ -16,8 +17,7 @@
 </svg>
 {{ else }}
 <svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-{{ if eq . "location" }}<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
-{{ else if eq . "rss" }}<path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
+{{ if eq . "rss" }}<path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
 {{ else if eq . "linkedin" }}<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 11v6M11.5 17v-6m0 2.5c0-3.5 5-3.5 5 0V17"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/>
 {{ end }}
 </svg>

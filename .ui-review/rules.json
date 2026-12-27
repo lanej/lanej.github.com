@@ -1880,5 +1880,36 @@
       "DR-007"
     ],
     "reason": "STYLE.md: The Work navigation glyphs remain separate from their visible labels as text reflows."
+  },
+  {
+    "id": "home-identity-glyphs-present",
+    "type": "visible-count",
+    "selector": ".identity-meta .identity-glyph",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "min": 2,
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: Both compact identity metadata items retain their decorative glyphs."
+  },
+  {
+    "id": "home-identity-glyphs-no-overlap",
+    "type": "no-overlap",
+    "selector": ".identity-detail > *",
+    "pages": [
+      "home",
+      "home-enlarged"
+    ],
+    "severity": "error",
+    "designRules": [
+      "DR-006",
+      "DR-007"
+    ],
+    "reason": "STYLE.md: Identity glyphs and their labels stay separate as metadata wraps."
   }
 ]

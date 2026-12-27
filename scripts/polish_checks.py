@@ -23,6 +23,13 @@ def verify_polish(page, width, route, out, engine, label):
         page.locator('.site-header').screenshot(path=str(out/f'{engine}-{width}-{label}-header.png'))
 
     if route == '/':
+        identity = page.locator('.identity-meta')
+        assert identity.locator('.identity-detail').count() == 2
+        assert identity.locator('.identity-glyph').count() == 2
+        assert identity.locator('img.identity-company-mark').get_attribute('alt') == ''
+        for glyph in identity.locator('.identity-glyph').all():
+            assert glyph.get_attribute('aria-hidden') == 'true', 'Identity glyph must be decorative'
+        assert 'CTO at EasyPost' in identity.inner_text() and 'Oakland, CA' in identity.inner_text()
         assert page.locator('.cover-background a[href="/record/#early-career"]').inner_text() == 'UPS'
         work = page.locator('.cover-work')
         assert work.get_by_role('heading', name='Work', exact=True).count() == 1

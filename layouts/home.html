@@ -5,7 +5,8 @@
   <section class="cover-identity" aria-labelledby="intro-title">
     <div class="cover-bio">
       <figure>{{ partial "portrait.html" . }}</figure>
-      <div><h1 id="intro-title">{{ .Title }}</h1><p>{{ strings.TrimSuffix "." .Params.focus }} <span aria-hidden="true">/</span> Oakland, CA</p></div>
+      <div><h1 id="intro-title">{{ .Title }}</h1><p class="identity-meta"><span class="identity-detail"><img class="identity-glyph identity-company-mark" src="{{ "/logos/companies/easypost.svg" | relURL }}" alt="" aria-hidden="true" width="16" height="16"><span>{{ strings.TrimSuffix "." .Params.focus }}</span></span>
+      <span class="identity-detail">{{ partial "location-icon.html" "identity-glyph" }}<span>Oakland, CA</span></span></p></div>
     </div>
     <p class="cover-deck">{{ .Params.intro }}</p>
   </section>

@@ -86,7 +86,12 @@ stack the month above its entries and their metadata below the description.
 
 Whitespace should separate ideas before borders or containers do. Prefer vertical rhythm to card proliferation.
 
-## Site footer
+## Home identity and site footer
+
+In the compact homepage identity, use the authentic EasyPost mark beside the
+role and the shared location pin beside Oakland. Preserve visible text, use
+small decorative glyphs, and allow the two metadata items to wrap without
+shrinking the text or moving the portrait.
 
 Use small, decorative icons next to the location and every footer link. Preserve
 the visible labels and canonical link destinations. Reuse the Headland glyph
