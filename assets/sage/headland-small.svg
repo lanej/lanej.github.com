@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Headland">
+  <clipPath id="headland-small"><rect width="16" height="16" rx="3"/></clipPath>
+  <g clip-path="url(#headland-small)">
+    <path fill="#394574" d="M0 0H16V16H0Z"/>
+    <path fill="#C4B2D9" d="M0 5Q10 5 16 1V10H0Z"/>
+    <path fill="#D89DAE" d="M0 6Q10 6 16 3V10H0Z"/>
+    <circle fill="#E8C88B" cx="12.5" cy="6.5" r="1.5"/>
+    <path fill="#95B5D3" d="M0 9H16V16H0Z"/>
+    <path fill="#6FA3DC" d="M0 15C5 12 11 14 16 11V16H0Z"/>
+    <path fill="#2A4034" d="M0 8H10Q9 10 11 11Q4 12 0 14Z"/>
+    <path fill="#ACC8B7" d="M0 7C3 6 9 5 10 8C6 8 4 10 0 10Z"/>
+    <path fill="#EEF1EE" d="M5 7L6 3H8L9 7Z"/>
+    <path fill="#DDA783" d="M5 2L7 .5L9 2Z"/>
+    <path fill="#E8C88B" d="M6 2H8V3H6Z"/>
+    <path fill="#17231E" d="M5 3H9V4H5Z"/>
+  </g>
+</svg>

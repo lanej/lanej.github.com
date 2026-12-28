@@ -1,7 +1,7 @@
 ---
 title: Headland
 layout: sage-midnight
-description: A dark color system for reading, writing code, and working in a terminal. Its 32 colors take their names from the Northern California coast.
+description: A dark color system for reading, writing code, and working in a terminal. Its 33 colors take their names from the Northern California coast.
 social_image: sage/social-preview.webp
 social_image_alt: Headland lighthouse and wordmark above the Northern California coast at dusk.
 families:
@@ -11,11 +11,11 @@ families:
   pacific-dusk: Local calls use Cyan. Imported calls use Deep Cyan, with Slate for the module name.
   campfire: Amber signals a warning, Copper calls for attention, and Rose marks an error. Blush highlights a search match.
 ---
-Headland is the new name for Sage Midnight; the palette and semantic roles are unchanged.
+Headland was formerly called Sage Midnight. Twilight colors the sky behind the lighthouse, and Blue and Deep Blue form the sea.
 
 ## How the shades work
 
-Four of the 28 base colors have a darker companion. Together, they distinguish related syntax roles while retaining a common hue.
+Four of the 29 base colors have a darker companion. Together, they distinguish related syntax roles while retaining a common hue.
 
 {{< sage-shades >}}
 
