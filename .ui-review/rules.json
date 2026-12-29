@@ -582,6 +582,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1112,7 +1113,9 @@
     ],
     "pages": [
       "writing/close-the-loop-print",
+      "writing/code-review-print",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-print",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-print",
@@ -1140,6 +1143,7 @@
     "tolerance": 2,
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1167,6 +1171,7 @@
     "tolerance": 2,
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1230,6 +1235,7 @@
     "tolerance": 2,
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1267,7 +1273,9 @@
     "tolerance": 2,
     "pages": [
       "writing/close-the-loop-print",
+      "writing/code-review-print",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-print",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-print",
@@ -1294,6 +1302,7 @@
     "selector": ".sc-title .item-visual",
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1301,6 +1310,7 @@
       "writing/socrates",
       "writing/systems-that-remember",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-enlarged",
       "writing/lead-with-problems-enlarged",
@@ -1339,6 +1349,7 @@
     "id": "essay-opening-order-narrow",
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1380,6 +1391,7 @@
     "id": "essay-opening-order-enlarged",
     "pages": [
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-enlarged",
       "writing/lead-with-problems-enlarged",
@@ -1421,6 +1433,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1451,6 +1464,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1465,10 +1479,11 @@
     ],
     "id": "essay-wide-support-right",
     "type": "align",
-    "selector": ".sc-article, .sc-section-visuals",
+    "selector": ".sc-article:has(.sc-section-visuals), .sc-section-visuals",
+    "optional": true,
     "edge": "right",
     "tolerance": 2,
-    "reason": "STYLE.md: Supporting chapter figures occupy the right essay column and share the shell right edge."
+    "reason": "STYLE.md: When present, supporting chapter figures occupy the right essay column and share the shell right edge. Chapters without diagrams use balanced prose columns."
   },
   {
     "id": "essay-paragraph-order-narrow",
@@ -1490,6 +1505,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1524,7 +1540,9 @@
     ],
     "pages": [
       "writing/close-the-loop-print",
+      "writing/code-review-print",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-print",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-print",
@@ -1557,6 +1575,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1589,7 +1608,9 @@
     ],
     "pages": [
       "writing/close-the-loop-print",
+      "writing/code-review-print",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-print",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-print",
@@ -1620,6 +1641,7 @@
     "reason": "STYLE.md: Text-only chapters return to one sequential reading column at narrow widths, enlarged text, and print.",
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1650,7 +1672,9 @@
     "reason": "STYLE.md: Text-only chapters return to one sequential reading column at narrow widths, enlarged text, and print.",
     "pages": [
       "writing/close-the-loop-print",
+      "writing/code-review-print",
       "writing/close-the-loop-enlarged",
+      "writing/code-review-enlarged",
       "writing/harmony-print",
       "writing/harmony-enlarged",
       "writing/how-you-do-it-is-part-of-the-decision-print",
@@ -1678,6 +1702,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1706,6 +1731,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1736,6 +1762,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1766,6 +1793,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1796,6 +1824,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
@@ -1816,8 +1845,8 @@
   {
     "id": "essay-text-only-keep-blocks",
     "type": "style",
-    "selector": ".sc-section-text-only .sc-section-copy > :is(p,blockquote,ul,ol,pre,figure)",
-    "reason": "STYLE.md: Keep paragraphs, callouts, lists, code, and figures together where they fit.",
+    "selector": ".sc-section-text-only .sc-section-copy > :is(p,blockquote,ul,ol,pre,figure,.essay-table)",
+    "reason": "STYLE.md: Keep paragraphs, callouts, lists, code, tables, and figures together where they fit.",
     "severity": "error",
     "optional": true,
     "designRules": [
@@ -1826,6 +1855,7 @@
     ],
     "pages": [
       "writing/close-the-loop",
+      "writing/code-review",
       "writing/harmony",
       "writing/how-you-do-it-is-part-of-the-decision",
       "writing/lead-with-problems",
