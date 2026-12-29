@@ -99,21 +99,35 @@ Update the pin through a website PR after reviewing a documentation revision. Th
 
 ### Easy UI pull request Storybooks
 
-Each open same-repository `lanej/easy-ui` PR is built at
+Each open same-repository `lanej/easy-ui` PR is served at
 `https://lanej.io/previews/easy-ui/pr-<number>/storybook/`. Preserved PR numbers in
-`data/easy-ui-previews.json` keep selected previews available after closure. The
-builder pins each checkout to the fetched PR head SHA, builds package declarations
-before Storybook, and keeps each preview in its own directory.
+`data/easy-ui-previews.json` keep selected previews available after closure.
 
-Previews refresh with the lanej.io Pages deployment, including a manual run of
-`pages.yml` on `master`. Before posting a link, confirm the preview's adjacent
-`revision.txt` matches the Easy UI PR head SHA. The workflow compares entry-point
-bytes with the tested bundle and captures each live preview at mobile and desktop
-widths. The `live-domain-verification-<attempt>` artifact retains those screenshots and
-the revision report.
+Website-only PRs run the preview-tool unit tests but skip Storybook builds and
+Storybook browser verification. Changes to the preview builder, retained PRs or
+Pages workflow exercise the assembly pipeline. Superseded website PR runs cancel;
+production publishing remains serialized.
 
-The Pages build allows 45 minutes for the retained Storybooks and site checks.
-Active publishing runs finish before the latest queued update starts.
+On a full production run, discover the desired exact Easy UI head SHAs, then
+restore the latest matching artifact from a successful master Pages workflow.
+The artifact name contains a build recipe hash (builder source, resolved Node/npm
+versions, OS and architecture) and run attempt. The Easy UI SHA pins its lockfile
+and build configuration. Every retained Storybook file is hash-checked before
+reuse; nothing is restored from PR artifacts. Expired or missing artifacts cause
+a cold build, not a fallback to a different revision. New SHAs are built in two
+isolated parallel workers, with a shared npm download cache; duplicate SHAs
+build only once. Removed PRs are omitted during fresh assembly. A failed build
+or corrupt artifact fails the job. Logs include the revision hit/miss counts and
+elapsed assembly time. Successful production runs retain the verified bundle
+for up to 90 days, refreshing its retention on each full build.
+
+New builds and relocated previews get local browser checks; all deployed
+previews still get live revision, entry-point digest and mobile/desktop browser
+checks before the deployment is reported as verified. The
+`live-domain-verification-<attempt>` artifact retains screenshots and the revision
+report. A manual full `pages.yml` run on `master` refreshes Easy UI previews.
+The 45-minute build budget accommodates a cold rebuild; warm runs do not rerun
+npm installs or Storybook builds for unchanged revisions.
 
 ### Website deployment
 
@@ -173,3 +187,4 @@ python scripts/verify.py --url https://lanej.io/ --output artifacts/live --engin
 Rollback by reverting the relevant merge through the same workflow. When updating
 Hugo, change `.hugo-version` and the version/checksum in `scripts/install-hugo.sh`
 together, then rerun verification. Keep Actions pinned as well.
+

@@ -16,7 +16,7 @@ permissions:
   contents: read
 concurrency:
   group: lanej-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   mode:
     runs-on: ubuntu-24.04
@@ -84,8 +84,11 @@ jobs:
       artifact_attempt: ${{ steps.artifact-key.outputs.attempt }}
     if: needs.mode.outputs.preview_refresh != 'true'
     runs-on: ubuntu-24.04
-    # Retained Easy UI previews are rebuilt before site and browser checks.
+    # Cold Storybook revisions can still require the full build budget.
     timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
     env:
       VIEWRULE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       VIEWRULE_FULL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
@@ -127,12 +130,28 @@ jobs:
         run: |
           python3 scripts/test-project-docs.py
           bash scripts/build-zellij-client.sh
-      - name: Build Easy UI PR Storybook previews
+      - name: Test Easy UI preview tooling
+        run: python3 scripts/test-easy-ui-previews.py
+      - name: Select Easy UI preview work
+        id: easy-ui
+        env:
+          IS_PR: ${{ github.event_name == 'pull_request' }}
+        run: |
+          needed=true
+          if [ "$IS_PR" = true ]; then
+            needed=$(python3 scripts/easy-ui-previews.py needs-build --base "$VIEWRULE_BASE")
+          fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+          if [ "$needed" = true ]; then
+            echo "recipe=$(python3 scripts/easy-ui-previews.py recipe)" >> "$GITHUB_OUTPUT"
+          else
+            echo "Website-only change: zero Easy UI Storybook builds"
+          fi
+      - name: Assemble revision-pinned Easy UI Storybooks
+        if: steps.easy-ui.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/test-easy-ui-previews.py
-          bash scripts/build-easy-ui-pr-preview.sh
+        run: python3 scripts/easy-ui-previews.py build --reuse --workers 2
       - name: Verify hosted preview publisher
         run: python3 scripts/test-site-pr-previews.py
       - name: Build rendered website PR previews
@@ -157,7 +176,9 @@ jobs:
           python3 scripts/wirelit-browser.py --chromium-path "$chrome"
           python3 scripts/zellij-client-browser.py --chromium-path "$chrome"
           VIEWRULE_BROWSER_PATH="$chrome" python3 scripts/viewrule.py check
-          python3 scripts/easy-ui-previews.py verify --chromium-path "$chrome"
+          if [ "${{ steps.easy-ui.outputs.needed }}" = true ]; then
+            python3 scripts/easy-ui-previews.py verify --chromium-path "$chrome" --built-only
+          fi
       - name: Capture changed pages for PR description
         if: github.event_name == 'pull_request'
         env:
@@ -174,6 +195,14 @@ jobs:
           name: pr-page-previews-${{ steps.artifact-key.outputs.attempt }}
           path: artifacts/pr-previews/
           retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        with:
+          name: easy-ui-bundle-${{ steps.easy-ui.outputs.recipe }}-${{ steps.artifact-key.outputs.attempt }}
+          path: public/previews/easy-ui/
+          include-hidden-files: true
+          retention-days: 90
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -294,3 +323,4 @@ jobs:
           path: artifacts/live/
           retention-days: 14
           if-no-files-found: error
+
