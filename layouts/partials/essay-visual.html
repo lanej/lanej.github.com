@@ -1,4 +1,6 @@
-{{ if eq . "studio" }}
+{{ if eq . "architecture" }}
+{{ partial "policy-boundary.html" . }}
+{{ else if eq . "studio" }}
 <figure class="sc-hero-art sc-hero-plate">
   {{ partial "diagrams/patterns/studio-plate.html" . }}
   <figcaption class="sc-caption">Six components in one repository. The layers represent responsibilities, not dependency order.</figcaption>

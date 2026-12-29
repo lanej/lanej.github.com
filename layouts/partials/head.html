@@ -16,6 +16,7 @@
 {{ if eq .Layout "sage-code" }}{{ $styles = $styles | append (resources.Get "css/sage-gallery.css") }}{{ $bundle = "css/sage-gallery-combined.css" }}{{ end }}
 {{ if eq .Layout "sage-midnight" }}{{ $styles = $styles | append (resources.Get "css/sage-midnight.css") }}{{ $bundle = "css/sage-midnight-combined.css" }}{{ end }}
 {{ if or .IsHome (eq .Params.essay_visual "studio") }}{{ $styles = $styles | append (resources.Get "css/featured-essay.css") }}{{ $bundle = printf "css/featured-%s" (path.Base $bundle) }}{{ end }}
+{{ if strings.Contains .Content "rust-highlight" }}{{ $styles = $styles | append (resources.Get "css/syntax.css") }}{{ $bundle = printf "css/rust-%s" (path.Base $bundle) }}{{ end }}
 {{ $css := $styles | resources.Concat $bundle | minify | fingerprint }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
