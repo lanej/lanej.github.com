@@ -44,7 +44,7 @@
      the supporting column. This is shared figure behavior, not a page-specific layout. */}}
 {{ $wide := findRE `(?s)<figure\b[^>]*data-essay-wide="[^"]+"[^>]*>.*?</figure>` $copy }}
 {{ range $wide }}{{ $copy = replace $copy . "" 1 }}{{ end }}
-{{ $copy = replaceRE `(?s)(<table\b[^>]*>.*?</table>)` `<div class="essay-table">${1}</div>` $copy }}
+{{ $copy = replaceRE `(?s)(<table\b[^>]*>.*?</table>)` `<div class="essay-table" tabindex="0" role="region" aria-label="{{ $heading | plainify }} table">${1}</div>` $copy }}
 <section class="sc-section{{ if not (or $visuals $wide) }} sc-section-text-only{{ end }}{{ if $wide }} sc-section-with-wide{{ end }}" aria-labelledby="{{ $anchor }}"{{ if strings.HasSuffix $anchor "-title" }} id="{{ strings.TrimSuffix "-title" $anchor }}"{{ end }}>
 <header class="sc-section-header">
 <div class="sc-section-no" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</div>
