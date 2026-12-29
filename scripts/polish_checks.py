@@ -17,7 +17,9 @@ def verify_glyphs(page, route):
         assert glyph.is_visible(), 'Glyph must be visible on the page'
         assert glyph.get_attribute('aria-hidden') == 'true', 'Footer glyph must be decorative'
     assert all(link.locator('.footer-icon').count() == 1 for link in links.all())
-    assert footer.locator('img.footer-icon').get_attribute('alt') == ''
+    for icon in footer.locator('img.footer-icon').all():
+        assert icon.get_attribute('alt') == ''
+        assert icon.evaluate('(image) => image.complete && image.naturalWidth > 0')
 
     if route == '/':
         identity = page.locator('.identity-meta')

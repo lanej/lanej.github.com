@@ -15,6 +15,7 @@
   --sage-palette-blue: #95B5D3;
   --sage-palette-cyan: #8CC5CC;
   --sage-palette-periwinkle: #B7BDE3;
+  --sage-palette-twilight: #394574;
   --sage-palette-lichen: #B7CB91;
   --sage-palette-lavender: #C4B2D9;
   --sage-palette-success: #A6CD82;
@@ -60,6 +61,7 @@
   --sage-color-deep-periwinkle: var(--sage-palette-periwinkle-variant);
   --sage-color-slate: var(--sage-palette-slate);
   --sage-color-lavender: var(--sage-palette-lavender);
+  --sage-color-twilight: var(--sage-palette-twilight);
   --sage-color-amber: var(--sage-palette-amber);
   --sage-color-copper: var(--sage-palette-copper);
   --sage-color-rose: var(--sage-palette-rose);

@@ -43,7 +43,7 @@ def verify_sage_palette(page):
     }""")
     assert styles[0] == styles[1] and styles[2] == styles[3], styles
     links = page.locator('.color-theme-color')
-    assert links.count() == len(swatches) == 32
+    assert links.count() == len(swatches) == 33
     actual = links.evaluate_all("""links => links.map(link => [
         link.querySelector('strong').textContent,
         link.querySelector('code').textContent,
