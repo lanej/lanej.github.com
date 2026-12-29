@@ -1,6 +1,6 @@
 {
-  "head_sha": "95c2def75e80b1c8ca3307a02ed9f767d2c2f46e",
-  "build_sha": "c96798f3e95e25949e5b020d190039e9b38560ca",
+  "head_sha": "56c145b42a7926fb2c7f310b2c9da1d79b8206bb",
+  "build_sha": "f1dc9eb45634873b3535251aeea8700f92b0ff4e",
   "pages": [
     {
       "route": "/",
@@ -57,6 +57,20 @@
         }
       },
       "title": "Headland"
+    },
+    {
+      "route": "/headland/code/",
+      "images": {
+        "mobile": {
+          "viewport": "headland-code-mobile.png",
+          "full": "headland-code-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "headland-code-desktop.png",
+          "full": "headland-code-desktop-full.png"
+        }
+      },
+      "title": "Headland code samples"
     },
     {
       "route": "/labs/",
@@ -203,6 +217,20 @@
         }
       },
       "title": "Minimum Effective Dose"
+    },
+    {
+      "route": "/writing/pragmatic-hexagonal-architecture/",
+      "images": {
+        "mobile": {
+          "viewport": "writing-pragmatic-hexagonal-architecture-mobile.png",
+          "full": "writing-pragmatic-hexagonal-architecture-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "writing-pragmatic-hexagonal-architecture-desktop.png",
+          "full": "writing-pragmatic-hexagonal-architecture-desktop-full.png"
+        }
+      },
+      "title": "Pragmatic Hexagonal Architecture"
     },
     {
       "route": "/writing/socrates/",
