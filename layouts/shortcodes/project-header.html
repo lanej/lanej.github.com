@@ -1,5 +1,6 @@
+{{ $section := index (where .Page.Params.sections "id" (.Get "id")) 0 }}
 <div class="featured-project-header">
-  <img class="featured-project-logo" src="{{ .Get "src" | relURL }}" alt="{{ .Get "title" }} repository logo" width="64" height="64" loading="lazy" decoding="async">
+  <img class="featured-project-logo" src="{{ $section.logo | relURL }}" alt="{{ .Get "title" }} repository logo" width="64" height="64" loading="lazy" decoding="async">
   <div class="featured-project-summary">
     <div class="featured-project-title">
       <h2 id="{{ .Get "id" }}">{{ .Get "title" }}</h2>

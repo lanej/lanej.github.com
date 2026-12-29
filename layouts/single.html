@@ -12,7 +12,16 @@
 {{ else }}
   <header class="page-header"><h1>{{ .Title }}</h1></header>
 {{ end }}
-{{ with .Params.sections }}<nav class="work-index" aria-label="{{ $.Title }} sections"><p>On this page</p><ul>{{ range . }}<li><a href="#{{ .id }}">{{ .title }}</a></li>{{ end }}</ul></nav>{{ end }}
+{{ with .Params.sections }}
+<nav class="work-index" aria-label="{{ $.Title }} sections">
+  <p>On this page</p>
+  <ul>
+    {{ range . }}
+      <li><a href="#{{ .id }}">{{ partial "section-icon.html" . }}<span>{{ .title }}</span></a></li>
+    {{ end }}
+  </ul>
+</nav>
+{{ end }}
 <div class="work-content">
 <div class="prose">{{ .Content }}</div>
 {{ if eq .RelPermalink "/open-source/" }}{{ partial "contributions.html" . }}{{ end }}
