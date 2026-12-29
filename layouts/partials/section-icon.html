@@ -1,0 +1,20 @@
+{{- if .logo -}}
+  <img src="{{ .logo | relURL }}" alt="" aria-hidden="true" width="20" height="20">
+{{- else if in (slice "github-activity" "open-source") .id -}}
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    {{ if eq .id "github-activity" }}
+      <path stroke="#9acdaa" d="M2 11h4l3-8 3 14 3-6h3"/>
+    {{ else }}
+      <path stroke="#a7bafa" d="M5 7v6m10 0V8q0-3-3-3h-2m2-2-2 2 2 2"/>
+      <g stroke="#9acdaa"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></g>
+    {{ end }}
+  </svg>
+{{- else if eq .id "sapporo-rubykaigi-2012" -}}
+  <img class="section-company" src="{{ "logos/events/sapporo-rubykaigi-2012.png" | relURL }}" alt="" aria-hidden="true" width="20" height="20">
+{{- else -}}
+  {{- range hugo.Data.career -}}
+    {{- if eq $.id (.anchor | default .id) -}}
+      <img class="section-company" src="{{ .logo | relURL }}" alt="" aria-hidden="true" width="20" height="20">
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -116,6 +116,8 @@ Chapter numbers come from heading order, not handwritten numbers. Do not indepen
 
 ## Work icons
 
+In section navigation, reuse the full-color project and company artwork at 20px. Keep these icons decorative and preserve the 44px link targets.
+
 Use actual company logos beside company headings and career entries, consistently
 fitted inside 36px circular frames with 5px padding and a white interior. Preserve
 each logo's proportions and brand colors. Bundle the assets locally; do not use
