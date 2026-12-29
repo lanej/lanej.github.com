@@ -13,8 +13,8 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/sage-midnight"
 RENAMED_REPOSITORY = "lanej/headland"
-RELEASE = "v0.3.0"
-BRAND_REVISION = "86d8c607034cd5946a8b8c28c3b04413142111cf"
+RELEASE = "e1902444df5bc55fbb1a6f4a7e621fa841d1c359"
+BRAND_REVISION = RELEASE
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
@@ -31,7 +31,7 @@ SYNTAX = ("keyword", "constant", "operator", "type", "module", "function", "stri
 
 def read_export(path, checkout, revision=RELEASE):
     if checkout:
-        ref = f"refs/tags/{RELEASE}" if revision == RELEASE else revision
+        ref = f"refs/tags/{RELEASE}" if revision == RELEASE and revision.startswith("v") else revision
         return subprocess.check_output(["git", "-C", checkout, "show", f"{ref}:{path}"])
     for repository in (REPOSITORY, RENAMED_REPOSITORY):
         try:
@@ -86,7 +86,7 @@ def render(colors, glyphs, stylesheet):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--headland", "--sage-midnight", dest="sage_midnight", type=Path, help="read the tag and artwork commit from a local checkout")
+    parser.add_argument("--headland", "--sage-midnight", dest="sage_midnight", type=Path, help="read the pinned palette and artwork from a local checkout")
     parser.add_argument("--check", action="store_true", help="fail if the checked-in output is stale")
     args = parser.parse_args()
     inputs = (json.loads(read_export(EXPORT, args.sage_midnight)),
@@ -96,6 +96,7 @@ def main():
     assets = {"artwork/northern-coast.webp": "northern-coast.webp",
               "artwork/readme-mobile.webp": "readme-mobile.webp",
               "artwork/social-preview.webp": "social-preview.webp",
+              "marks/headland-small.svg": "headland-small.svg",
               "marks/lockup-dark.svg": "lockup.svg"}
     for asset, name in assets.items():
         outputs[f"assets/sage/{name}"] = read_export("brand/headland/" + asset, args.sage_midnight, BRAND_REVISION)
