@@ -1,5 +1,6 @@
 {
-  "source": "https://github.com/lanej/sage-midnight/blob/e1902444df5bc55fbb1a6f4a7e621fa841d1c359/design-system/generated/colors.json",
+  "source": "https://github.com/lanej/headland/blob/e1902444df5bc55fbb1a6f4a7e621fa841d1c359/design-system/generated/colors.json",
+  "repository": "https://github.com/lanej/headland",
   "families": [
     {
       "name": "Redwood Shade",
