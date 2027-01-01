@@ -2,22 +2,31 @@
 """Refresh the palette, shared CSS and artwork from pinned Headland sources."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import subprocess
 import tomllib
-import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "lanej/sage-midnight"
-RENAMED_REPOSITORY = "lanej/headland"
+REPOSITORY = "lanej/headland"
 RELEASE = "e1902444df5bc55fbb1a6f4a7e621fa841d1c359"
 BRAND_REVISION = RELEASE
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
+INPUT_DIGESTS = {
+    "design-system/generated/colors.json": "25fc9a58690f8d199ea99b867a1e75f3c8ac38601fbd464ca349881c86c42ddb",
+    "design-system/generated/sage-midnight.css": "caa68978f793f6325c13d29e440d73ef08e856444cf021f53c53630906722ea8",
+    "design-system/palette-glyphs.toml": "7ae5d92f8d7dcc5c9079a3592e95b73d95bdd47316a0c6b6d5bd97b3e68a904b",
+    "brand/headland/artwork/northern-coast.webp": "8c7e619c4b39c83e0eeb02f85fc747ded0c17108f8a79d3c5c0b9f9b693b48f9",
+    "brand/headland/artwork/readme-mobile.webp": "26971f2ca10b12ee5ec8c22558dda150f23941f75c274b0ed92a3f66ef6e0fbe",
+    "brand/headland/artwork/social-preview.webp": "e1f0895e9561ed2dc5695e7d6763e7539d00fb3c30a2d5f92b5ef851e706e70e",
+    "brand/headland/marks/headland-small.svg": "508fa36d5346dfe13ebeda9aa98ab546747636b3a3318b87745872ea807b113e",
+    "brand/headland/marks/lockup-dark.svg": "6f47ceffd4884ac982b9321383f3453cee8c2f7e7422c9752dbebfbef5f48ef0",
+}
 
 # Prose uses Snow. Terminal text uses Mist. The web-only surfaces stay in site.css.
 SITE = {
@@ -31,16 +40,15 @@ SYNTAX = ("keyword", "constant", "operator", "type", "module", "function", "stri
 
 def read_export(path, checkout, revision=RELEASE):
     if checkout:
-        ref = f"refs/tags/{RELEASE}" if revision == RELEASE and revision.startswith("v") else revision
-        return subprocess.check_output(["git", "-C", checkout, "show", f"{ref}:{path}"])
-    for repository in (REPOSITORY, RENAMED_REPOSITORY):
-        try:
-            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{repository}/{revision}/{path}",
-                                        timeout=30) as response:
-                return response.read()
-        except urllib.error.HTTPError as error:
-            if error.code != 404 or repository == RENAMED_REPOSITORY:
-                raise
+        ref = f"refs/tags/{revision}" if revision.startswith("v") else revision
+        data = subprocess.check_output(["git", "-C", checkout, "show", f"{ref}:{path}"])
+    else:
+        url = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/{path}"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            data = response.read()
+    if sha256(data).hexdigest() != INPUT_DIGESTS[path]:
+        raise ValueError(f"unexpected Headland input for {revision}: {path}")
+    return data
 
 
 def render(colors, glyphs, stylesheet):
@@ -65,8 +73,9 @@ def render(colors, glyphs, stylesheet):
     if palette:
         raise ValueError(f"unnamed swatches: {sorted(palette)}")
 
-    source = f"https://github.com/{REPOSITORY}/blob/{RELEASE}/{EXPORT}"
-    data = {"source": source, "families": families}
+    repository = f"https://github.com/{REPOSITORY}"
+    source = f"{repository}/blob/{RELEASE}/{EXPORT}"
+    data = {"source": source, "repository": repository, "families": families}
     bindings = SITE | {f"syntax-{name}": f"syntax.{name}" for name in SYNTAX}
     css = ["/* Site-specific aliases for the pinned Headland stylesheet. */", ":root {"]
     for variable, role in bindings.items():
