@@ -6,7 +6,7 @@ Start with [AGENTS.md](../AGENTS.md) for editing constraints and
 
 ## Headland
 
-The palette page and shared CSS use a pinned Headland commit or release tag. To update them, update `RELEASE` and the corresponding input digests in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit `data/sage.json`, `assets/css/sage-release.css`, and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift.
+The palette page and shared CSS use a pinned Headland commit or release tag. To update them, update `RELEASE` and the corresponding input digests in `scripts/sync_sage_palette.py` and run `python3 scripts/sync_sage_palette.py`. Commit `data/sage.json`, `data/sage_review.json` (the measured syntax pairs and annotated examples), `assets/css/sage-release.css`, and `assets/css/sage-tokens.css`. Pull requests run the same command with `--check` to detect drift.
 
 The [coastal illustration and logo](https://github.com/lanej/headland/tree/main/brand/headland) follow the palette pin by default. Commit `assets/sage/` with the generated CSS and palette data. The wordmark uses outlines from [DM Sans](https://github.com/lanej/headland/blob/main/brand/headland/licenses/DM-Sans-OFL.txt).
 

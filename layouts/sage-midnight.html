@@ -27,7 +27,7 @@
       </a>
     {{ end }}
   </nav>
-  <p class="color-theme-guide"><a href="{{ "headland/code/" | relURL }}">Code samples</a> &nbsp;&middot;&nbsp; <a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="{{ hugo.Data.sage.source }}?raw=true">Get the palette</a></p>
+  <p class="color-theme-guide"><a href="{{ "headland/code/" | relURL }}">Code samples</a> &nbsp;&middot;&nbsp; <a href="{{ "headland/code/" | relURL }}#relationships">Relationship matrix</a> &nbsp;&middot;&nbsp; <a href="{{ $lookup }}">Token reference</a> &nbsp;&middot;&nbsp; <a href="{{ hugo.Data.sage.source }}?raw=true">Get the palette</a></p>
   {{ range hugo.Data.sage.families }}
     {{ $id := .name | urlize }}
     {{ $mark := .mark }}

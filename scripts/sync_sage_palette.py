@@ -12,15 +12,17 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/headland"
-RELEASE = "e1902444df5bc55fbb1a6f4a7e621fa841d1c359"
+RELEASE = "1fbccd5b2a3705e829a406dbe3793f6791af719a"
 BRAND_REVISION = RELEASE
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
+REVIEW = "design-system/generated/syntax-review.json"
 INPUT_DIGESTS = {
-    "design-system/generated/colors.json": "25fc9a58690f8d199ea99b867a1e75f3c8ac38601fbd464ca349881c86c42ddb",
-    "design-system/generated/sage-midnight.css": "caa68978f793f6325c13d29e440d73ef08e856444cf021f53c53630906722ea8",
-    "design-system/palette-glyphs.toml": "7ae5d92f8d7dcc5c9079a3592e95b73d95bdd47316a0c6b6d5bd97b3e68a904b",
+    "design-system/generated/syntax-review.json": "f2115d863390d54356a1576f13112acd3f1e8131f204745e45d36cfe993a5b41",
+    "design-system/generated/colors.json": "5178a689789aea0da73a841413d31843277d3273770fa9b5fcfb132c18959603",
+    "design-system/generated/sage-midnight.css": "379132caaffeba57724e3a98abc1373ef9d206ac9d5f5a805b851703e679b276",
+    "design-system/palette-glyphs.toml": "06ac54ec9a3081c19c5981c64031b21a0adbcd46070c34a5eb2d8524bf1e39a3",
     "brand/headland/artwork/northern-coast.webp": "8c7e619c4b39c83e0eeb02f85fc747ded0c17108f8a79d3c5c0b9f9b693b48f9",
     "brand/headland/artwork/readme-mobile.webp": "26971f2ca10b12ee5ec8c22558dda150f23941f75c274b0ed92a3f66ef6e0fbe",
     "brand/headland/artwork/social-preview.webp": "e1f0895e9561ed2dc5695e7d6763e7539d00fb3c30a2d5f92b5ef851e706e70e",
@@ -102,6 +104,7 @@ def main():
               tomllib.loads(read_export(GLYPHS, args.sage_midnight).decode()),
               read_export(STYLESHEET, args.sage_midnight).decode())
     outputs = {path: content.encode() for path, content in render(*inputs).items()}
+    outputs["data/sage_review.json"] = read_export(REVIEW, args.sage_midnight)
     assets = {"artwork/northern-coast.webp": "northern-coast.webp",
               "artwork/readme-mobile.webp": "readme-mobile.webp",
               "artwork/social-preview.webp": "social-preview.webp",

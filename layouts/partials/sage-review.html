@@ -1,0 +1,49 @@
+{{ $review := hugo.Data.sage_review }}
+<section id="compare" class="sage-gallery-group syntax-lab" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">One policy, three languages</h2>
+  <p>Trace the maximum attempt count from a parameter in Ash to a field in Cyan. The field keeps its color through declaration, initialization and access. Green links a function definition to its calls. Deep Green identifies imported calls and Cool Violet marks constants. Compare the Blue branch with a Copper return and a Blush panic or throw.</p>
+  {{ range $i, $group := slice "Retry policy" "Delivery" }}
+    <details class="lab-group" {{ if eq $i 0 }}open{{ end }}>
+      <summary>{{ if eq $i 0 }}RetryPolicy · limits, variants and interpolation{{ else }}Delivery · lifetimes, nested fields and error handling{{ end }}</summary>
+      <div class="lab-samples">
+        {{ range $lang := slice "Rust" "Go" "TypeScript" }}
+          <section>
+            <h3>{{ $lang }}</h3>
+            <pre tabindex="0" aria-label="{{ $lang }} · {{ $group }}"><code>
+              {{- range $line := index $review.samples $group $lang -}}
+                {{- range $token := $line -}}
+                  {{- $role := index $token 0 -}}
+                  <span data-ink="{{ $role }}" style="{{ printf "--ink:var(--sage-role-syntax-%s)" (replace $role "." "-") | safeCSS }}">{{ index $token 1 }}</span>
+                {{- end -}}{{ "\n" -}}
+              {{- end -}}
+            </code></pre>
+          </section>
+        {{ end }}
+      </div>
+    </details>
+  {{ end }}
+  <section id="relationships" class="sage-gallery-group" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">What would rule a color out?</h2>
+    <p>Start with the reading task. A variant and a Boolean value share Lavender. A named type and a primitive should look related, with enough difference to tell them apart. A Boolean and a branch need a clear separation.</p>
+    <p>Each row measures straight-line distance in OKLab. “Same” requires identical colors. A range includes both ends. A minimum has no upper limit. Headland tests the full values before rounding. These design targets cannot predict what every reader will see.</p>
+    <p>Flint comments must stay at least 0.100 from fields, parameters, locals, constants and local and imported functions. Cyan measures 0.1100. The two greens must stay 0.030–0.080 apart so calls look related.</p>
+    <p>All {{ len $review.rows }} relationships meet their targets.</p>
+    <div class="lab-table" tabindex="0" role="region" aria-label="Measured syntax distances">
+      <table>
+        <thead><tr><th scope="col">Pair</th><th scope="col">Target</th><th scope="col">Measured</th></tr></thead>
+        <tbody>
+          {{ range $review.rows }}
+            <tr>
+              <th scope="row">{{ range $name := slice .from .to }}<span style="{{ printf "--ink:var(--sage-role-%s)" (replace $name "." "-") | safeCSS }}">{{ strings.TrimPrefix "syntax." $name }}</span>{{ end }}</th>
+              <td>{{ .target }}</td>
+              <td class="lab-pass">✓ {{ printf "%.4f" .oklab_distance }}</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <h3>Readability against the background</h3>
+    <p>Every syntax foreground must reach 4.5∶1 against each surface. The lowest ratios across the chosen roles are {{ $review.contrast.Midnight }}∶1 on Midnight, {{ $review.contrast.Pine }}∶1 on Pine and {{ $review.contrast.Spruce }}∶1 on Spruce. This check uses relative luminance, independently of the distances above.</p>
+    <p>The build also rejects undeclared color sharing, assignments that drift from their swatches and Deep companions that leave their specified family. <a href="{{ replace hugo.Data.sage.source "generated/colors.json" "semantic-matrix.toml" }}">Read the rules</a> · <a href="{{ replace hugo.Data.sage.source "colors.json" "syntax-review.json" }}">Inspect the measurements</a></p>
+  </section>
+</section>

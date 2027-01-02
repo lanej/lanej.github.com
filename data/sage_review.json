@@ -1,0 +1,6111 @@
+{
+  "rows": [
+    {
+      "id": "type-to-variant",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.type",
+      "to": "syntax.variant",
+      "from_color": "#B7BDE3",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.02,
+      "maximum_oklab": 0.06,
+      "oklab_distance": 0.031,
+      "supported": true,
+      "target": "0.020–0.060"
+    },
+    {
+      "id": "function-to-import",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.function",
+      "to": "syntax.function.imported",
+      "from_color": "#6AB774",
+      "to_color": "#14B05C",
+      "minimum_oklab": 0.03,
+      "maximum_oklab": 0.08,
+      "oklab_distance": 0.0679,
+      "supported": true,
+      "target": "0.030–0.080"
+    },
+    {
+      "id": "module-vs-imported-function",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.module",
+      "to": "syntax.function.imported",
+      "from_color": "#8EA3BB",
+      "to_color": "#14B05C",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1873,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "constant-vs-variable",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.constant",
+      "to": "syntax.variable",
+      "from_color": "#A491C8",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.2225,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "constant-vs-type",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.constant",
+      "to": "syntax.type",
+      "from_color": "#A491C8",
+      "to_color": "#B7BDE3",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1191,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "constant-vs-variant",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.constant",
+      "to": "syntax.variant",
+      "from_color": "#A491C8",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1013,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "true-vs-false",
+      "axis": "value",
+      "kind": "alias",
+      "from": "syntax.boolean.true",
+      "to": "syntax.boolean.false",
+      "from_color": "#C4B2D9",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "true-vs-null",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.boolean.true",
+      "to": "syntax.null",
+      "from_color": "#C4B2D9",
+      "to_color": "#8FB9A8",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1096,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "false-vs-null",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.boolean.false",
+      "to": "syntax.null",
+      "from_color": "#C4B2D9",
+      "to_color": "#8FB9A8",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1096,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "syntax-keyword-to-exit",
+      "axis": "flow",
+      "kind": "effect",
+      "from": "syntax.keyword",
+      "to": "syntax.exit",
+      "from_color": "#ACC8B7",
+      "to_color": "#DDA783",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.104,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "number-vs-exit",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.number",
+      "to": "syntax.exit",
+      "from_color": "#52B096",
+      "to_color": "#DDA783",
+      "minimum_oklab": 0.07,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1716,
+      "supported": true,
+      "target": "≥ 0.070"
+    },
+    {
+      "id": "keyword-to-branch",
+      "axis": "flow",
+      "kind": "effect",
+      "from": "syntax.keyword",
+      "to": "syntax.branch",
+      "from_color": "#ACC8B7",
+      "to_color": "#95B5D3",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.12,
+      "oklab_distance": 0.0817,
+      "supported": true,
+      "target": "0.060–0.120"
+    },
+    {
+      "id": "callable-to-abort",
+      "axis": "flow",
+      "kind": "effect",
+      "from": "syntax.function",
+      "to": "syntax.abort",
+      "from_color": "#6AB774",
+      "to_color": "#D89DAE",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1944,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "abort-vs-branch",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.abort",
+      "to": "syntax.branch",
+      "from_color": "#D89DAE",
+      "to_color": "#95B5D3",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1082,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "binding-to-field",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.variable",
+      "to": "syntax.member",
+      "from_color": "#D7DFD9",
+      "to_color": "#8CC5CC",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.16,
+      "oklab_distance": 0.1214,
+      "supported": true,
+      "target": "0.060–0.160"
+    },
+    {
+      "id": "callable-to-annotation",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.function",
+      "to": "syntax.annotation",
+      "from_color": "#6AB774",
+      "to_color": "#6AB774",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "string-to-symbol",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.string",
+      "to": "syntax.symbol",
+      "from_color": "#97BF64",
+      "to_color": "#97BF64",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "escape-to-interpolation",
+      "axis": "flow",
+      "kind": "alias",
+      "from": "syntax.escape",
+      "to": "syntax.interpolation",
+      "from_color": "#E8C88B",
+      "to_color": "#E8C88B",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "type-to-lifetime",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.type",
+      "to": "syntax.lifetime",
+      "from_color": "#B7BDE3",
+      "to_color": "#8EA3BB",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.12,
+      "oklab_distance": 0.1019,
+      "supported": true,
+      "target": "0.060–0.120"
+    },
+    {
+      "id": "member-to-variable-reference",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.member",
+      "to": "syntax.variable.reference",
+      "from_color": "#8CC5CC",
+      "to_color": "#8CC5CC",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "variable-to-operator",
+      "axis": "flow",
+      "kind": "alias",
+      "from": "syntax.variable",
+      "to": "syntax.operator",
+      "from_color": "#D7DFD9",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "variable-to-special",
+      "axis": "flow",
+      "kind": "alias",
+      "from": "syntax.variable",
+      "to": "syntax.special",
+      "from_color": "#D7DFD9",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "keyword-to-receiver",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.keyword",
+      "to": "syntax.receiver",
+      "from_color": "#ACC8B7",
+      "to_color": "#ACC8B7",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "keyword-to-section",
+      "axis": "flow",
+      "kind": "alias",
+      "from": "syntax.keyword",
+      "to": "syntax.section",
+      "from_color": "#ACC8B7",
+      "to_color": "#ACC8B7",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "branch-to-boolean-true",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.branch",
+      "to": "syntax.boolean.true",
+      "from_color": "#95B5D3",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0643,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "variable-vs-receiver",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.variable",
+      "to": "syntax.receiver",
+      "from_color": "#D7DFD9",
+      "to_color": "#ACC8B7",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0927,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "variable-vs-function",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.variable",
+      "to": "syntax.function",
+      "from_color": "#D7DFD9",
+      "to_color": "#6AB774",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.2148,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "type-vs-function",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.type",
+      "to": "syntax.function",
+      "from_color": "#B7BDE3",
+      "to_color": "#6AB774",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1889,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "exit-vs-abort",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.exit",
+      "to": "syntax.abort",
+      "from_color": "#DDA783",
+      "to_color": "#D89DAE",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.12,
+      "oklab_distance": 0.0723,
+      "supported": true,
+      "target": "0.060–0.120"
+    },
+    {
+      "id": "exit-vs-branch",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.exit",
+      "to": "syntax.branch",
+      "from_color": "#DDA783",
+      "to_color": "#95B5D3",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1358,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "constant-vs-boolean-true",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.constant",
+      "to": "syntax.boolean.true",
+      "from_color": "#A491C8",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1013,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "string-vs-interpolation",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.string",
+      "to": "syntax.interpolation",
+      "from_color": "#97BF64",
+      "to_color": "#E8C88B",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1287,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "type-to-primitive",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.type",
+      "to": "syntax.primitive",
+      "from_color": "#B7BDE3",
+      "to_color": "#A4A5EB",
+      "minimum_oklab": 0.04,
+      "maximum_oklab": 0.09,
+      "oklab_distance": 0.0752,
+      "supported": true,
+      "target": "0.040–0.090"
+    },
+    {
+      "id": "primitive-to-lifetime",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.primitive",
+      "to": "syntax.lifetime",
+      "from_color": "#A4A5EB",
+      "to_color": "#8EA3BB",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.12,
+      "oklab_distance": 0.0786,
+      "supported": true,
+      "target": "0.060–0.120"
+    },
+    {
+      "id": "variable-to-type",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.variable",
+      "to": "syntax.type",
+      "from_color": "#D7DFD9",
+      "to_color": "#B7BDE3",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1086,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "variable-to-parameter",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.variable",
+      "to": "syntax.parameter",
+      "from_color": "#D7DFD9",
+      "to_color": "#B2BDB5",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": 0.16,
+      "oklab_distance": 0.1085,
+      "supported": true,
+      "target": "0.060–0.160"
+    },
+    {
+      "id": "field-to-parameter",
+      "axis": "identity",
+      "kind": "refinement",
+      "from": "syntax.member",
+      "to": "syntax.parameter",
+      "from_color": "#8CC5CC",
+      "to_color": "#B2BDB5",
+      "minimum_oklab": 0.04,
+      "maximum_oklab": 0.1,
+      "oklab_distance": 0.0509,
+      "supported": true,
+      "target": "0.040–0.100"
+    },
+    {
+      "id": "null-to-variable",
+      "axis": "identity",
+      "kind": "distinction",
+      "from": "syntax.null",
+      "to": "syntax.variable",
+      "from_color": "#8FB9A8",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": 0.08,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1508,
+      "supported": true,
+      "target": "≥ 0.080"
+    },
+    {
+      "id": "variant-to-boolean",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.variant",
+      "to": "syntax.boolean.true",
+      "from_color": "#C4B2D9",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "module-to-lifetime",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.module",
+      "to": "syntax.lifetime",
+      "from_color": "#8EA3BB",
+      "to_color": "#8EA3BB",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
+    },
+    {
+      "id": "true-to-string",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.boolean.true",
+      "to": "syntax.string",
+      "from_color": "#C4B2D9",
+      "to_color": "#97BF64",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1885,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "true-to-primitive",
+      "axis": "value",
+      "kind": "refinement",
+      "from": "syntax.boolean.true",
+      "to": "syntax.primitive",
+      "from_color": "#C4B2D9",
+      "to_color": "#A4A5EB",
+      "minimum_oklab": 0.0,
+      "maximum_oklab": 0.08,
+      "oklab_distance": 0.0683,
+      "supported": true,
+      "target": "0.000–0.080"
+    },
+    {
+      "id": "branch-to-boolean-false",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.branch",
+      "to": "syntax.boolean.false",
+      "from_color": "#95B5D3",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0643,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "false-to-string",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.boolean.false",
+      "to": "syntax.string",
+      "from_color": "#C4B2D9",
+      "to_color": "#97BF64",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1885,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "false-to-primitive",
+      "axis": "value",
+      "kind": "refinement",
+      "from": "syntax.boolean.false",
+      "to": "syntax.primitive",
+      "from_color": "#C4B2D9",
+      "to_color": "#A4A5EB",
+      "minimum_oklab": 0.0,
+      "maximum_oklab": 0.08,
+      "oklab_distance": 0.0683,
+      "supported": true,
+      "target": "0.000–0.080"
+    },
+    {
+      "id": "comment-vs-member",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.member",
+      "from_color": "#909F95",
+      "to_color": "#8CC5CC",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.11,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "comment-vs-parameter",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.parameter",
+      "from_color": "#909F95",
+      "to_color": "#B2BDB5",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "comment-vs-variable",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.variable",
+      "from_color": "#909F95",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.2085,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "comment-vs-constant",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.constant",
+      "from_color": "#909F95",
+      "to_color": "#A491C8",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1009,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "comment-vs-function",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.function",
+      "from_color": "#909F95",
+      "to_color": "#6AB774",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1044,
+      "supported": true,
+      "target": "≥ 0.100"
+    },
+    {
+      "id": "comment-vs-function-imported",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.function.imported",
+      "from_color": "#909F95",
+      "to_color": "#14B05C",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1498,
+      "supported": true,
+      "target": "≥ 0.100"
+    }
+  ],
+  "samples": {
+    "Retry policy": {
+      "Rust": [
+        [
+          [
+            "keyword",
+            "use"
+          ],
+          [
+            "variable",
+            " std::cmp::"
+          ],
+          [
+            "function.imported",
+            "min"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "BASE_DELAY_MS"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u32"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "number",
+            "2000"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "enum"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "variant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "struct"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "max_attempts"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u8"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "delay_ms"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u32"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "enabled"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "bool"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "fn"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u32"
+          ],
+          [
+            "variable",
+            ") -> "
+          ],
+          [
+            "primitive",
+            "u32"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "function.imported",
+            "min"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            " * "
+          ],
+          [
+            "number",
+            "2"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "number",
+            "60_000"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "fn"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "delay"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u8"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "u8"
+          ],
+          [
+            "variable",
+            ") -> "
+          ],
+          [
+            "type",
+            "Option"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "primitive",
+            "u32"
+          ],
+          [
+            "variable",
+            "> {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "keyword",
+            "let"
+          ],
+          [
+            "variable",
+            " policy = "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "max_attempts"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "delay_ms"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "constant",
+            "BASE_DELAY_MS"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "::"
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "enabled"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    };"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            " == "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "abort",
+            "panic!"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"invalid limit: "
+          ],
+          [
+            "interpolation",
+            "{"
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            "\""
+          ],
+          [
+            "variable",
+            ");"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "comment",
+            "// Stop once the budget is spent."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " !policy."
+          ],
+          [
+            "member",
+            "enabled"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        || "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            " >= policy."
+          ],
+          [
+            "member",
+            "max_attempts"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "variant",
+            "None"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "keyword",
+            "let"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "mut"
+          ],
+          [
+            "variable",
+            " ms = policy."
+          ],
+          [
+            "member",
+            "delay_ms"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "match"
+          ],
+          [
+            "variable",
+            " policy."
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "::"
+          ],
+          [
+            "variant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            " => {}"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "::"
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            " => {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            "
+          ],
+          [
+            "branch",
+            "for"
+          ],
+          [
+            "variable",
+            " _ "
+          ],
+          [
+            "keyword",
+            "in"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            ".."
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "                ms = "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "(ms);"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "function.imported",
+            "println!"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "string",
+            "\"retry "
+          ],
+          [
+            "interpolation",
+            "{"
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            " in "
+          ],
+          [
+            "interpolation",
+            "{"
+          ],
+          [
+            "variable",
+            "ms"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            " ms\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    );"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "variant",
+            "Some"
+          ],
+          [
+            "variable",
+            "(ms)"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ],
+      "Go": [
+        [
+          [
+            "keyword",
+            "package"
+          ],
+          [
+            "variable",
+            " retry"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "import"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "string",
+            "\"fmt\""
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "baseDelayMS"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "number",
+            "2000"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "type"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "primitive",
+            "string"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " ("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "constant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "string",
+            "\"fixed\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "constant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "string",
+            "\"exponential\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "type"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "struct"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "MaxAttempts"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "primitive",
+            "int"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "DelayMS"
+          ],
+          [
+            "variable",
+            "     "
+          ],
+          [
+            "primitive",
+            "int"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "Mode"
+          ],
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "Enabled"
+          ],
+          [
+            "variable",
+            "     "
+          ],
+          [
+            "primitive",
+            "bool"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "func"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "primitive",
+            "int"
+          ],
+          [
+            "variable",
+            ") "
+          ],
+          [
+            "primitive",
+            "int"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "min"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            " * "
+          ],
+          [
+            "number",
+            "2"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "number",
+            "60_000"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "func"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "delay"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "primitive",
+            "int"
+          ],
+          [
+            "variable",
+            ") ("
+          ],
+          [
+            "primitive",
+            "int"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "primitive",
+            "bool"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    policy := "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            "{"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "MaxAttempts"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "DelayMS"
+          ],
+          [
+            "variable",
+            ":     "
+          ],
+          [
+            "constant",
+            "baseDelayMS"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "Mode"
+          ],
+          [
+            "variable",
+            ":        "
+          ],
+          [
+            "constant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "Enabled"
+          ],
+          [
+            "variable",
+            ":     "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            " <= "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "abort",
+            "panic"
+          ],
+          [
+            "variable",
+            "(fmt."
+          ],
+          [
+            "function.imported",
+            "Sprintf"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            "
+          ],
+          [
+            "string",
+            "\"invalid limit: "
+          ],
+          [
+            "interpolation",
+            "%d"
+          ],
+          [
+            "string",
+            "\""
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        ))"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "comment",
+            "// Stop once the budget is spent."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " !policy."
+          ],
+          [
+            "member",
+            "Enabled"
+          ],
+          [
+            "variable",
+            " ||"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            " >= policy."
+          ],
+          [
+            "member",
+            "MaxAttempts"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "boolean.false",
+            "false"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    ms := policy."
+          ],
+          [
+            "member",
+            "DelayMS"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "switch"
+          ],
+          [
+            "variable",
+            " policy."
+          ],
+          [
+            "member",
+            "Mode"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "case"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            ":"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "case"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ":"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "branch",
+            "for"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "range"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            ms = "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "(ms)"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    fmt."
+          ],
+          [
+            "function.imported",
+            "Printf"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "string",
+            "\"retry "
+          ],
+          [
+            "interpolation",
+            "%d"
+          ],
+          [
+            "string",
+            " in "
+          ],
+          [
+            "interpolation",
+            "%d"
+          ],
+          [
+            "string",
+            " ms"
+          ],
+          [
+            "interpolation",
+            "\\n"
+          ],
+          [
+            "string",
+            "\""
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            ", ms,"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    )"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " ms, "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ],
+      "TypeScript": [
+        [
+          [
+            "keyword",
+            "import"
+          ],
+          [
+            "variable",
+            " { "
+          ],
+          [
+            "function.imported",
+            "log"
+          ],
+          [
+            "variable",
+            " } "
+          ],
+          [
+            "keyword",
+            "from"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "string",
+            "\"node:console\""
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "BASE_DELAY_MS"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "number",
+            "2000"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "enum"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "variant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "string",
+            "\"fixed\""
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "string",
+            "\"exponential\""
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "interface"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "maxAttempts"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "delayMs"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "enabled"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "boolean"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "function"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "module",
+            "Math"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "min"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "ms"
+          ],
+          [
+            "variable",
+            " * "
+          ],
+          [
+            "number",
+            "2"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "number",
+            "60_000"
+          ],
+          [
+            "variable",
+            ");"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "function"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "delay"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "): "
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            " | "
+          ],
+          [
+            "null",
+            "null"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " policy: "
+          ],
+          [
+            "type",
+            "RetryPolicy"
+          ],
+          [
+            "variable",
+            " = {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "maxAttempts"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "delayMs"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "constant",
+            "BASE_DELAY_MS"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "enabled"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  };"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " ("
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "variable",
+            " <= "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "abort",
+            "throw"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "new"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Error"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "string",
+            "`invalid limit: "
+          ],
+          [
+            "interpolation",
+            "${"
+          ],
+          [
+            "parameter",
+            "limit"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            "`"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    );"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "comment",
+            "// Stop once the budget is spent."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " (!policy."
+          ],
+          [
+            "member",
+            "enabled"
+          ],
+          [
+            "variable",
+            " ||"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            " >= policy."
+          ],
+          [
+            "member",
+            "maxAttempts"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "null",
+            "null"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "keyword",
+            "let"
+          ],
+          [
+            "variable",
+            " ms = policy."
+          ],
+          [
+            "member",
+            "delayMs"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "branch",
+            "switch"
+          ],
+          [
+            "variable",
+            " (policy."
+          ],
+          [
+            "member",
+            "mode"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "case"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "variant",
+            "Fixed"
+          ],
+          [
+            "variable",
+            ":"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "branch",
+            "break"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "case"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "RetryMode"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "variant",
+            "Exponential"
+          ],
+          [
+            "variable",
+            ":"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "branch",
+            "for"
+          ],
+          [
+            "variable",
+            " ("
+          ],
+          [
+            "keyword",
+            "let"
+          ],
+          [
+            "variable",
+            " i = "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            "; i < "
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "variable",
+            "; i++) {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        ms = "
+          ],
+          [
+            "function",
+            "backoff"
+          ],
+          [
+            "variable",
+            "(ms);"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "branch",
+            "break"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "function.imported",
+            "log"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "string",
+            "`retry "
+          ],
+          [
+            "interpolation",
+            "${"
+          ],
+          [
+            "parameter",
+            "tries"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            " in "
+          ],
+          [
+            "interpolation",
+            "${"
+          ],
+          [
+            "variable",
+            "ms"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            " ms`"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  );"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " ms;"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ]
+    },
+    "Delivery": {
+      "Rust": [
+        [
+          [
+            "keyword",
+            "use"
+          ],
+          [
+            "variable",
+            " std::io;"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "struct"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Shipment"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "id"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "String"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "bool"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "needs_review"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "bool"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "trait"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Store"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "keyword",
+            "fn"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "load"
+          ],
+          [
+            "variable",
+            "(&"
+          ],
+          [
+            "receiver",
+            "self"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "id"
+          ],
+          [
+            "variable",
+            ": &"
+          ],
+          [
+            "primitive",
+            "str"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        -> io::"
+          ],
+          [
+            "type",
+            "Result"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "type",
+            "Shipment"
+          ],
+          [
+            "variable",
+            ">;"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "keyword",
+            "fn"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "save"
+          ],
+          [
+            "variable",
+            "(&"
+          ],
+          [
+            "receiver",
+            "self"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "item"
+          ],
+          [
+            "variable",
+            ": &"
+          ],
+          [
+            "type",
+            "Shipment"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        -> io::"
+          ],
+          [
+            "type",
+            "Result"
+          ],
+          [
+            "variable",
+            "<()>;"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "struct"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Tracker"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "lifetime",
+            "'a"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "type",
+            "S"
+          ],
+          [
+            "variable",
+            "> {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "store"
+          ],
+          [
+            "variable",
+            ": &"
+          ],
+          [
+            "lifetime",
+            "'a"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "S"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "impl"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "lifetime",
+            "'a"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "type",
+            "S"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "type",
+            "Store"
+          ],
+          [
+            "variable",
+            "> "
+          ],
+          [
+            "type",
+            "Tracker"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "lifetime",
+            "'a"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "type",
+            "S"
+          ],
+          [
+            "variable",
+            "> {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "comment",
+            "/// Record delivery once. A duplicate"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "comment",
+            "/// scan must preserve review flags."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "keyword",
+            "fn"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "deliver"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        &"
+          ],
+          [
+            "receiver",
+            "self"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "parameter",
+            "id"
+          ],
+          [
+            "variable",
+            ": &"
+          ],
+          [
+            "primitive",
+            "str"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    ) -> io::"
+          ],
+          [
+            "type",
+            "Result"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "primitive",
+            "bool"
+          ],
+          [
+            "variable",
+            "> {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "keyword",
+            "let"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "mut"
+          ],
+          [
+            "variable",
+            " item = "
+          ],
+          [
+            "receiver",
+            "self"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "store"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            ."
+          ],
+          [
+            "function",
+            "load"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "id"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "trim"
+          ],
+          [
+            "variable",
+            "())"
+          ],
+          [
+            "exit",
+            "?"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " item."
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "variant",
+            "Ok"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "boolean.false",
+            "false"
+          ],
+          [
+            "variable",
+            ");"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "comment",
+            "// Save before reporting success."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        item."
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        item."
+          ],
+          [
+            "member",
+            "needs_review"
+          ],
+          [
+            "variable",
+            " = "
+          ],
+          [
+            "boolean.false",
+            "false"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "receiver",
+            "self"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "store"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "save"
+          ],
+          [
+            "variable",
+            "(&item)"
+          ],
+          [
+            "exit",
+            "?"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "function.imported",
+            "println!"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            "
+          ],
+          [
+            "string",
+            "\"delivered "
+          ],
+          [
+            "interpolation",
+            "{}"
+          ],
+          [
+            "string",
+            "\""
+          ],
+          [
+            "variable",
+            ", item."
+          ],
+          [
+            "member",
+            "id"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        );"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "variant",
+            "Ok"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ],
+      "Go": [
+        [
+          [
+            "keyword",
+            "package"
+          ],
+          [
+            "variable",
+            " tracking"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "import"
+          ],
+          [
+            "variable",
+            " ("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "string",
+            "\"context\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "string",
+            "\"errors\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "string",
+            "\"net/http\""
+          ]
+        ],
+        [
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "var"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "constant",
+            "ErrMissing"
+          ],
+          [
+            "variable",
+            " = errors."
+          ],
+          [
+            "function.imported",
+            "New"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"missing\""
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "type"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Store"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "interface"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "function",
+            "Deliver"
+          ],
+          [
+            "variable",
+            "(context."
+          ],
+          [
+            "type",
+            "Context"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "primitive",
+            "string"
+          ],
+          [
+            "variable",
+            ") "
+          ],
+          [
+            "primitive",
+            "error"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "type"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Handler"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "struct"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "Store"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Store"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "Audit"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "primitive",
+            "bool"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "comment",
+            "// ServeHTTP records a delivery scan."
+          ]
+        ],
+        [
+          [
+            "comment",
+            "// Repeated scans also return 204."
+          ]
+        ],
+        [
+          [
+            "keyword",
+            "func"
+          ],
+          [
+            "variable",
+            " ("
+          ],
+          [
+            "parameter",
+            "h"
+          ],
+          [
+            "variable",
+            " *"
+          ],
+          [
+            "type",
+            "Handler"
+          ],
+          [
+            "variable",
+            ") "
+          ],
+          [
+            "function",
+            "ServeHTTP"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "parameter",
+            "w"
+          ],
+          [
+            "variable",
+            " http."
+          ],
+          [
+            "type",
+            "ResponseWriter"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "parameter",
+            "r"
+          ],
+          [
+            "variable",
+            " *http."
+          ],
+          [
+            "type",
+            "Request"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    id := "
+          ],
+          [
+            "parameter",
+            "r"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "PathValue"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"id\""
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    err := "
+          ],
+          [
+            "parameter",
+            "h"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "Store"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "Deliver"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "parameter",
+            "r"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "Context"
+          ],
+          [
+            "variable",
+            "(), id,"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    )"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " err != "
+          ],
+          [
+            "null",
+            "nil"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " errors."
+          ],
+          [
+            "function.imported",
+            "Is"
+          ],
+          [
+            "variable",
+            "(err, "
+          ],
+          [
+            "constant",
+            "ErrMissing"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            http."
+          ],
+          [
+            "function.imported",
+            "NotFound"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "w"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "r"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "            "
+          ],
+          [
+            "exit",
+            "return"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        http."
+          ],
+          [
+            "function.imported",
+            "Error"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "w"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "string",
+            "\"try again\""
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "number",
+            "503"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "exit",
+            "return"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "parameter",
+            "h"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "Audit"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "parameter",
+            "w"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "Header"
+          ],
+          [
+            "variable",
+            "()."
+          ],
+          [
+            "function",
+            "Set"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"X-Scan\""
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "string",
+            "\"ok\""
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "parameter",
+            "w"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "WriteHeader"
+          ],
+          [
+            "variable",
+            "(http."
+          ],
+          [
+            "constant",
+            "StatusNoContent"
+          ],
+          [
+            "variable",
+            ")"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ],
+        [],
+        [
+          [
+            "keyword",
+            "func"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "routes"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "parameter",
+            "db"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Store"
+          ],
+          [
+            "variable",
+            ") *http."
+          ],
+          [
+            "type",
+            "ServeMux"
+          ],
+          [
+            "variable",
+            " {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    mux := http."
+          ],
+          [
+            "function.imported",
+            "NewServeMux"
+          ],
+          [
+            "variable",
+            "()"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    live := &"
+          ],
+          [
+            "type",
+            "Handler"
+          ],
+          [
+            "variable",
+            "{"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "Store"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "db"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "member",
+            "Audit"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    quiet := &"
+          ],
+          [
+            "type",
+            "Handler"
+          ],
+          [
+            "variable",
+            "{"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "Store"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "db"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "member",
+            "Audit"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.false",
+            "false"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    mux."
+          ],
+          [
+            "function",
+            "Handle"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"POST /scan/{id}\""
+          ],
+          [
+            "variable",
+            ", live)"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    mux."
+          ],
+          [
+            "function",
+            "Handle"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"POST /quiet/{id}\""
+          ],
+          [
+            "variable",
+            ", quiet)"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " mux"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ],
+      "TypeScript": [
+        [
+          [
+            "keyword",
+            "type"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Scan"
+          ],
+          [
+            "variable",
+            " = {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "id"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "string"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "primitive",
+            "boolean"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "member",
+            "meta"
+          ],
+          [
+            "variable",
+            "?: {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "review"
+          ],
+          [
+            "variable",
+            "?: "
+          ],
+          [
+            "primitive",
+            "boolean"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "tags"
+          ],
+          [
+            "variable",
+            "?: "
+          ],
+          [
+            "primitive",
+            "string"
+          ],
+          [
+            "variable",
+            "[];"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  };"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "};"
+          ]
+        ],
+        [],
+        [
+          [
+            "comment",
+            "/** Submit only unambiguous scans."
+          ]
+        ],
+        [
+          [
+            "comment",
+            " * Keep the review queue untouched."
+          ]
+        ],
+        [
+          [
+            "comment",
+            " */"
+          ]
+        ],
+        [
+          [
+            "keyword",
+            "async"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "function"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function",
+            "submit"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "parameter",
+            "scans"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "keyword",
+            "readonly"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Scan"
+          ],
+          [
+            "variable",
+            "[],"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "parameter",
+            "signal"
+          ],
+          [
+            "variable",
+            "?: "
+          ],
+          [
+            "type",
+            "AbortSignal"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "): "
+          ],
+          [
+            "type",
+            "Promise"
+          ],
+          [
+            "variable",
+            "<"
+          ],
+          [
+            "primitive",
+            "number"
+          ],
+          [
+            "variable",
+            "> {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " batch = "
+          ],
+          [
+            "parameter",
+            "scans"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    ."
+          ],
+          [
+            "function",
+            "filter"
+          ],
+          [
+            "variable",
+            "(("
+          ],
+          [
+            "parameter",
+            "scan"
+          ],
+          [
+            "variable",
+            ") =>"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      !"
+          ],
+          [
+            "parameter",
+            "scan"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            " &&"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "parameter",
+            "scan"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "member",
+            "meta"
+          ],
+          [
+            "variable",
+            "?."
+          ],
+          [
+            "member",
+            "review"
+          ],
+          [
+            "variable",
+            " !== "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    )"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    ."
+          ],
+          [
+            "function",
+            "map"
+          ],
+          [
+            "variable",
+            "(({ "
+          ],
+          [
+            "parameter",
+            "id"
+          ],
+          [
+            "variable",
+            ", "
+          ],
+          [
+            "parameter",
+            "meta"
+          ],
+          [
+            "variable",
+            " }) => ({"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "member",
+            "id"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "id"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "member",
+            "delivered"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.true",
+            "true"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "member",
+            "meta"
+          ],
+          [
+            "variable",
+            ": {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "review"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "boolean.false",
+            "false"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "        "
+          ],
+          [
+            "member",
+            "tags"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "meta"
+          ],
+          [
+            "variable",
+            "?."
+          ],
+          [
+            "member",
+            "tags"
+          ],
+          [
+            "variable",
+            " ?? [],"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      },"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    }));"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " (!batch."
+          ],
+          [
+            "member",
+            "length"
+          ],
+          [
+            "variable",
+            ") "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "number",
+            "0"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "comment",
+            "// Send a single batch per request."
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "keyword",
+            "const"
+          ],
+          [
+            "variable",
+            " res = "
+          ],
+          [
+            "keyword",
+            "await"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "function.imported",
+            "fetch"
+          ],
+          [
+            "variable",
+            "("
+          ],
+          [
+            "string",
+            "\"/scans\""
+          ],
+          [
+            "variable",
+            ", {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "method"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "string",
+            "\"POST\""
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "headers"
+          ],
+          [
+            "variable",
+            ": {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "member",
+            "\"Content-Type\""
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "string",
+            "\"application/json\""
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    },"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "body"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "module",
+            "JSON"
+          ],
+          [
+            "variable",
+            "."
+          ],
+          [
+            "function",
+            "stringify"
+          ],
+          [
+            "variable",
+            "(batch),"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "member",
+            "signal"
+          ],
+          [
+            "variable",
+            ": "
+          ],
+          [
+            "parameter",
+            "signal"
+          ],
+          [
+            "variable",
+            ","
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  });"
+          ]
+        ],
+        [],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "branch",
+            "if"
+          ],
+          [
+            "variable",
+            " (!res."
+          ],
+          [
+            "member",
+            "ok"
+          ],
+          [
+            "variable",
+            ") {"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    "
+          ],
+          [
+            "abort",
+            "throw"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "keyword",
+            "new"
+          ],
+          [
+            "variable",
+            " "
+          ],
+          [
+            "type",
+            "Error"
+          ],
+          [
+            "variable",
+            "("
+          ]
+        ],
+        [
+          [
+            "variable",
+            "      "
+          ],
+          [
+            "string",
+            "`Scan failed: "
+          ],
+          [
+            "interpolation",
+            "${"
+          ],
+          [
+            "variable",
+            "res."
+          ],
+          [
+            "member",
+            "status"
+          ],
+          [
+            "interpolation",
+            "}"
+          ],
+          [
+            "string",
+            "`"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "    );"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  }"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "  "
+          ],
+          [
+            "exit",
+            "return"
+          ],
+          [
+            "variable",
+            " batch."
+          ],
+          [
+            "member",
+            "length"
+          ],
+          [
+            "variable",
+            ";"
+          ]
+        ],
+        [
+          [
+            "variable",
+            "}"
+          ]
+        ]
+      ]
+    }
+  },
+  "contrast": {
+    "Midnight": "6.52",
+    "Pine": "5.71",
+    "Spruce": "4.54"
+  }
+}
