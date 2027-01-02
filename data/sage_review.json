@@ -207,24 +207,24 @@
       "kind": "refinement",
       "from": "syntax.function",
       "to": "syntax.function.imported",
-      "from_color": "#8CC5CC",
-      "to_color": "#44B9CC",
+      "from_color": "#6AB774",
+      "to_color": "#14B05C",
       "minimum_oklab": 0.03,
       "maximum_oklab": 0.08,
-      "oklab_distance": 0.0748,
+      "oklab_distance": 0.0679,
       "supported": true,
       "target": "0.030–0.080",
       "scores": [
         {
-          "value": "0.0748",
+          "value": "0.0679",
           "result": "pass"
         },
         {
-          "value": "0.0748",
+          "value": "0.0679",
           "result": "pass"
         },
         {
-          "value": "0.0748",
+          "value": "0.0679",
           "result": "pass"
         }
       ]
@@ -236,23 +236,23 @@
       "from": "syntax.module",
       "to": "syntax.function.imported",
       "from_color": "#8EA3BB",
-      "to_color": "#44B9CC",
+      "to_color": "#14B05C",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.082,
+      "oklab_distance": 0.1873,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.0820",
+          "value": "0.1873",
           "result": "pass"
         },
         {
-          "value": "0.0820",
+          "value": "0.1873",
           "result": "pass"
         },
         {
-          "value": "0.0820",
+          "value": "0.1873",
           "result": "pass"
         }
       ]
@@ -263,24 +263,24 @@
       "kind": "distinction",
       "from": "syntax.constant",
       "to": "syntax.variable",
-      "from_color": "#6FA3DC",
+      "from_color": "#A491C8",
       "to_color": "#D7DFD9",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.2197,
+      "oklab_distance": 0.2225,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.2197",
+          "value": "0.2225",
           "result": "pass"
         },
         {
-          "value": "0.2197",
+          "value": "0.2225",
           "result": "pass"
         },
         {
-          "value": "0.2197",
+          "value": "0.2225",
           "result": "pass"
         }
       ]
@@ -291,24 +291,24 @@
       "kind": "distinction",
       "from": "syntax.constant",
       "to": "syntax.type",
-      "from_color": "#6FA3DC",
+      "from_color": "#A491C8",
       "to_color": "#B7BDE3",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.1194,
+      "oklab_distance": 0.1191,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.1194",
+          "value": "0.1191",
           "result": "pass"
         },
         {
-          "value": "0.1194",
+          "value": "0.1191",
           "result": "pass"
         },
         {
-          "value": "0.1194",
+          "value": "0.1191",
           "result": "pass"
         }
       ]
@@ -319,24 +319,24 @@
       "kind": "distinction",
       "from": "syntax.constant",
       "to": "syntax.variant",
-      "from_color": "#6FA3DC",
+      "from_color": "#A491C8",
       "to_color": "#C4B2D9",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.1215,
+      "oklab_distance": 0.1013,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.1215",
+          "value": "0.1013",
           "result": "pass"
         },
         {
-          "value": "0.1215",
+          "value": "0.1013",
           "result": "pass"
         },
         {
-          "value": "0.1215",
+          "value": "0.1013",
           "result": "pass"
         }
       ]
@@ -487,24 +487,24 @@
       "kind": "effect",
       "from": "syntax.function",
       "to": "syntax.abort",
-      "from_color": "#8CC5CC",
+      "from_color": "#6AB774",
       "to_color": "#D89DAE",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.1331,
+      "oklab_distance": 0.1944,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.1331",
+          "value": "0.1944",
           "result": "pass"
         },
         {
-          "value": "0.1331",
+          "value": "0.1944",
           "result": "pass"
         },
         {
-          "value": "0.1331",
+          "value": "0.1944",
           "result": "pass"
         }
       ]
@@ -544,23 +544,23 @@
       "from": "syntax.variable",
       "to": "syntax.member",
       "from_color": "#D7DFD9",
-      "to_color": "#A3B1A7",
+      "to_color": "#8CC5CC",
       "minimum_oklab": 0.06,
       "maximum_oklab": 0.16,
-      "oklab_distance": 0.1496,
+      "oklab_distance": 0.1214,
       "supported": true,
       "target": "0.060–0.160",
       "scores": [
         {
-          "value": "0.1496",
+          "value": "0.1214",
           "result": "pass"
         },
         {
-          "value": "0.1496",
+          "value": "0.1214",
           "result": "pass"
         },
         {
-          "value": "0.1496",
+          "value": "0.1214",
           "result": "pass"
         }
       ]
@@ -571,8 +571,8 @@
       "kind": "alias",
       "from": "syntax.function",
       "to": "syntax.annotation",
-      "from_color": "#8CC5CC",
-      "to_color": "#8CC5CC",
+      "from_color": "#6AB774",
+      "to_color": "#6AB774",
       "minimum_oklab": null,
       "maximum_oklab": null,
       "oklab_distance": 0.0,
@@ -683,8 +683,8 @@
       "kind": "alias",
       "from": "syntax.member",
       "to": "syntax.variable.reference",
-      "from_color": "#A3B1A7",
-      "to_color": "#A3B1A7",
+      "from_color": "#8CC5CC",
+      "to_color": "#8CC5CC",
       "minimum_oklab": null,
       "maximum_oklab": null,
       "oklab_distance": 0.0,
@@ -852,23 +852,23 @@
       "from": "syntax.variable",
       "to": "syntax.function",
       "from_color": "#D7DFD9",
-      "to_color": "#8CC5CC",
+      "to_color": "#6AB774",
       "minimum_oklab": 0.1,
       "maximum_oklab": null,
-      "oklab_distance": 0.1214,
+      "oklab_distance": 0.2148,
       "supported": true,
       "target": "≥ 0.100",
       "scores": [
         {
-          "value": "0.1214",
+          "value": "0.2148",
           "result": "pass"
         },
         {
-          "value": "0.1214",
+          "value": "0.2148",
           "result": "pass"
         },
         {
-          "value": "0.1214",
+          "value": "0.2148",
           "result": "pass"
         }
       ]
@@ -880,23 +880,23 @@
       "from": "syntax.type",
       "to": "syntax.function",
       "from_color": "#B7BDE3",
-      "to_color": "#8CC5CC",
+      "to_color": "#6AB774",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.0701,
+      "oklab_distance": 0.1889,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.0701",
+          "value": "0.1889",
           "result": "pass"
         },
         {
-          "value": "0.0701",
+          "value": "0.1889",
           "result": "pass"
         },
         {
-          "value": "0.0701",
+          "value": "0.1889",
           "result": "pass"
         }
       ]
@@ -963,24 +963,24 @@
       "kind": "distinction",
       "from": "syntax.constant",
       "to": "syntax.boolean.true",
-      "from_color": "#6FA3DC",
+      "from_color": "#A491C8",
       "to_color": "#C4B2D9",
       "minimum_oklab": 0.06,
       "maximum_oklab": null,
-      "oklab_distance": 0.1215,
+      "oklab_distance": 0.1013,
       "supported": true,
       "target": "≥ 0.060",
       "scores": [
         {
-          "value": "0.1215",
+          "value": "0.1013",
           "result": "pass"
         },
         {
-          "value": "0.0737",
+          "value": "0.0936",
           "result": "pass"
         },
         {
-          "value": "0.2079",
+          "value": "0.2187",
           "result": "pass"
         }
       ]
@@ -1131,24 +1131,24 @@
       "kind": "refinement",
       "from": "syntax.member",
       "to": "syntax.parameter",
-      "from_color": "#A3B1A7",
+      "from_color": "#8CC5CC",
       "to_color": "#B2BDB5",
       "minimum_oklab": 0.04,
       "maximum_oklab": 0.1,
-      "oklab_distance": 0.0412,
+      "oklab_distance": 0.0509,
       "supported": true,
       "target": "0.040–0.100",
       "scores": [
         {
-          "value": "0.0412",
+          "value": "0.0509",
           "result": "pass"
         },
         {
-          "value": "0.0412",
+          "value": "0.0509",
           "result": "pass"
         },
         {
-          "value": "0.0412",
+          "value": "0.0509",
           "result": "pass"
         }
       ]
@@ -1261,6 +1261,174 @@
         },
         {
           "value": "0.0745",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-member",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.member",
+      "from_color": "#909F95",
+      "to_color": "#8CC5CC",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.11,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.1100",
+          "result": "pass"
+        },
+        {
+          "value": "0.1100",
+          "result": "pass"
+        },
+        {
+          "value": "0.1100",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-parameter",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.parameter",
+      "from_color": "#909F95",
+      "to_color": "#B2BDB5",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.1000",
+          "result": "pass"
+        },
+        {
+          "value": "0.1000",
+          "result": "pass"
+        },
+        {
+          "value": "0.1000",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-variable",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.variable",
+      "from_color": "#909F95",
+      "to_color": "#D7DFD9",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.2085,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.2085",
+          "result": "pass"
+        },
+        {
+          "value": "0.2085",
+          "result": "pass"
+        },
+        {
+          "value": "0.2085",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-constant",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.constant",
+      "from_color": "#909F95",
+      "to_color": "#A491C8",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1009,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.1009",
+          "result": "pass"
+        },
+        {
+          "value": "0.1009",
+          "result": "pass"
+        },
+        {
+          "value": "0.1009",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-function",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.function",
+      "from_color": "#909F95",
+      "to_color": "#6AB774",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1044,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.1044",
+          "result": "pass"
+        },
+        {
+          "value": "0.1044",
+          "result": "pass"
+        },
+        {
+          "value": "0.1044",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "comment-vs-function-imported",
+      "axis": "context",
+      "kind": "distinction",
+      "from": "syntax.comment",
+      "to": "syntax.function.imported",
+      "from_color": "#909F95",
+      "to_color": "#14B05C",
+      "minimum_oklab": 0.1,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1498,
+      "supported": true,
+      "target": "≥ 0.100",
+      "scores": [
+        {
+          "value": "0.1498",
+          "result": "pass"
+        },
+        {
+          "value": "0.1498",
+          "result": "pass"
+        },
+        {
+          "value": "0.1498",
           "result": "pass"
         }
       ]
@@ -6655,8 +6823,8 @@
     }
   },
   "contrast": {
-    "Midnight": "6.68",
-    "Pine": "5.85",
-    "Spruce": "4.65"
+    "Midnight": "6.52",
+    "Pine": "5.71",
+    "Spruce": "4.54"
   }
 }

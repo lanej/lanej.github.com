@@ -8,18 +8,18 @@
       (dict "text" " ?? ")
       (dict "text" "42" "role" "syntax.number"))))
   (dict
-    "base" "Cyan" "baseRole" "syntax.function" "baseLabel" "Local call"
-    "deep" "Deep Cyan" "deepRole" "syntax.function.imported" "deepLabel" "Imported call"
+    "base" "Green" "baseRole" "syntax.function" "baseLabel" "Local call"
+    "deep" "Deep Green" "deepRole" "syntax.function.imported" "deepLabel" "Imported call"
     "lines" (slice
       (slice (dict "text" "normalize" "role" "syntax.function") (dict "text" "(order)"))
       (slice (dict "text" "pricing" "role" "syntax.module") (dict "text" "::")
         (dict "text" "quote" "role" "syntax.function.imported") (dict "text" "(order)"))))
   (dict
-    "base" "Blue" "baseRole" "syntax.branch" "baseLabel" "Branch"
-    "deep" "Deep Blue" "deepRole" "syntax.constant" "deepLabel" "Constant"
+    "base" "Cyan" "baseRole" "syntax.member" "baseLabel" "Field"
+    "deep" "Cool Violet" "deepRole" "syntax.constant" "deepLabel" "Constant"
     "lines" (slice
-      (slice (dict "text" "if" "role" "syntax.branch") (dict "text" " enabled"))
-      (slice (dict "text" "limit = ") (dict "text" "MAX_TOTAL" "role" "syntax.constant"))))
+      (slice (dict "text" "order.") (dict "text" "limit" "role" "syntax.member")
+        (dict "text" " = ") (dict "text" "MAX_TOTAL" "role" "syntax.constant"))))
   (dict
     "base" "Periwinkle" "baseRole" "syntax.type" "baseLabel" "Type"
     "deep" "Deep Periwinkle" "deepRole" "syntax.primitive" "deepLabel" "Primitive"
@@ -28,7 +28,7 @@
       (dict "text" "<")
       (dict "text" "bool" "role" "syntax.primitive") (dict "text" ", E>"))))
 -}}
-<figure class="sage-shades" aria-label="Four base and Deep colors used as syntax foregrounds">
+<figure class="sage-shades" aria-label="Four pairs of syntax colors">
   <ul class="sage-shade-pairs" role="list">
     {{- range $pairs }}
       <li class="sage-shade-pair" style="{{ printf "--base-ink:var(--sage-role-%s);--deep-ink:var(--sage-role-%s)" (replace .baseRole "." "-") (replace .deepRole "." "-") | safeCSS }}">

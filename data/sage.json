@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/lanej/headland/blob/7eddfd5be96ec7c37b9df90be9f9f6620f888f0f/design-system/generated/colors.json",
+  "source": "https://github.com/lanej/headland/blob/034e858bb0bf8deaa9e5a1308bf74e2589d317de/design-system/generated/colors.json",
   "repository": "https://github.com/lanej/headland",
   "families": [
     {
@@ -92,6 +92,14 @@
           "hex": "#52B096"
         },
         {
+          "name": "Green",
+          "hex": "#6AB774"
+        },
+        {
+          "name": "Deep Green",
+          "hex": "#14B05C"
+        },
+        {
           "name": "Sage",
           "hex": "#ACC8B7"
         },
@@ -139,6 +147,10 @@
         {
           "name": "Deep Periwinkle",
           "hex": "#A4A5EB"
+        },
+        {
+          "name": "Cool Violet",
+          "hex": "#A491C8"
         },
         {
           "name": "Slate",

@@ -12,17 +12,17 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/headland"
-RELEASE = "7eddfd5be96ec7c37b9df90be9f9f6620f888f0f"
+RELEASE = "034e858bb0bf8deaa9e5a1308bf74e2589d317de"
 BRAND_REVISION = RELEASE
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
 REVIEW = "design-system/generated/syntax-review.json"
 INPUT_DIGESTS = {
-    "design-system/generated/syntax-review.json": "7a2711d02c7955e9b31ce4b4149d0ba5fd96510a33cc1e73f53461b239ae4ff6",
-    "design-system/generated/colors.json": "a517b83ec0adfd38e69dad79ec28d63354e94fbcafea9c606e31fffa6b375152",
-    "design-system/generated/sage-midnight.css": "ecd4596d1a878df12cd3f9762261da2fa9094ee80b0ef4d7d3f7c86df1cf6c5c",
-    "design-system/palette-glyphs.toml": "6937cfdd7c3675d8c5cba0369fda09e0bd2e688856c5b24e8b66bfd025298b7f",
+    "design-system/generated/syntax-review.json": "afa5b02c08dc52432e2f1997e8c8f7794abe2cd8169a533f7c951703e6cb98da",
+    "design-system/generated/colors.json": "5178a689789aea0da73a841413d31843277d3273770fa9b5fcfb132c18959603",
+    "design-system/generated/sage-midnight.css": "379132caaffeba57724e3a98abc1373ef9d206ac9d5f5a805b851703e679b276",
+    "design-system/palette-glyphs.toml": "06ac54ec9a3081c19c5981c64031b21a0adbcd46070c34a5eb2d8524bf1e39a3",
     "brand/headland/artwork/northern-coast.webp": "8c7e619c4b39c83e0eeb02f85fc747ded0c17108f8a79d3c5c0b9f9b693b48f9",
     "brand/headland/artwork/readme-mobile.webp": "26971f2ca10b12ee5ec8c22558dda150f23941f75c274b0ed92a3f66ef6e0fbe",
     "brand/headland/artwork/social-preview.webp": "e1f0895e9561ed2dc5695e7d6763e7539d00fb3c30a2d5f92b5ef851e706e70e",

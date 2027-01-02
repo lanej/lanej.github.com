@@ -43,7 +43,7 @@ def verify_sage_palette(page):
     }""")
     assert styles[0] == styles[1] and styles[2] == styles[3], styles
     links = page.locator('.color-theme-color')
-    assert links.count() == len(swatches) == 34
+    assert links.count() == len(swatches) == 37
     actual = links.evaluate_all("""links => links.map(link => [
         link.querySelector('strong').textContent,
         link.querySelector('code').textContent,
@@ -75,12 +75,12 @@ def verify_sage_palette(page):
         ('Teal', 'Absence', 'Deep Teal', 'Number', [
             ('null', 'syntax.null', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),
         ]),
-        ('Cyan', 'Local call', 'Deep Cyan', 'Imported call', [
-            ('normalize', 'syntax.function', 'Cyan'), ('pricing', 'syntax.module', 'Slate'),
-            ('quote', 'syntax.function.imported', 'Deep Cyan'),
+        ('Green', 'Local call', 'Deep Green', 'Imported call', [
+            ('normalize', 'syntax.function', 'Green'), ('pricing', 'syntax.module', 'Slate'),
+            ('quote', 'syntax.function.imported', 'Deep Green'),
         ]),
-        ('Blue', 'Branch', 'Deep Blue', 'Constant', [
-            ('if', 'syntax.branch', 'Blue'), ('MAX_TOTAL', 'syntax.constant', 'Deep Blue'),
+        ('Cyan', 'Field', 'Cool Violet', 'Constant', [
+            ('limit', 'syntax.member', 'Cyan'), ('MAX_TOTAL', 'syntax.constant', 'Cool Violet'),
         ]),
         ('Periwinkle', 'Type', 'Deep Periwinkle', 'Primitive', [
             ('Result', 'syntax.type', 'Periwinkle'), ('bool', 'syntax.primitive', 'Deep Periwinkle'),
@@ -219,6 +219,11 @@ def main():
 
                     assert page.locator('.lab-table tbody tr').count() == len(json.loads(Path('data/sage_review.json').read_text())['rows'])
                     assert ink('[data-ink="boolean.true"]') == ink('[data-ink="variant"]')
+                    for role, swatch in [('member', 'cyan'), ('constant', 'cool-violet'),
+                                         ('function', 'green'), ('function.imported', 'deep-green'),
+                                         ('comment', 'flint')]:
+                        value = page.evaluate('(name) => getComputedStyle(document.documentElement).getPropertyValue("--sage-color-" + name).trim()', swatch)
+                        assert ink(f'[data-ink="{role}"]') == f'rgb{tuple(bytes.fromhex(value[1:]))}', role
                     assert ink('.field-key') == ink('[data-ink=member]:not(.field-key)')
                     page.locator('[name=fields]').uncheck()
                     assert ink('.field-key') != ink('[data-ink=member]:not(.field-key)')
