@@ -12,14 +12,14 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "lanej/headland"
-RELEASE = "034e858bb0bf8deaa9e5a1308bf74e2589d317de"
+RELEASE = "1fbccd5b2a3705e829a406dbe3793f6791af719a"
 BRAND_REVISION = RELEASE
 EXPORT = "design-system/generated/colors.json"
 STYLESHEET = "design-system/generated/sage-midnight.css"
 GLYPHS = "design-system/palette-glyphs.toml"
 REVIEW = "design-system/generated/syntax-review.json"
 INPUT_DIGESTS = {
-    "design-system/generated/syntax-review.json": "afa5b02c08dc52432e2f1997e8c8f7794abe2cd8169a533f7c951703e6cb98da",
+    "design-system/generated/syntax-review.json": "f2115d863390d54356a1576f13112acd3f1e8131f204745e45d36cfe993a5b41",
     "design-system/generated/colors.json": "5178a689789aea0da73a841413d31843277d3273770fa9b5fcfb132c18959603",
     "design-system/generated/sage-midnight.css": "379132caaffeba57724e3a98abc1373ef9d206ac9d5f5a805b851703e679b276",
     "design-system/palette-glyphs.toml": "06ac54ec9a3081c19c5981c64031b21a0adbcd46070c34a5eb2d8524bf1e39a3",

@@ -1,178 +1,5 @@
 {
-  "labels": [
-    "Lavender",
-    "Two blues",
-    "Fern / Lichen"
-  ],
   "rows": [
-    {
-      "id": "true-vs-false",
-      "axis": "value",
-      "kind": "alias",
-      "from": "syntax.boolean.true",
-      "to": "syntax.boolean.false",
-      "from_color": "#C4B2D9",
-      "to_color": "#C4B2D9",
-      "minimum_oklab": null,
-      "maximum_oklab": null,
-      "oklab_distance": 0.0,
-      "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0737",
-          "result": "far"
-        },
-        {
-          "value": "0.0320",
-          "result": "far"
-        }
-      ]
-    },
-    {
-      "id": "branch-to-boolean-true",
-      "axis": "flow",
-      "kind": "distinction",
-      "from": "syntax.branch",
-      "to": "syntax.boolean.true",
-      "from_color": "#95B5D3",
-      "to_color": "#C4B2D9",
-      "minimum_oklab": 0.06,
-      "maximum_oklab": null,
-      "oklab_distance": 0.0643,
-      "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.0643",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "close"
-        },
-        {
-          "value": "0.1484",
-          "result": "pass"
-        }
-      ]
-    },
-    {
-      "id": "variant-to-boolean",
-      "axis": "identity",
-      "kind": "alias",
-      "from": "syntax.variant",
-      "to": "syntax.boolean.true",
-      "from_color": "#C4B2D9",
-      "to_color": "#C4B2D9",
-      "minimum_oklab": null,
-      "maximum_oklab": null,
-      "oklab_distance": 0.0,
-      "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0643",
-          "result": "far"
-        },
-        {
-          "value": "0.1666",
-          "result": "far"
-        }
-      ]
-    },
-    {
-      "id": "true-to-string",
-      "axis": "value",
-      "kind": "distinction",
-      "from": "syntax.boolean.true",
-      "to": "syntax.string",
-      "from_color": "#C4B2D9",
-      "to_color": "#97BF64",
-      "minimum_oklab": 0.06,
-      "maximum_oklab": null,
-      "oklab_distance": 0.1885,
-      "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1885",
-          "result": "pass"
-        },
-        {
-          "value": "0.1614",
-          "result": "pass"
-        },
-        {
-          "value": "0.0508",
-          "result": "close"
-        }
-      ]
-    },
-    {
-      "id": "true-to-primitive",
-      "axis": "value",
-      "kind": "refinement",
-      "from": "syntax.boolean.true",
-      "to": "syntax.primitive",
-      "from_color": "#C4B2D9",
-      "to_color": "#A4A5EB",
-      "minimum_oklab": 0.0,
-      "maximum_oklab": 0.08,
-      "oklab_distance": 0.0683,
-      "supported": true,
-      "target": "0.000–0.080",
-      "scores": [
-        {
-          "value": "0.0683",
-          "result": "pass"
-        },
-        {
-          "value": "0.0656",
-          "result": "pass"
-        },
-        {
-          "value": "0.2102",
-          "result": "far"
-        }
-      ]
-    },
-    {
-      "id": "false-to-primitive",
-      "axis": "value",
-      "kind": "refinement",
-      "from": "syntax.boolean.false",
-      "to": "syntax.primitive",
-      "from_color": "#C4B2D9",
-      "to_color": "#A4A5EB",
-      "minimum_oklab": 0.0,
-      "maximum_oklab": 0.08,
-      "oklab_distance": 0.0683,
-      "supported": true,
-      "target": "0.000–0.080",
-      "scores": [
-        {
-          "value": "0.0683",
-          "result": "pass"
-        },
-        {
-          "value": "0.0711",
-          "result": "pass"
-        },
-        {
-          "value": "0.1898",
-          "result": "far"
-        }
-      ]
-    },
     {
       "id": "type-to-variant",
       "axis": "identity",
@@ -185,21 +12,7 @@
       "maximum_oklab": 0.06,
       "oklab_distance": 0.031,
       "supported": true,
-      "target": "0.020–0.060",
-      "scores": [
-        {
-          "value": "0.0310",
-          "result": "pass"
-        },
-        {
-          "value": "0.0310",
-          "result": "pass"
-        },
-        {
-          "value": "0.0310",
-          "result": "pass"
-        }
-      ]
+      "target": "0.020–0.060"
     },
     {
       "id": "function-to-import",
@@ -213,21 +26,7 @@
       "maximum_oklab": 0.08,
       "oklab_distance": 0.0679,
       "supported": true,
-      "target": "0.030–0.080",
-      "scores": [
-        {
-          "value": "0.0679",
-          "result": "pass"
-        },
-        {
-          "value": "0.0679",
-          "result": "pass"
-        },
-        {
-          "value": "0.0679",
-          "result": "pass"
-        }
-      ]
+      "target": "0.030–0.080"
     },
     {
       "id": "module-vs-imported-function",
@@ -241,21 +40,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1873,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1873",
-          "result": "pass"
-        },
-        {
-          "value": "0.1873",
-          "result": "pass"
-        },
-        {
-          "value": "0.1873",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "constant-vs-variable",
@@ -269,21 +54,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.2225,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.2225",
-          "result": "pass"
-        },
-        {
-          "value": "0.2225",
-          "result": "pass"
-        },
-        {
-          "value": "0.2225",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "constant-vs-type",
@@ -297,21 +68,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1191,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1191",
-          "result": "pass"
-        },
-        {
-          "value": "0.1191",
-          "result": "pass"
-        },
-        {
-          "value": "0.1191",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "constant-vs-variant",
@@ -325,21 +82,21 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1013,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1013",
-          "result": "pass"
-        },
-        {
-          "value": "0.1013",
-          "result": "pass"
-        },
-        {
-          "value": "0.1013",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "true-vs-false",
+      "axis": "value",
+      "kind": "alias",
+      "from": "syntax.boolean.true",
+      "to": "syntax.boolean.false",
+      "from_color": "#C4B2D9",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
     },
     {
       "id": "true-vs-null",
@@ -353,21 +110,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1096,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1096",
-          "result": "pass"
-        },
-        {
-          "value": "0.0684",
-          "result": "pass"
-        },
-        {
-          "value": "0.0909",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "false-vs-null",
@@ -381,21 +124,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1096,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1096",
-          "result": "pass"
-        },
-        {
-          "value": "0.1181",
-          "result": "pass"
-        },
-        {
-          "value": "0.0843",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "syntax-keyword-to-exit",
@@ -409,21 +138,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.104,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1040",
-          "result": "pass"
-        },
-        {
-          "value": "0.1040",
-          "result": "pass"
-        },
-        {
-          "value": "0.1040",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "number-vs-exit",
@@ -437,21 +152,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1716,
       "supported": true,
-      "target": "≥ 0.070",
-      "scores": [
-        {
-          "value": "0.1716",
-          "result": "pass"
-        },
-        {
-          "value": "0.1716",
-          "result": "pass"
-        },
-        {
-          "value": "0.1716",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.070"
     },
     {
       "id": "keyword-to-branch",
@@ -465,21 +166,7 @@
       "maximum_oklab": 0.12,
       "oklab_distance": 0.0817,
       "supported": true,
-      "target": "0.060–0.120",
-      "scores": [
-        {
-          "value": "0.0817",
-          "result": "pass"
-        },
-        {
-          "value": "0.0817",
-          "result": "pass"
-        },
-        {
-          "value": "0.0817",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.120"
     },
     {
       "id": "callable-to-abort",
@@ -493,21 +180,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1944,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1944",
-          "result": "pass"
-        },
-        {
-          "value": "0.1944",
-          "result": "pass"
-        },
-        {
-          "value": "0.1944",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "abort-vs-branch",
@@ -521,21 +194,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1082,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1082",
-          "result": "pass"
-        },
-        {
-          "value": "0.1082",
-          "result": "pass"
-        },
-        {
-          "value": "0.1082",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "binding-to-field",
@@ -549,21 +208,7 @@
       "maximum_oklab": 0.16,
       "oklab_distance": 0.1214,
       "supported": true,
-      "target": "0.060–0.160",
-      "scores": [
-        {
-          "value": "0.1214",
-          "result": "pass"
-        },
-        {
-          "value": "0.1214",
-          "result": "pass"
-        },
-        {
-          "value": "0.1214",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.160"
     },
     {
       "id": "callable-to-annotation",
@@ -577,21 +222,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "string-to-symbol",
@@ -605,21 +236,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "escape-to-interpolation",
@@ -633,21 +250,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "type-to-lifetime",
@@ -661,21 +264,7 @@
       "maximum_oklab": 0.12,
       "oklab_distance": 0.1019,
       "supported": true,
-      "target": "0.060–0.120",
-      "scores": [
-        {
-          "value": "0.1019",
-          "result": "pass"
-        },
-        {
-          "value": "0.1019",
-          "result": "pass"
-        },
-        {
-          "value": "0.1019",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.120"
     },
     {
       "id": "member-to-variable-reference",
@@ -689,21 +278,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "variable-to-operator",
@@ -717,21 +292,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "variable-to-special",
@@ -745,21 +306,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "keyword-to-receiver",
@@ -773,21 +320,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
     },
     {
       "id": "keyword-to-section",
@@ -801,21 +334,21 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
+    },
+    {
+      "id": "branch-to-boolean-true",
+      "axis": "flow",
+      "kind": "distinction",
+      "from": "syntax.branch",
+      "to": "syntax.boolean.true",
+      "from_color": "#95B5D3",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0643,
+      "supported": true,
+      "target": "≥ 0.060"
     },
     {
       "id": "variable-vs-receiver",
@@ -829,21 +362,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0927,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.0927",
-          "result": "pass"
-        },
-        {
-          "value": "0.0927",
-          "result": "pass"
-        },
-        {
-          "value": "0.0927",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "variable-vs-function",
@@ -857,21 +376,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.2148,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.2148",
-          "result": "pass"
-        },
-        {
-          "value": "0.2148",
-          "result": "pass"
-        },
-        {
-          "value": "0.2148",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "type-vs-function",
@@ -885,21 +390,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1889,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1889",
-          "result": "pass"
-        },
-        {
-          "value": "0.1889",
-          "result": "pass"
-        },
-        {
-          "value": "0.1889",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "exit-vs-abort",
@@ -913,21 +404,7 @@
       "maximum_oklab": 0.12,
       "oklab_distance": 0.0723,
       "supported": true,
-      "target": "0.060–0.120",
-      "scores": [
-        {
-          "value": "0.0723",
-          "result": "pass"
-        },
-        {
-          "value": "0.0723",
-          "result": "pass"
-        },
-        {
-          "value": "0.0723",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.120"
     },
     {
       "id": "exit-vs-branch",
@@ -941,21 +418,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1358,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1358",
-          "result": "pass"
-        },
-        {
-          "value": "0.1358",
-          "result": "pass"
-        },
-        {
-          "value": "0.1358",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "constant-vs-boolean-true",
@@ -969,21 +432,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1013,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1013",
-          "result": "pass"
-        },
-        {
-          "value": "0.0936",
-          "result": "pass"
-        },
-        {
-          "value": "0.2187",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "string-vs-interpolation",
@@ -997,21 +446,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1287,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1287",
-          "result": "pass"
-        },
-        {
-          "value": "0.1287",
-          "result": "pass"
-        },
-        {
-          "value": "0.1287",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "type-to-primitive",
@@ -1025,21 +460,7 @@
       "maximum_oklab": 0.09,
       "oklab_distance": 0.0752,
       "supported": true,
-      "target": "0.040–0.090",
-      "scores": [
-        {
-          "value": "0.0752",
-          "result": "pass"
-        },
-        {
-          "value": "0.0752",
-          "result": "pass"
-        },
-        {
-          "value": "0.0752",
-          "result": "pass"
-        }
-      ]
+      "target": "0.040–0.090"
     },
     {
       "id": "primitive-to-lifetime",
@@ -1053,21 +474,7 @@
       "maximum_oklab": 0.12,
       "oklab_distance": 0.0786,
       "supported": true,
-      "target": "0.060–0.120",
-      "scores": [
-        {
-          "value": "0.0786",
-          "result": "pass"
-        },
-        {
-          "value": "0.0786",
-          "result": "pass"
-        },
-        {
-          "value": "0.0786",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.120"
     },
     {
       "id": "variable-to-type",
@@ -1081,21 +488,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1086,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1086",
-          "result": "pass"
-        },
-        {
-          "value": "0.1086",
-          "result": "pass"
-        },
-        {
-          "value": "0.1086",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "variable-to-parameter",
@@ -1109,21 +502,7 @@
       "maximum_oklab": 0.16,
       "oklab_distance": 0.1085,
       "supported": true,
-      "target": "0.060–0.160",
-      "scores": [
-        {
-          "value": "0.1085",
-          "result": "pass"
-        },
-        {
-          "value": "0.1085",
-          "result": "pass"
-        },
-        {
-          "value": "0.1085",
-          "result": "pass"
-        }
-      ]
+      "target": "0.060–0.160"
     },
     {
       "id": "field-to-parameter",
@@ -1137,21 +516,7 @@
       "maximum_oklab": 0.1,
       "oklab_distance": 0.0509,
       "supported": true,
-      "target": "0.040–0.100",
-      "scores": [
-        {
-          "value": "0.0509",
-          "result": "pass"
-        },
-        {
-          "value": "0.0509",
-          "result": "pass"
-        },
-        {
-          "value": "0.0509",
-          "result": "pass"
-        }
-      ]
+      "target": "0.040–0.100"
     },
     {
       "id": "null-to-variable",
@@ -1165,21 +530,21 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1508,
       "supported": true,
-      "target": "≥ 0.080",
-      "scores": [
-        {
-          "value": "0.1508",
-          "result": "pass"
-        },
-        {
-          "value": "0.1508",
-          "result": "pass"
-        },
-        {
-          "value": "0.1508",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.080"
+    },
+    {
+      "id": "variant-to-boolean",
+      "axis": "identity",
+      "kind": "alias",
+      "from": "syntax.variant",
+      "to": "syntax.boolean.true",
+      "from_color": "#C4B2D9",
+      "to_color": "#C4B2D9",
+      "minimum_oklab": null,
+      "maximum_oklab": null,
+      "oklab_distance": 0.0,
+      "supported": true,
+      "target": "Same"
     },
     {
       "id": "module-to-lifetime",
@@ -1193,21 +558,35 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0,
       "supported": true,
-      "target": "Same",
-      "scores": [
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        },
-        {
-          "value": "0.0000",
-          "result": "pass"
-        }
-      ]
+      "target": "Same"
+    },
+    {
+      "id": "true-to-string",
+      "axis": "value",
+      "kind": "distinction",
+      "from": "syntax.boolean.true",
+      "to": "syntax.string",
+      "from_color": "#C4B2D9",
+      "to_color": "#97BF64",
+      "minimum_oklab": 0.06,
+      "maximum_oklab": null,
+      "oklab_distance": 0.1885,
+      "supported": true,
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "true-to-primitive",
+      "axis": "value",
+      "kind": "refinement",
+      "from": "syntax.boolean.true",
+      "to": "syntax.primitive",
+      "from_color": "#C4B2D9",
+      "to_color": "#A4A5EB",
+      "minimum_oklab": 0.0,
+      "maximum_oklab": 0.08,
+      "oklab_distance": 0.0683,
+      "supported": true,
+      "target": "0.000–0.080"
     },
     {
       "id": "branch-to-boolean-false",
@@ -1221,21 +600,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.0643,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.0643",
-          "result": "pass"
-        },
-        {
-          "value": "0.0737",
-          "result": "pass"
-        },
-        {
-          "value": "0.1317",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
     },
     {
       "id": "false-to-string",
@@ -1249,21 +614,21 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1885,
       "supported": true,
-      "target": "≥ 0.060",
-      "scores": [
-        {
-          "value": "0.1885",
-          "result": "pass"
-        },
-        {
-          "value": "0.2078",
-          "result": "pass"
-        },
-        {
-          "value": "0.0745",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.060"
+    },
+    {
+      "id": "false-to-primitive",
+      "axis": "value",
+      "kind": "refinement",
+      "from": "syntax.boolean.false",
+      "to": "syntax.primitive",
+      "from_color": "#C4B2D9",
+      "to_color": "#A4A5EB",
+      "minimum_oklab": 0.0,
+      "maximum_oklab": 0.08,
+      "oklab_distance": 0.0683,
+      "supported": true,
+      "target": "0.000–0.080"
     },
     {
       "id": "comment-vs-member",
@@ -1277,21 +642,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.11,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1100",
-          "result": "pass"
-        },
-        {
-          "value": "0.1100",
-          "result": "pass"
-        },
-        {
-          "value": "0.1100",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "comment-vs-parameter",
@@ -1305,21 +656,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1000",
-          "result": "pass"
-        },
-        {
-          "value": "0.1000",
-          "result": "pass"
-        },
-        {
-          "value": "0.1000",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "comment-vs-variable",
@@ -1333,21 +670,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.2085,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.2085",
-          "result": "pass"
-        },
-        {
-          "value": "0.2085",
-          "result": "pass"
-        },
-        {
-          "value": "0.2085",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "comment-vs-constant",
@@ -1361,21 +684,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1009,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1009",
-          "result": "pass"
-        },
-        {
-          "value": "0.1009",
-          "result": "pass"
-        },
-        {
-          "value": "0.1009",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "comment-vs-function",
@@ -1389,21 +698,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1044,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1044",
-          "result": "pass"
-        },
-        {
-          "value": "0.1044",
-          "result": "pass"
-        },
-        {
-          "value": "0.1044",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     },
     {
       "id": "comment-vs-function-imported",
@@ -1417,21 +712,7 @@
       "maximum_oklab": null,
       "oklab_distance": 0.1498,
       "supported": true,
-      "target": "≥ 0.100",
-      "scores": [
-        {
-          "value": "0.1498",
-          "result": "pass"
-        },
-        {
-          "value": "0.1498",
-          "result": "pass"
-        },
-        {
-          "value": "0.1498",
-          "result": "pass"
-        }
-      ]
+      "target": "≥ 0.100"
     }
   ],
   "samples": {

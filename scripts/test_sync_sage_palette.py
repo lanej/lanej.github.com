@@ -14,7 +14,7 @@ class HeadlandSyncTests(unittest.TestCase):
         for status in ("modified", "unavailable"):
             with self.subTest(status=status), TemporaryDirectory() as directory:
                 root = Path(directory)
-                url = "https://raw.githubusercontent.com/lanej/headland/034e858bb0bf8deaa9e5a1308bf74e2589d317de/design-system/generated/colors.json"
+                url = "https://raw.githubusercontent.com/lanej/headland/1fbccd5b2a3705e829a406dbe3793f6791af719a/design-system/generated/colors.json"
 
                 def fetch(request_url, *, timeout):
                     self.assertEqual(request_url, url)

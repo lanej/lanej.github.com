@@ -224,13 +224,9 @@ def main():
                                          ('comment', 'flint')]:
                         value = page.evaluate('(name) => getComputedStyle(document.documentElement).getPropertyValue("--sage-color-" + name).trim()', swatch)
                         assert ink(f'[data-ink="{role}"]') == f'rgb{tuple(bytes.fromhex(value[1:]))}', role
-                    assert ink('.field-key') == ink('[data-ink=member]:not(.field-key)')
-                    page.locator('[name=fields]').uncheck()
-                    assert ink('.field-key') != ink('[data-ink=member]:not(.field-key)')
-                    page.locator('[name=fields]').check()
-                    page.locator('[name=booleans][value="1"]').check()
-                    assert ink('[data-ink="boolean.true"]') == ink('[data-ink=branch]')
-                    page.locator('[name=booleans][value="0"]').check()
+                    assert page.locator('.syntax-lab input').count() == 0
+                    assert page.locator('.lab-table thead th').count() == 3
+                    assert page.locator('.lab-pass').count() == page.locator('.lab-table tbody tr').count()
                     assert page.locator('.lab-table').evaluate('(e) => e.scrollWidth <= e.clientWidth + 1')
                 elif route == '/headland/':
                     assert page.locator('h1').inner_text() == 'Headland'
