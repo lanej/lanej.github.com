@@ -92,6 +92,14 @@
 @media (max-width: 25em) {
   .cover-story-copy { padding-inline: 16px; }
 }
+/* Keep the primary reading action in view on short, narrow phones. */
+@media (max-width: 25em) and (max-height: 34em) {
+  .cover-identity { padding-block: 14px; }
+  .cover-story-copy { padding-top: 14px; }
+  .cover-story-header { margin-bottom: 8px; }
+  .cover-summary { margin-top: 8px; }
+  .cover-action { margin-top: 12px; }
+}
 @media print {
   .cover-plate { display: none; }
   .cover-story { display: block; }

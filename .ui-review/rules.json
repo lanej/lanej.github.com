@@ -1124,6 +1124,16 @@
     "reason": "STYLE.md: Center the primary reading action within the editorial column."
   },
   {
+    "id": "home-feature-small-reading-action-visible",
+    "type": "visible-count",
+    "selector": ".cover-bio figure, .cover-main-title, .read-essay",
+    "pages": ["home"],
+    "viewports": ["small"],
+    "min": 3,
+    "severity": "error",
+    "reason": "STYLE.md: The complete portrait, title and reading action fit even in the short narrow phone viewport."
+  },
+  {
     "id": "home-feature-mobile-controls-visible",
     "type": "visible-count",
     "selector": ".read-essay, .plate-tabs label",
