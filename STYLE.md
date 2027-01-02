@@ -75,7 +75,11 @@ accessible name. Printed essays omit this decorative symbol.
 The homepage opens with a compact introduction and one featured essay on a
 charcoal panel against the near-black page. Its title, description, date,
 reading time and link sit beside the cover illustration on wide screens and above
-it on phones. Below the feature, place recent writing to the left of Labs.
+it on phones. Place the featured label at the upper left and the stacked date
+and reading time at the upper right of the editorial column, allowing the header
+to reflow at enlarged text sizes. Keep the full title linked and center the
+primary reading action beneath the description, with clear space before the
+preview controls on phones. Below the feature, place recent writing to the left of Labs.
 Keep that reading order when the columns stack. Link to the writing archive,
 RSS and the experiments from their respective sections. Open source follows Labs
 in the same right-hand column on wide screens and in document order on phones.
@@ -366,6 +370,7 @@ from the stylesheet being checked.
 | Standard | Viewrule rule |
 | --- | --- |
 | The portrait fits beside the identity, and the feature title and reading link are in the first desktop viewport | `home-portrait-and-identity-no-overlap`, `home-feature-visible` |
+| Feature metadata sits above the title, aligned right without overlapping the label; the reading action is centered below the summary | `home-feature-header-no-overlap`, `home-feature-meta-right`, `home-feature-copy-order`, `home-feature-action-centered` |
 | Writing and Labs align below the feature on wide screens and stack in that order on phones, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-work-follows-destinations` |
 | Archive heading, lead essay and month groups align to the site shell | `writing-index-shell-alignment`, `archive-right-edge` |
 | The lead precedes the monthly archive, each title precedes its summary and month headings sit above entries on phones | `archive-chronology-order`, `archive-entries-no-overlap`, `archive-entry-order`, `archive-phone-month-order` |

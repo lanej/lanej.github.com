@@ -204,6 +204,24 @@ def main():
                         assert workflow.is_checked() and feature.locator('.studio-cover-art').is_visible()
                         cover_signature = verify_studio_plate(feature)
                         assert cover_signature[0] == ['Studio', 'A Workshop for Coding Agents']
+                        title = feature.get_by_role('link', name='Studio: A Workshop for Coding Agents')
+                        action = feature.get_by_role('link', name='Read the essay')
+                        assert title.is_visible() and action.is_visible()
+                        assert feature.locator('.cover-meta time').is_visible()
+                        assert 'min read' in feature.locator('.cover-meta').inner_text()
+                        for link in (title, action):
+                            assert link.get_attribute('href') == '/writing/studio/'
+                            if width <= 700:
+                                link.tap()
+                            else:
+                                link.click()
+                            page.wait_for_url(urljoin(args.url, '/writing/studio/'))
+                            page.go_back(wait_until='networkidle')
+                        title.focus()
+                        page.keyboard.press('Enter')
+                        page.wait_for_url(urljoin(args.url, '/writing/studio/'))
+                        page.go_back(wait_until='networkidle')
+                        page.evaluate('window.scrollTo(0, 0)')
                         workflow.focus()
                         page.keyboard.press('ArrowRight')
                         assert terminal.is_checked() and feature.locator('.plate-terminal img').is_visible()

@@ -17,13 +17,17 @@
     {{ range $featured }}
     <article class="cover-story" id="studio-cover" aria-labelledby="studio-cover-title">
       <div class="cover-story-copy">
-        <div class="cover-kicker">{{ partial "writing-item-visual.html" . }} Featured essay</div>
+        <div class="cover-story-header">
+          <div class="cover-kicker">{{ partial "writing-item-visual.html" . }} Featured essay</div>
+          <div class="cover-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span>{{ .ReadingTime }} min read{{ if .Draft }} · Draft{{ end }}</span>
+          </div>
+        </div>
         <h2 id="studio-cover-title"><a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ partial "featured-title.html" .Title }}</a></h2>
         <p class="cover-summary">{{ .Description }}</p>
         <div class="cover-action">
           <a class="read-essay" href="{{ .RelPermalink }}">Read the essay</a>
-          <span class="cover-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> <span aria-hidden="true">·</span> {{ .ReadingTime }} min read</span>
-          {{ if .Draft }}<span class="draft-notice">Draft</span>{{ end }}
         </div>
       </div>
       <fieldset class="cover-plate">
