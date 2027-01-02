@@ -30,3 +30,60 @@
   .sage-specimen-code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .sage-specimen-code [data-sage-role] { color: inherit; }
 }
+
+/* The gallery previews the pinned Headland roles independently of article syntax. */
+.syntax-lab { --paper: var(--sage-role-surface); }
+.syntax-lab p { max-width: 72ch; }
+.lab-controls, .lab-options, .lab-scores { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: .75rem 0; padding: 0; border: 0; min-width: 0; }
+.lab-controls legend { color: var(--muted); font-size: .9rem; padding: 0; }
+.syntax-lab label { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+.syntax-lab input { accent-color: var(--accent); flex: none; margin: 0; }
+.syntax-lab:has([value="Pine"]:checked) { --paper: var(--sage-role-surface-raised); }
+.syntax-lab:has([value="Spruce"]:checked) { --paper: var(--sage-role-surface-selected); }
+.syntax-lab:has([value="1"]:checked) .lab-samples { --sage-role-syntax-boolean-true: var(--sage-color-blue); --sage-role-syntax-boolean-false: var(--sage-color-deep-blue); }
+.syntax-lab:has([value="2"]:checked) .lab-samples { --sage-role-syntax-boolean-true: var(--sage-color-fern); --sage-role-syntax-boolean-false: var(--sage-color-lichen); }
+.syntax-lab:has([name="fields"]:not(:checked)) .field-key { color: var(--sage-role-text); }
+.syntax-lab:has([name="lifetimes"]:not(:checked)) [data-ink="lifetime"] { color: var(--sage-role-syntax-type); font-style: normal; }
+.lab-group { border-top: 1px solid var(--line); margin-block: .5rem; }
+.lab-group summary { cursor: pointer; color: var(--accent); padding: .75rem 0; min-height: 44px; }
+.lab-samples { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); }
+.lab-samples section { min-width: 0; background: var(--paper); }
+.lab-samples h3 { color: var(--sage-role-accent); margin: 0; font-size: 1rem; padding: .75rem; }
+.lab-samples pre, .lab-samples code { font: .8125rem/1.6 var(--font-mono); margin: 0; padding: 0; background: none; color: var(--sage-role-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-samples pre { padding: 0 .75rem 1rem; }
+.lab-samples span { color: var(--ink); }
+[data-ink="lifetime"], [data-ink="null"], [data-sage-role="syntax.lifetime"], [data-sage-role="syntax.null"] { font-style: italic; }
+.lab-table { max-width: 100%; overflow-x: auto; }
+.lab-table table { font: .875rem/1.5 var(--font-mono); width: 100%; border-spacing: 3px; white-space: nowrap; }
+.lab-table :is(td,th) { padding: .35rem .55rem; text-align: left; }
+.lab-table tbody th { background: var(--sage-role-surface); font-weight: normal; }
+.lab-table th span { color: var(--ink); display: inline-block; min-width: 12ch; }
+.lab-table th span + span::before { content: " ↔ "; white-space: pre; color: var(--muted); }
+.lab-pass { background: var(--sage-color-pine); color: var(--sage-color-fern); }
+.lab-close { background: color-mix(in srgb, var(--amber) 13%, var(--surface)); color: var(--amber); }
+.lab-far { background: color-mix(in srgb, var(--sage-color-blush) 13%, var(--surface)); color: var(--sage-color-blush); }
+.syntax-lab:has([value="0"]:checked) :is(.lab-scores span:nth-child(1), thead th:nth-child(3)),
+.syntax-lab:has([value="1"]:checked) :is(.lab-scores span:nth-child(2), thead th:nth-child(4)),
+.syntax-lab:has([value="2"]:checked) :is(.lab-scores span:nth-child(3), thead th:nth-child(5)) { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 62rem) {
+  .lab-samples { grid-template-columns: minmax(0,1fr); }
+  .lab-samples pre, .lab-samples code { font-size: .875rem; }
+  .lab-table th span { display: block; }
+  .lab-table th span + span::before { content: ""; }
+}
+@media print {
+  .lab-options, .lab-controls { display: none; }
+  .lab-samples span, .lab-table th span, .lab-table td { color: inherit; background: none; }
+}
+@media (max-width: 48rem) {
+  .lab-table table, .lab-table tbody { display: block; white-space: normal; }
+  .lab-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lab-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem; margin-block: .8rem; }
+  .lab-table tr > :first-child { grid-column: 1 / -1; }
+  .lab-table tr > :nth-child(2) { grid-column: 1 / -1; padding-block: .1rem; }
+  .lab-table tr > :nth-child(2)::before { content: "Target  "; color: var(--muted); }
+  .lab-table tr > :nth-child(n+3) { padding: .35rem .1rem; font-size: .78rem; text-align: center; }
+  .lab-table tr > :nth-child(n+3)::before { content: attr(data-case); display: block; font: .78rem/1.5 var(--font-sans, sans-serif); }
+  .lab-table th span { display: inline; overflow-wrap: anywhere; }
+  .lab-table th span + span::before { content: " ↔ "; }
+}

@@ -1,0 +1,73 @@
+{{ $review := hugo.Data.sage_review }}
+<section id="compare" class="sage-gallery-group syntax-lab" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">One policy, three languages</h2>
+  <p>Trace the maximum attempt count from a parameter in Ash to a field in Stone. The field keeps its color through declaration, initialization and access. Compare the Blue branch with a Copper return and a Blush panic or throw.</p>
+  <fieldset class="lab-controls">
+    <legend>Boolean values · true / false</legend>
+    {{ range $i, $name := $review.labels }}
+      <label><input type="radio" name="booleans" value="{{ $i }}" {{ if eq $i 0 }}checked{{ end }}> {{ $name }}</label>
+    {{ end }}
+  </fieldset>
+  <fieldset class="lab-controls">
+    <legend>Code background</legend>
+    {{ range $i, $name := slice "Midnight" "Pine" "Spruce" }}
+      <label><input type="radio" name="surface" value="{{ $name }}" {{ if eq $i 0 }}checked{{ end }}> {{ $name }}</label>
+    {{ end }}
+  </fieldset>
+  <div class="lab-options">
+    <label><input type="checkbox" name="fields" checked> Match field definitions and keys to reads</label>
+    <label><input type="checkbox" name="lifetimes" checked> Italic Slate for Rust lifetimes</label>
+  </div>
+  {{ range $i, $group := slice "Retry policy" "Delivery" }}
+    <details class="lab-group" {{ if eq $i 0 }}open{{ end }}>
+      <summary>{{ if eq $i 0 }}RetryPolicy · limits, variants and interpolation{{ else }}Delivery · lifetimes, nested fields and error handling{{ end }}</summary>
+      <div class="lab-samples">
+        {{ range $lang := slice "Rust" "Go" "TypeScript" }}
+          <section>
+            <h3>{{ $lang }}</h3>
+            <pre tabindex="0" aria-label="{{ $lang }} · {{ $group }}"><code>
+              {{- range $line := index $review.samples $group $lang -}}
+                {{- $previous := "" -}}
+                {{- range $token := $line -}}
+                  {{- $role := index $token 0 -}}
+                  <span {{ if and (eq $role "member") (not (strings.HasSuffix $previous ".")) }}class="field-key"{{ end }} data-ink="{{ $role }}" style="{{ printf "--ink:var(--sage-role-syntax-%s)" (replace $role "." "-") | safeCSS }}">{{ index $token 1 }}</span>{{- $previous = index $token 1 -}}
+                {{- end -}}{{ "\n" -}}
+              {{- end -}}
+            </code></pre>
+          </section>
+        {{ end }}
+      </div>
+    </details>
+  {{ end }}
+  <section id="relationships" class="sage-gallery-group" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">What would rule a color out?</h2>
+    <p>Start with the reading task. A variant and a Boolean value share Lavender. A named type and a primitive should look related, with enough difference to tell them apart. A Boolean and a branch need a clear separation.</p>
+    <p>Each row measures straight-line distance in OKLab. “Same” requires identical colors. A range includes both ends. A minimum has no upper limit. Headland tests the full values before rounding. These are design targets, not a guarantee of what every reader sees.</p>
+    <p>Only the Boolean colors change between columns. Blue for true collides with the branch in <code>if enabled</code>. Fern for true comes too close to Deep Lichen strings. The field and lifetime switches above affect the examples only.</p>
+    <div class="lab-scores">
+      {{ range $i, $name := $review.labels }}
+        {{ $passed := 0 }}
+        {{ range $review.rows }}{{ if eq (index .scores $i).result "pass" }}{{ $passed = add $passed 1 }}{{ end }}{{ end }}
+        <span>{{ $name }} <strong>{{ $passed }}/{{ len $review.rows }}</strong></span>
+      {{ end }}
+    </div>
+    <p class="sage-gallery-note">✓ Within target · ↓ Too close · ↑ Too far</p>
+    <div class="lab-table" tabindex="0" role="region" aria-label="Syntax distances by Boolean assignment">
+      <table>
+        <thead><tr><th scope="col">Pair</th><th scope="col">Target</th>{{ range $review.labels }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
+        <tbody>
+          {{ range $review.rows }}
+            <tr>
+              <th scope="row">{{ range $name := slice .from .to }}<span style="{{ printf "--ink:var(--sage-role-%s)" (replace $name "." "-") | safeCSS }}">{{ strings.TrimPrefix "syntax." $name }}</span>{{ end }}</th>
+              <td>{{ .target }}</td>
+              {{ range $index, $score := .scores }}<td data-case="{{ index $review.labels $index }}" class="lab-{{ .result }}">{{ index (dict "pass" "✓" "close" "↓" "far" "↑") .result }} {{ .value }}</td>{{ end }}
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <h3>Readability against the background</h3>
+    <p>Every syntax foreground must reach 4.5∶1 against each surface. The lowest ratios across the chosen roles are {{ $review.contrast.Midnight }}∶1 on Midnight, {{ $review.contrast.Pine }}∶1 on Pine and {{ $review.contrast.Spruce }}∶1 on Spruce. This check uses relative luminance, independently of the distances above.</p>
+    <p>The build also rejects undeclared color sharing, assignments that drift from their swatches and Deep companions that leave their specified family. <a href="{{ replace hugo.Data.sage.source "generated/colors.json" "semantic-matrix.toml" }}">Read the rules</a> · <a href="{{ replace hugo.Data.sage.source "colors.json" "syntax-review.json" }}">Inspect the measurements</a></p>
+  </section>
+</section>

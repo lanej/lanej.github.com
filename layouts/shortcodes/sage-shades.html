@@ -1,11 +1,11 @@
 {{- $pairs := slice
   (dict
-    "base" "Teal" "baseRole" "syntax.member" "baseLabel" "Member"
+    "base" "Teal" "baseRole" "syntax.null" "baseLabel" "Absence"
     "deep" "Deep Teal" "deepRole" "syntax.number" "deepLabel" "Number"
     "lines" (slice (slice
-      (dict "text" "order.")
-      (dict "text" "total" "role" "syntax.member")
-      (dict "text" " = ")
+      (dict "text" "value = ")
+      (dict "text" "null" "role" "syntax.null")
+      (dict "text" " ?? ")
       (dict "text" "42" "role" "syntax.number"))))
   (dict
     "base" "Cyan" "baseRole" "syntax.function" "baseLabel" "Local call"
@@ -15,20 +15,20 @@
       (slice (dict "text" "pricing" "role" "syntax.module") (dict "text" "::")
         (dict "text" "quote" "role" "syntax.function.imported") (dict "text" "(order)"))))
   (dict
-    "base" "Blue" "baseRole" "syntax.boolean.true" "baseLabel" "True literal"
+    "base" "Blue" "baseRole" "syntax.branch" "baseLabel" "Branch"
     "deep" "Deep Blue" "deepRole" "syntax.constant" "deepLabel" "Constant"
     "lines" (slice
-      (slice (dict "text" "enabled = ") (dict "text" "true" "role" "syntax.boolean.true"))
+      (slice (dict "text" "if" "role" "syntax.branch") (dict "text" " enabled"))
       (slice (dict "text" "limit = ") (dict "text" "MAX_TOTAL" "role" "syntax.constant"))))
   (dict
     "base" "Periwinkle" "baseRole" "syntax.type" "baseLabel" "Type"
-    "deep" "Deep Periwinkle" "deepRole" "syntax.variant" "deepLabel" "Enum variant"
+    "deep" "Deep Periwinkle" "deepRole" "syntax.primitive" "deepLabel" "Primitive"
     "lines" (slice (slice
-      (dict "text" "Status" "role" "syntax.type")
-      (dict "text" "::")
-      (dict "text" "Paid" "role" "syntax.variant"))))
+      (dict "text" "Result" "role" "syntax.type")
+      (dict "text" "<")
+      (dict "text" "bool" "role" "syntax.primitive") (dict "text" ", E>"))))
 -}}
-<figure class="sage-shades" aria-label="The four base and Deep colors used as syntax foregrounds">
+<figure class="sage-shades" aria-label="Four base and Deep colors used as syntax foregrounds">
   <ul class="sage-shade-pairs" role="list">
     {{- range $pairs }}
       <li class="sage-shade-pair" style="{{ printf "--base-ink:var(--sage-role-%s);--deep-ink:var(--sage-role-%s)" (replace .baseRole "." "-") (replace .deepRole "." "-") | safeCSS }}">

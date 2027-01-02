@@ -10,7 +10,7 @@ from polish_checks import verify_glyphs
 
 
 ROUTES = (
-    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/headland/', 'headland'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
+    ('/', 'home'), ('/writing/', 'writing'), ('/labs/', 'labs'), ('/headland/', 'headland'), ('/headland/code/', 'headland-code'), ('/open-source/', 'open-source'), ('/record/', 'work'), ('/about/', 'about'),
 ) + tuple(
     (f'/writing/{path.parent.name}/', path.parent.name)
     for path in sorted(Path('public/writing').glob('*/index.html'))
@@ -43,7 +43,7 @@ def verify_sage_palette(page):
     }""")
     assert styles[0] == styles[1] and styles[2] == styles[3], styles
     links = page.locator('.color-theme-color')
-    assert links.count() == len(swatches) == 33
+    assert links.count() == len(swatches) == 34
     actual = links.evaluate_all("""links => links.map(link => [
         link.querySelector('strong').textContent,
         link.querySelector('code').textContent,
@@ -72,18 +72,18 @@ def verify_sage_palette(page):
 
     # Each shade specimen must render the released foreground role.
     pairs = [
-        ('Teal', 'Member', 'Deep Teal', 'Number', [
-            ('total', 'syntax.member', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),
+        ('Teal', 'Absence', 'Deep Teal', 'Number', [
+            ('null', 'syntax.null', 'Teal'), ('42', 'syntax.number', 'Deep Teal'),
         ]),
         ('Cyan', 'Local call', 'Deep Cyan', 'Imported call', [
             ('normalize', 'syntax.function', 'Cyan'), ('pricing', 'syntax.module', 'Slate'),
             ('quote', 'syntax.function.imported', 'Deep Cyan'),
         ]),
-        ('Blue', 'True literal', 'Deep Blue', 'Constant', [
-            ('true', 'syntax.boolean.true', 'Blue'), ('MAX_TOTAL', 'syntax.constant', 'Deep Blue'),
+        ('Blue', 'Branch', 'Deep Blue', 'Constant', [
+            ('if', 'syntax.branch', 'Blue'), ('MAX_TOTAL', 'syntax.constant', 'Deep Blue'),
         ]),
-        ('Periwinkle', 'Type', 'Deep Periwinkle', 'Enum variant', [
-            ('Status', 'syntax.type', 'Periwinkle'), ('Paid', 'syntax.variant', 'Deep Periwinkle'),
+        ('Periwinkle', 'Type', 'Deep Periwinkle', 'Primitive', [
+            ('Result', 'syntax.type', 'Periwinkle'), ('bool', 'syntax.primitive', 'Deep Periwinkle'),
         ]),
     ]
     specimens = page.locator('.sage-shade-pair')
@@ -213,6 +213,20 @@ def main():
                     for item in page.locator('.cover-entry').all():
                         assert item.locator('.item-visual svg').count() == 1
                         assert item.locator('time').is_visible()
+                elif route == '/headland/code/':
+                    def ink(selector):
+                        return page.locator(selector).first.evaluate('(node) => getComputedStyle(node).color')
+
+                    assert page.locator('.lab-table tbody tr').count() == len(json.loads(Path('data/sage_review.json').read_text())['rows'])
+                    assert ink('[data-ink="boolean.true"]') == ink('[data-ink="variant"]')
+                    assert ink('.field-key') == ink('[data-ink=member]:not(.field-key)')
+                    page.locator('[name=fields]').uncheck()
+                    assert ink('.field-key') != ink('[data-ink=member]:not(.field-key)')
+                    page.locator('[name=fields]').check()
+                    page.locator('[name=booleans][value="1"]').check()
+                    assert ink('[data-ink="boolean.true"]') == ink('[data-ink=branch]')
+                    page.locator('[name=booleans][value="0"]').check()
+                    assert page.locator('.lab-table').evaluate('(e) => e.scrollWidth <= e.clientWidth + 1')
                 elif route == '/headland/':
                     assert page.locator('h1').inner_text() == 'Headland'
                     verify_sage_palette(page)

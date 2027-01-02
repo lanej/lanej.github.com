@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/lanej/headland/blob/e1902444df5bc55fbb1a6f4a7e621fa841d1c359/design-system/generated/colors.json",
+  "source": "https://github.com/lanej/headland/blob/7eddfd5be96ec7c37b9df90be9f9f6620f888f0f/design-system/generated/colors.json",
   "repository": "https://github.com/lanej/headland",
   "families": [
     {
@@ -98,6 +98,10 @@
         {
           "name": "Lichen",
           "hex": "#B7CB91"
+        },
+        {
+          "name": "Deep Lichen",
+          "hex": "#97BF64"
         },
         {
           "name": "Fern",

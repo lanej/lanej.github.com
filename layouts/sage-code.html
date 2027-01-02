@@ -8,9 +8,11 @@
     <p>{{ .Description }}</p>
   </header>
   <nav class="sage-gallery-nav" aria-label="Code sample categories">
+    <a href="#compare">Compare</a><a href="#relationships">Relationships</a>
     {{ range $groups }}<a href="#{{ .id }}">{{ .title }} <span>({{ len .samples }})</span></a>{{ end }}
   </nav>
   <p class="sage-gallery-note">These annotated specimens show intended semantic roles on Midnight. Actual highlighting varies with the editor, parser, and language server.</p>
+  {{ partial "sage-review.html" . }}
   {{ range $groups }}
     <section class="sage-gallery-group" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
       <h2 id="{{ .id }}-title">{{ .title }}</h2>

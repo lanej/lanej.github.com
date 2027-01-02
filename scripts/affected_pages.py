@@ -193,6 +193,8 @@ def affected_routes(paths, available, *, root=None, base=None, page_names=None):
         'assets/sage/northern-coast.webp': {'/headland/'},
         'layouts/sage-code.html': {'/headland/code/'},
         'content/sage-code.md': {'/headland/code/'},
+        'data/sage_review.json': {'/headland/code/'},
+        'layouts/partials/sage-review.html': {'/headland/code/'},
         'data/sage_samples.json': {'/headland/code/'},
         'assets/css/sage-gallery.css': {'/headland/code/'},
         'assets/sage/readme-mobile.webp': {'/headland/'},
