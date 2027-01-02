@@ -26,7 +26,7 @@
 .cover h2 a:hover, .cover h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; }
 .cover-summary { max-width: 37ch; margin: 18px 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.57; }
 .cover-action { display: flex; justify-content: center; margin-top: 24px; }
-.read-essay { background: var(--accent); color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 17px; border-radius: 3px; font-size: .93rem; font-weight: 650; text-decoration: none; }
+.read-essay { background: var(--accent); color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 17px; text-align: center; border-radius: 3px; font-size: .93rem; font-weight: 650; text-decoration: none; }
 .read-essay:hover { background: var(--text); color: var(--text-inverse); }
 .cover-meta,.entry-meta { font: 400 .77rem/1.55 var(--font-mono); color: var(--muted); }
 .cover-meta { display: flex; flex-direction: column; text-align: right; margin-inline-start: auto; max-width: 100%; }
