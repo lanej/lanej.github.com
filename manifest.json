@@ -1,0 +1,20 @@
+{
+  "head_sha": "238b51777aadf190ce7dad2e2053f95507f73ab8",
+  "build_sha": "c84a3d55a62d65215f1bfbf8419cf23ab0098ce0",
+  "pages": [
+    {
+      "route": "/",
+      "images": {
+        "mobile": {
+          "viewport": "home-mobile.png",
+          "full": "home-mobile-full.png"
+        },
+        "desktop": {
+          "viewport": "home-desktop.png",
+          "full": "home-desktop-full.png"
+        }
+      },
+      "title": "Josh Lane"
+    }
+  ]
+}
