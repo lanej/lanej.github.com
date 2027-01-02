@@ -1081,6 +1081,49 @@
     "reason": "STYLE.md: At default text size, subject icons are at most 32px tall."
   },
   {
+    "id": "home-feature-header-no-overlap",
+    "type": "no-overlap",
+    "selector": ".cover-kicker, .cover-meta",
+    "pages": ["home", "home-enlarged"],
+    "severity": "error",
+    "reason": "STYLE.md: Feature label and metadata remain separate as the header reflows."
+  },
+  {
+    "id": "home-feature-meta-right",
+    "type": "align",
+    "selector": ".cover-story-header, .cover-meta",
+    "edge": "right",
+    "tolerance": 2,
+    "pages": ["home", "home-enlarged"],
+    "severity": "error",
+    "reason": "STYLE.md: The date and reading time align with the right edge of the editorial header."
+  },
+  {
+    "id": "home-feature-copy-order",
+    "type": "vertical-order",
+    "selector": ".cover-story-copy",
+    "groups": [
+      {"selector": ".cover-story-header", "optional": false},
+      {"selector": "h2", "optional": false},
+      {"selector": ".cover-summary", "optional": false},
+      {"selector": ".cover-action", "optional": false}
+    ],
+    "tolerance": 1,
+    "pages": ["home", "home-enlarged"],
+    "severity": "error",
+    "reason": "STYLE.md: The header is above the title, and the reading action follows the summary."
+  },
+  {
+    "id": "home-feature-action-centered",
+    "type": "style",
+    "selector": ".cover-action",
+    "property": "justify-content",
+    "allowed": ["center"],
+    "pages": ["home", "home-enlarged"],
+    "severity": "error",
+    "reason": "STYLE.md: Center the primary reading action within the editorial column."
+  },
+  {
     "id": "home-feature-visible",
     "type": "visible-count",
     "selector": ".cover-main-title, .cover-subtitle, .read-essay",
