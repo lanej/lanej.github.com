@@ -77,14 +77,13 @@
   .cover-bio p { margin-top: 5px; font-size: .82rem; }
   .cover-deck { display: none; }
   .cover-story { grid-template-columns: minmax(0,1fr); }
-  .cover-story-copy { padding: 24px 22px 0; }
-  .cover-story-header { margin-bottom: 13px; }
-  .cover-main-title { font-size: min(clamp(4.4rem,16vw,6rem),26cqi); }
-  .cover-subtitle { margin-top: 6px; font-size: clamp(1.35rem,4.5vw,1.7rem); }
-  .cover-summary { margin-top: 12px; }
-  .cover-plate { margin-top: 24px; }
-  .plate-tabs { top: 0; right: 18px; }
-  .plate-stage { padding: 38px 6px 2px; }
+  .cover-story-copy { padding: 18px 22px 0; }
+  .cover-story-header { margin-bottom: 10px; }
+  .cover-main-title { font-size: min(clamp(3.8rem,15vw,5.2rem),26cqi); }
+  .cover-subtitle { margin-top: 4px; font-size: clamp(1.25rem,4.5vw,1.7rem); }
+  .cover-summary { margin-top: 10px; font-size: 1rem; line-height: 1.45; }
+  .cover-action { margin-top: 20px; }
+  .cover-plate { margin-top: 16px; }
   .plate-terminal picture { aspect-ratio: 1.55; }
   .cover-shelves { grid-template-columns: minmax(0,1fr); gap: 26px; }
   .cover-shelves { margin-top: 26px; }
@@ -92,7 +91,14 @@
 }
 @media (max-width: 25em) {
   .cover-story-copy { padding-inline: 16px; }
-  .cover-summary { font-size: 1rem; }
+}
+/* Keep the primary reading action in view on short, narrow phones. */
+@media (max-width: 25em) and (max-height: 34em) {
+  .cover-identity { padding-block: 14px; }
+  .cover-story-copy { padding-top: 14px; }
+  .cover-story-header { margin-bottom: 8px; }
+  .cover-summary { margin-top: 8px; }
+  .cover-action { margin-top: 12px; }
 }
 @media print {
   .cover-plate { display: none; }
@@ -105,6 +111,8 @@
 
 }
 @media (max-width: 44em) {
+  .plate-tabs { position: static; justify-content: center; flex-wrap: wrap; gap: 0 20px; margin-inline: 12px; }
+  .plate-stage { padding: 0 6px 2px; }
   .plate-terminal picture { aspect-ratio: auto; max-width: 24rem; margin-inline: auto; }
   .plate-terminal img { width: 100%; height: auto; aspect-ratio: 666 / 1080; }
 }

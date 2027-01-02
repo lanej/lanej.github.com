@@ -79,7 +79,14 @@ it on phones. Place the featured label at the upper left and the stacked date
 and reading time at the upper right of the editorial column, allowing the header
 to reflow at enlarged text sizes. Keep the full title linked and center the
 primary reading action beneath the description, with clear space before the
-preview controls on phones. Below the feature, place recent writing to the left of Labs.
+preview controls on phones. On phones, preserve the title as the dominant
+heading, use a compact title and subtitle scale and at least 1rem for summary
+copy, and center the preview controls directly above the illustration. Keep
+the reading action and view controls visible in the ordinary phone viewport
+without reducing their touch targets. On short, narrow phones, the portrait, title
+and entire reading action still fit in the first viewport; reduce spacing rather
+than text or touch-target sizes. Below the feature, place recent writing
+to the left of Labs.
 Keep that reading order when the columns stack. Link to the writing archive,
 RSS and the experiments from their respective sections. Open source follows Labs
 in the same right-hand column on wide screens and in document order on phones.
@@ -371,6 +378,7 @@ from the stylesheet being checked.
 | --- | --- |
 | The portrait fits beside the identity, and the feature title and reading link are in the first desktop viewport | `home-portrait-and-identity-no-overlap`, `home-feature-visible` |
 | Feature metadata sits above the title, aligned right without overlapping the label; the reading action is centered below the summary | `home-feature-header-no-overlap`, `home-feature-meta-right`, `home-feature-copy-order`, `home-feature-action-centered` |
+| On short, narrow phones the portrait, title and reading action fit in the first viewport; on ordinary phones the reading action and preview controls fit; the controls remain centered above the preview, at least 44px tall, and reflow at enlarged text sizes | `home-feature-small-reading-action-visible`, `home-feature-mobile-controls-visible`, `home-preview-mobile-centered`, `home-preview-mobile-order`, `home-feature-controls-target-size`, `home-feature-mobile-summary-size` |
 | Writing and Labs align below the feature on wide screens and stack in that order on phones, with Work below both | `home-destination-first-row`, `home-destination-left-edge`, `home-destination-right-edge`, `home-destinations-no-overlap`, `home-destinations-phone-order`, `home-work-follows-destinations` |
 | Archive heading, lead essay and month groups align to the site shell | `writing-index-shell-alignment`, `archive-right-edge` |
 | The lead precedes the monthly archive, each title precedes its summary and month headings sit above entries on phones | `archive-chronology-order`, `archive-entries-no-overlap`, `archive-entry-order`, `archive-phone-month-order` |
