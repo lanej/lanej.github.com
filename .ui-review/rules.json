@@ -1124,6 +1124,61 @@
     "reason": "STYLE.md: Center the primary reading action within the editorial column."
   },
   {
+    "id": "home-feature-mobile-controls-visible",
+    "type": "visible-count",
+    "selector": ".read-essay, .plate-tabs label",
+    "pages": ["home"],
+    "viewports": ["mobile"],
+    "min": 3,
+    "severity": "error",
+    "reason": "STYLE.md: The reading action and both preview controls fit in the first ordinary phone viewport."
+  },
+  {
+    "id": "home-preview-mobile-centered",
+    "type": "style",
+    "selector": ".plate-tabs",
+    "property": "justify-content",
+    "allowed": ["center"],
+    "pages": ["home", "home-enlarged"],
+    "viewports": ["small", "mobile"],
+    "severity": "error",
+    "reason": "STYLE.md: Center the preview controls above the illustration on phones."
+  },
+  {
+    "id": "home-preview-mobile-order",
+    "type": "vertical-order",
+    "selector": ".cover-plate",
+    "groups": [
+      {"selector": ".plate-tabs", "optional": false},
+      {"selector": ".plate-stage", "optional": false}
+    ],
+    "tolerance": 1,
+    "pages": ["home", "home-enlarged"],
+    "viewports": ["small", "mobile"],
+    "severity": "error",
+    "reason": "STYLE.md: Preview controls occupy their own space above the illustration even when enlarged."
+  },
+  {
+    "id": "home-feature-controls-target-size",
+    "type": "min-size",
+    "selector": ".read-essay, .plate-tabs label",
+    "minWidth": 44,
+    "minHeight": 44,
+    "pages": ["home", "home-enlarged"],
+    "severity": "error",
+    "reason": "STYLE.md: Preserve readable, adequately sized reading and preview targets."
+  },
+  {
+    "id": "home-feature-mobile-summary-size",
+    "type": "min-font-size",
+    "selector": ".cover-summary",
+    "min": 16,
+    "pages": ["home", "home-enlarged"],
+    "viewports": ["small", "mobile"],
+    "severity": "error",
+    "reason": "STYLE.md: Keep mobile summary text at least 16 CSS pixels."
+  },
+  {
     "id": "home-feature-visible",
     "type": "visible-count",
     "selector": ".cover-main-title, .cover-subtitle, .read-essay",
